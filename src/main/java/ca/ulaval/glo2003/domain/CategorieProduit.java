@@ -6,4 +6,5 @@ public enum CategorieProduit {
     ELECTRONIQUE,
     MAISON,
     VETEMENT,
+
 }
