@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-public class Vendeur {
+public class Seller {
     private String id;
     private String name;
     private LocalDate birthdate;
@@ -13,11 +13,11 @@ public class Vendeur {
     private String bio;
     private LocalDateTime createdAt;
 
-    public Vendeur() {
+    public Seller() {
         this.id = UUID.randomUUID().toString();
         this.createdAt = LocalDateTime.now();
     }
-    // Getters et Setters
+
     public String getId() { return id; }
 
     public String getName() { return name; }

@@ -2,14 +2,13 @@ package ca.ulaval.glo2003.dto;
 
 import java.time.LocalDate;
 
-public class RequeteVendeur {
+public class SellerRequest {
     private String name;
     private LocalDate birthdate;
     private String email;
     private String phoneNumber;
     private String bio;
 
-    // Getters et Setters
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
@@ -25,4 +24,3 @@ public class RequeteVendeur {
     public String getBio() { return bio; }
     public void setBio(String bio) { this.bio = bio; }
 }
-
