@@ -5,13 +5,13 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class Seller {
-    private String id;
+    private final String id;
     private String name;
     private LocalDate birthdate;
     private String email;
     private String phoneNumber;
     private String bio;
-    private LocalDateTime createdAt;
+    private final LocalDateTime createdAt;
 
     public Seller() {
         this.id = UUID.randomUUID().toString();
