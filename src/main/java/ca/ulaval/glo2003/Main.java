@@ -5,6 +5,7 @@ import ca.ulaval.glo2003.api.ProductResource;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 
+
 import java.net.URI;
 
 public class Main {
