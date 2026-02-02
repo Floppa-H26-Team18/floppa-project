@@ -11,7 +11,7 @@ Structure : "type: description courte"
 
 Règles de nommage
 
-- Langue : Français
+- Langue : Anglais
 - Longueur : Description concise
 
 Quoi et quand commiter ?
