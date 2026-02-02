@@ -1,11 +1,10 @@
 package ca.ulaval.glo2003.domain;
 
-public enum CategorieProduit {
+public enum ProductCategory {
 
     BEAUTY,
     SPORTS,
     ELECTRONICS,
     HOME,
-    CLOTHING,
-
+    CLOTHING
 }

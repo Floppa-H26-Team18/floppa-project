@@ -1,10 +1,10 @@
 package ca.ulaval.glo2003.dto;
 
-public class ReponseErreur {
+public class ErrorResponse {
     private String error;
     private String description;
 
-    public ReponseErreur(String error, String description) {
+    public ErrorResponse(String error, String description) {
         this.error = error;
         this.description = description;
     }

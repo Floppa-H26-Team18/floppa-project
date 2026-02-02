@@ -1,14 +1,14 @@
 package ca.ulaval.glo2003.dto;
 
-import ca.ulaval.glo2003.domain.CategorieProduit;
+import ca.ulaval.glo2003.domain.ProductCategory;
 
-public class RequeteProduit {
+public class ProductRequest {
     private String title;
     private String description;
     private double suggestedPrice;
     private String category;
 
-    public RequeteProduit(){
+    public ProductRequest(){
     }
 
     public String getTitle() {
@@ -43,13 +43,12 @@ public class RequeteProduit {
         this.category = category;
     }
 
-    // Méthode utilitaire pour convertir le String en enum
-    public CategorieProduit getCategorieEnum() {
+    public ProductCategory getCategoryEnum() {
         if (category == null) {
             return null;
         }
         try {
-            return CategorieProduit.valueOf(category.toUpperCase());
+            return ProductCategory.valueOf(category.toUpperCase());
         } catch (IllegalArgumentException e) {
             return null;
         }
