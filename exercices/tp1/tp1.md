@@ -43,7 +43,7 @@ Branches principales:
 
 Branches de support
 `architecture`: Base commune contenant la structure initiale des packages. Point de départ pour les développeurs.
-`feature/<nom-feature>`: Branches temporaires pour développer de nouvelles fonctionnalités.
+`feature-<nom-feature>`: Branches temporaires pour développer de nouvelles fonctionnalités.
 
 Quand créer une nouvelle branche ?
 
@@ -53,7 +53,7 @@ Créer une branche feature lorsque :
 - On effectue une tâche qui prendra plusieurs commits
 
 Convention de nommage:
-- Format : `feature/<nom-descriptif>`
+- Format : `feature-<nom-descriptif>`
 - Nom en minuscules avec tirets
 - Description claire et concise de la fonctionnalité
 
@@ -63,11 +63,10 @@ Workflow de développement
 1. La branche `architecture` est mergée dans `dev` (une seule fois au début)
 2. Chaque développeur crée sa branche feature depuis `dev` (ou `architecture` si applicable)
 3. Le développeur travaille sur sa fonctionnalité avec des commits réguliers
-4. Une fois la feature complétée et testée, création d'une **merge request vers `dev`**
-5. Revue de code par l'équipe
+4. Une fois la feature complétée et testée, création d'une **pull request vers `dev`**
+5. Revue de code par l'équipe (la personne assignée)
 6. Après validation, la feature est mergée dans `dev`
-7. La branche feature est supprimée après le merge
-8. La branche `dev` est mergée dans `main`
+7. La branche `dev` est mergée dans `main`
 
 Quand faire une merge request ?
 
