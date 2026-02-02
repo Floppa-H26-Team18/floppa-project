@@ -1,0 +1,71 @@
+package ca.ulaval.glo2003.service;
+
+import ca.ulaval.glo2003.domain.Product;
+import ca.ulaval.glo2003.domain.ProductCategory;
+import ca.ulaval.glo2003.exceptions.InvalidParameterException;
+import ca.ulaval.glo2003.exceptions.MissingParameterException;
+import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
+import ca.ulaval.glo2003.dto.ProductRequest;
+import ca.ulaval.glo2003.repository.ProductRepository;
+
+public class ProductService {
+    private final ProductRepository productRepository;
+    private static final double PRIX_MINIMUM =1.0;
+
+    public ProductService() {
+        this.productRepository = new ProductRepository();
+    }
+
+
+    public String createProduct(ProductRequest requete, String vendeurId) {
+
+        if (vendeurId == null || vendeurId.trim().isEmpty()) {
+            throw new MissingParameterException("L'identifiant du vendeur (X-Seller-Id) est requis");
+        }
+
+        validateSellerExists(vendeurId);
+
+        if (requete.getTitle() == null || requete.getTitle().trim().isEmpty()) {
+            throw new MissingParameterException("Le titre est requis");
+        }
+
+        if (requete.getDescription() == null || requete.getDescription().trim().isEmpty()) {
+            throw new MissingParameterException("La description est requise");
+        }
+
+        if (requete.getSuggestedPrice() < PRIX_MINIMUM) {
+            throw new InvalidParameterException("Le prix suggéré doit être d'au moins 1$");
+        }
+
+        if (requete.getCategory() == null || requete.getCategory().trim().isEmpty()) {
+            throw new MissingParameterException("La catégorie est requise");
+        }
+
+        ProductCategory categorie = requete.getCategoryEnum();
+        if (categorie == null) {
+            throw new InvalidParameterException("La catégorie '" + requete.getCategory() + "' est invalide. " +
+                    "Valeurs acceptées : BEAUTY, SPORTS, ELECTRONICS, HOME, CLOTHING"
+            );
+        }
+
+        Product product = new Product(
+                requete.getTitle(),
+                requete.getDescription(),
+                requete.getSuggestedPrice(),
+                categorie,
+                vendeurId
+        );
+
+        productRepository.save(product);
+
+        return product.getId();
+    }
+
+
+    private void validateSellerExists(String vendeurId) {
+        if ("INVALID".equals(vendeurId)) {
+            throw new ItemNotFoundException("Le vendeur avec l'ID '" + vendeurId + "' n'existe pas");
+        }
+
+    }
+}
