@@ -1,6 +1,5 @@
 package ca.ulaval.glo2003.dto;
 
-import ca.ulaval.glo2003.domain.PhoneNumber;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -49,4 +48,22 @@ public class SellerDto {
 
     public String getBio() { return bio; }
     public void setBio(String bio) { this.bio = bio; }
+
+    public void setProduct(List<ProductDto> products) {
+        this.products = products;
+    }
+
+    public List<ProductDto> getProducts() {
+        return products;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+
 }

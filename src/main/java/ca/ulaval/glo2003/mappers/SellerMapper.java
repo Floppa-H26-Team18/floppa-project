@@ -23,6 +23,14 @@ public final class SellerMapper {
         dto.setEmail(seller.getEmail());
         dto.setPhoneNumber(seller.getPhoneNumber());
         dto.setBio(seller.getBio());
+        dto.setProduct(
+                seller.getProducts()
+                        .stream()
+                        .map(ProductMapper::toDto)
+                        .toList()
+        );
+
+
         return dto;
     }
 }
