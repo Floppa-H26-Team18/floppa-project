@@ -3,7 +3,7 @@ package ca.ulaval.glo2003.api;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
-import ca.ulaval.glo2003.dto.ProductRequest;
+import ca.ulaval.glo2003.dto.ProductDto;
 import ca.ulaval.glo2003.dto.ErrorResponse;
 import ca.ulaval.glo2003.service.ProductService;
 import jakarta.ws.rs.*;
@@ -26,7 +26,7 @@ public class ProductResource {
     @POST
     public Response creerProduit(
             @HeaderParam("X-Seller-Id") String sellerIdHeader,
-            ProductRequest request) {
+            ProductDto request) {
 
         try {
             String produitId = productService.createProduct(request, sellerIdHeader);

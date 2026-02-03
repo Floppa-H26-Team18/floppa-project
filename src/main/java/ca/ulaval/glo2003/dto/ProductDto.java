@@ -2,13 +2,13 @@ package ca.ulaval.glo2003.dto;
 
 import ca.ulaval.glo2003.domain.ProductCategory;
 
-public class ProductRequest {
+public class ProductDto {
     private String title;
     private String description;
     private double suggestedPrice;
     private String category;
 
-    public ProductRequest(){
+    public ProductDto(){
     }
 
     public String getTitle() {

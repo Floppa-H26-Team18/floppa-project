@@ -2,6 +2,7 @@ package ca.ulaval.glo2003;
 
 import ca.ulaval.glo2003.api.HealthResource;
 import ca.ulaval.glo2003.api.ProductResource;
+import ca.ulaval.glo2003.api.SellerResource;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 
@@ -13,8 +14,7 @@ public class Main {
 
     public static void startServer() {
         final ResourceConfig rc = new ResourceConfig()
-                .register(new HealthResource())
-                .register(new ProductResource());
+                .packages("ca.ulaval.glo2003.api");
 
         GrizzlyHttpServerFactory.createHttpServer(URI.create(BASE_URI), rc);
     }

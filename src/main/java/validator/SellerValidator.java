@@ -1,6 +1,6 @@
 package validator;
 
-import ca.ulaval.glo2003.dto.SellerRequest;
+import ca.ulaval.glo2003.dto.SellerDto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 
@@ -16,10 +16,10 @@ public class SellerValidator {
     );
     private static final Pattern PHONE_PATTERN = Pattern.compile("^\\d{11}$");
 
-    public void validateSellerRequest(SellerRequest request) {
+    public void validateSellerRequest(SellerDto request) {
         validateRequiredField("name", request.getName());
         validateRequiredField("email", request.getEmail());
-        validateRequiredField("phoneNumber", request.getPhoneNumber());
+        validateRequiredField("phoneNumber", request.getPhoneNumber().toString());
         validateRequiredField("bio", request.getBio());
 
         if (request.getBirthdate() == null) {
@@ -27,7 +27,7 @@ public class SellerValidator {
         }
 
         validateEmail(request.getEmail());
-        validatePhoneNumber(request.getPhoneNumber());
+        validatePhoneNumber(request.getPhoneNumber().toString());
         validateAge(request.getBirthdate());
     }
 

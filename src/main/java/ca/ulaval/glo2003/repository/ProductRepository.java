@@ -7,7 +7,7 @@ import java.util.Map;
 
 public class ProductRepository {
 
-    private final Map<String, Product> produits = new HashMap<>();
+    private static final Map<String, Product> produits = new HashMap<>();
 
     public void save(Product product) {
         produits.put(product.getId(), product);

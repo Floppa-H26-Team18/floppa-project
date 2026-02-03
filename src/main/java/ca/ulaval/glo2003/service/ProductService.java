@@ -5,19 +5,22 @@ import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
-import ca.ulaval.glo2003.dto.ProductRequest;
+import ca.ulaval.glo2003.dto.ProductDto;
 import ca.ulaval.glo2003.repository.ProductRepository;
+import ca.ulaval.glo2003.repository.SellerRepository;
 
 public class ProductService {
     private final ProductRepository productRepository;
+    private final SellerRepository sellerRepository;
     private static final double PRIX_MINIMUM =1.0;
 
     public ProductService() {
         this.productRepository = new ProductRepository();
+        this.sellerRepository = new SellerRepository();
     }
 
 
-    public String createProduct(ProductRequest requete, String vendeurId) {
+    public String createProduct(ProductDto requete, String vendeurId) {
 
         if (vendeurId == null || vendeurId.trim().isEmpty()) {
             throw new MissingParameterException("L'identifiant du vendeur (X-Seller-Id) est requis");
@@ -57,15 +60,14 @@ public class ProductService {
         );
 
         productRepository.save(product);
-
+        sellerRepository.addProductSeller(product, vendeurId);
         return product.getId();
     }
 
 
     private void validateSellerExists(String vendeurId) {
-        if ("INVALID".equals(vendeurId)) {
-            throw new ItemNotFoundException("Le vendeur avec l'ID '" + vendeurId + "' n'existe pas");
+        if (!sellerRepository.existSeller(vendeurId)) {
+            throw new ItemNotFoundException(String.format("Le vendeur avec l'ID '%s' n'existe pas", vendeurId));
         }
-
     }
 }
