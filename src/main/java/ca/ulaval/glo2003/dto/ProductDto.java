@@ -2,17 +2,23 @@ package ca.ulaval.glo2003.dto;
 
 import ca.ulaval.glo2003.domain.ProductCategory;
 
-public class ProductRequest {
+public class ProductDto {
     private String title;
+
+    private String id;
     private String description;
     private double suggestedPrice;
     private String category;
 
-    public ProductRequest(){
+    public ProductDto(){
     }
 
     public String getTitle() {
         return title;
+    }
+
+    public String getId() {
+        return id;
     }
 
     public String getDescription() {
@@ -53,4 +59,6 @@ public class ProductRequest {
             return null;
         }
     }
+    public void setId(String id) { this.id = id; }
+
 }

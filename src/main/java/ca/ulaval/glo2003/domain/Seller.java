@@ -1,7 +1,11 @@
 package ca.ulaval.glo2003.domain;
 
+import ca.ulaval.glo2003.dto.ProductDto;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class Seller {
@@ -12,10 +16,12 @@ public class Seller {
     private String phoneNumber;
     private String bio;
     private final LocalDateTime createdAt;
+    private  final List<Product> products;
 
     public Seller() {
         this.id = UUID.randomUUID().toString();
         this.createdAt = LocalDateTime.now();
+        products = new ArrayList<>();
     }
 
     public String getId() { return id; }
@@ -36,4 +42,11 @@ public class Seller {
     public void setBio(String bio) { this.bio = bio; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
+
+    public void addProduct(Product product){
+        products.add(product);
+    }
+    public List<Product> getProducts() {
+        return products;
+    }
 }
