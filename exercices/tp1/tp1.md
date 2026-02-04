@@ -96,5 +96,10 @@ Images
 - ![Pull request 2 – partie 1](./images/tp1-pr-2-partie1.png)
 - ![Pull request 2 – partie 2](./images/tp1-pr-2-partie2.png)
 - ![Pull request 3 – partie 1](./images/tp1-pr-3-partie1.png)
+
+
+Déclaration de l'utilisation de l'IA
+
+L'outil Chatgpt a été utilisé pour généré l'expression régulière regex pour valider l'email dans Validator.java pour le feature Création Vendeur.
 - ![Pull request 3 – partie 2](./images/tp1-pr-3-partie2.png)
 - ![Vue générale du projet TP1](./images/tp1-project.png)
