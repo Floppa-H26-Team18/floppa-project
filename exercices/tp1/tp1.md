@@ -85,3 +85,16 @@ Règles:
 - Supprimer les branches feature après merge réussi
 - Garder les branches à jour avec `dev` régulièrement
 
+Images
+- ![Arbre des commits du TP1](./images/tp1-commit-tree.png)
+- ![Issue 1 du TP1](./images/tp1-issue-1.png)
+- ![Issue 2 du TP1](./images/tp1-issue-2.png)
+- ![Issue 3 du TP1](./images/tp1-issue-3.png)
+- ![Milestone du TP1](./images/tp1-milestone.png)
+- ![Pull request 1 – partie 1](./images/tp1-pr-1-partie1.png)
+- ![Pull request 1 – partie 2](./images/tp1-pr-1-partie2.png)
+- ![Pull request 2 – partie 1](./images/tp1-pr-2-partie1.png)
+- ![Pull request 2 – partie 2](./images/tp1-pr-2-partie2.png)
+- ![Pull request 3 – partie 1](./images/tp1-pr-3-partie1.png)
+- ![Pull request 3 – partie 2](./images/tp1-pr-3-partie2.png)
+- ![Vue générale du projet TP1](./images/tp1-project.png)
