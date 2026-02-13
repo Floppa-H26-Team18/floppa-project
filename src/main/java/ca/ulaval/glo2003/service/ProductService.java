@@ -12,7 +12,7 @@ import ca.ulaval.glo2003.repository.SellerRepository;
 public class ProductService {
     private final ProductRepository productRepository;
     private final SellerRepository sellerRepository;
-    private static final double PRIX_MINIMUM =1.0;
+    private static final double PRIX_MINIMUM = 1.0;
 
     public ProductService() {
         this.productRepository = new ProductRepository();
