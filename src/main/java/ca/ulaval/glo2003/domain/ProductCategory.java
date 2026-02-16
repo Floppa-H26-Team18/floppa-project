@@ -6,5 +6,5 @@ public enum ProductCategory {
     SPORTS,
     ELECTRONICS,
     HOME,
-    CLOTHING
+    APPAREL
 }

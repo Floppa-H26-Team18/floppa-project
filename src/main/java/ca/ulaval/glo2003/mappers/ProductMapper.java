@@ -8,7 +8,7 @@ public final class ProductMapper {
     public static ProductDto toDto(Product product) {
         ProductDto dto = new ProductDto();
         dto.setId(product.getId());
-        dto.setTitle(product.getTitre());
+        dto.setTitle(product.getTitle());
         dto.setDescription(product.getDescription());
         dto.setSuggestedPrice(product.getSuggestPrice());
         return dto;

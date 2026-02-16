@@ -1,7 +1,5 @@
 package ca.ulaval.glo2003.domain;
 
-import ca.ulaval.glo2003.dto.ProductDto;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;

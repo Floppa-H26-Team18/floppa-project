@@ -7,45 +7,45 @@ public class Product {
     private final String id;
     private final String title;
     private final String description;
-    private final double SuggestPrice;
-    private final ProductCategory categorie;
-    private final LocalDateTime createAt;
-    private final String vendeurId;
+    private final double suggestPrice;
+    private final ProductCategory category;
+    private final LocalDateTime createdAt;
+    private final String sellerId;
 
-    public Product(String title, String description, double SuggestPrice, ProductCategory categorie,
+    public Product(String title, String description, double suggestPrice, ProductCategory category,
                    String vendeurId){
         this.id = UUID.randomUUID().toString();
         this.title = title;
         this.description = description;
-        this.SuggestPrice = SuggestPrice;
-        this.categorie = categorie;
-        this.createAt = LocalDateTime.now();
-        this.vendeurId = vendeurId;
+        this.suggestPrice = suggestPrice;
+        this.category = category;
+        this.createdAt = LocalDateTime.now();
+        this.sellerId = vendeurId;
     }
 
     public String getId(){
         return this.id;
     }
 
-    public String getTitre(){return this.title;}
+    public String getTitle(){return this.title;}
 
     public String getDescription(){
         return this.description;
     }
 
     public double getSuggestPrice(){
-        return this.SuggestPrice;
+        return this.suggestPrice;
     }
 
-    public ProductCategory getCategorie(){
-        return this.categorie;
+    public ProductCategory getCategory(){
+        return this.category;
     }
 
-    public LocalDateTime getCreateAt(){
-        return this.createAt;
+    public LocalDateTime getCreatedAt(){
+        return this.createdAt;
     }
 
-    public String getVendeurId() {
-        return vendeurId;
+    public String getSellerId() {
+        return sellerId;
     }
 }

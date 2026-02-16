@@ -14,8 +14,8 @@ public class Main {
 
     public static void startServer() {
         final ResourceConfig rc = new ResourceConfig()
-                .packages("ca.ulaval.glo2003.api");
-
+                .packages("ca.ulaval.glo2003.api")
+                .packages("ca.ulaval.glo2003.exceptions.mappers");
         GrizzlyHttpServerFactory.createHttpServer(URI.create(BASE_URI), rc);
     }
 
