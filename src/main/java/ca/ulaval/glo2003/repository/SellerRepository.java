@@ -1,35 +1,36 @@
 package ca.ulaval.glo2003.repository;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.Seller;
+import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class SellerRepository {
 
-  private static final List<Seller> sellers = new ArrayList<>();
+    private static final Map<String, Seller> sellers = new HashMap<>();
 
-  public void save(Seller seller) {
-    sellers.add(seller);
-  }
+    public void save(Seller seller) {
+        sellers.put(seller.getId(), seller);
+    }
 
-  public boolean existSeller(String idSeller) {
-    return sellers.stream().anyMatch(seller -> seller.getId().equals(idSeller));
-  }
+    public boolean existSeller(String idSeller) {
+        return sellers.containsKey(idSeller);
+    }
 
-  public void addProductSeller(Product newProduct, String idSeller) {
-    Seller seller = findSellerById(idSeller);
+    public void addProductSeller(Product newProduct, String idSeller) {
+        Seller seller = findSellerById(idSeller);
+        seller.addProduct(newProduct);
+    }
 
-    seller.addProduct(newProduct);
-  }
-
-  public Seller findSellerById(String idSeller) {
-    if (!existSeller(idSeller)) return null;
-
-    return sellers.stream()
-        .filter(seller -> seller.getId().equals(idSeller))
-        .findFirst()
-        .orElseThrow(() -> new IllegalStateException("Vendeur introuvable"));
-  }
+    public Seller findSellerById(String idSeller) {
+        Seller seller = sellers.get(idSeller);
+        if (seller == null) {
+            throw new ItemNotFoundException(
+                    String.format("Le vendeur avec l'ID '%s' n'existe pas", idSeller)
+            );
+        }
+        return seller;
+    }
 }
