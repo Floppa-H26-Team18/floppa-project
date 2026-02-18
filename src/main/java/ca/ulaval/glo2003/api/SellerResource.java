@@ -1,10 +1,7 @@
 package ca.ulaval.glo2003.api;
 
-import ca.ulaval.glo2003.domain.Seller;
 import ca.ulaval.glo2003.dto.SellerDto;
-import ca.ulaval.glo2003.mappers.SellerMapper;
-import ca.ulaval.glo2003.repository.SellerRepository;
-
+import ca.ulaval.glo2003.service.SellerService;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
@@ -16,20 +13,19 @@ import java.net.URI;
 @Path("sellers")
 public class SellerResource {
 
-    private final SellerRepository sellerRepository;
+    private final SellerService sellerService;
 
     public SellerResource() {
-        this.sellerRepository = new SellerRepository();
+        this.sellerService = new SellerService();
     }
 
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
     public Response createSeller(SellerDto request, @Context UriInfo uriInfo) {
-        Seller seller = SellerMapper.toDomain(request);
-        sellerRepository.save(seller);
+        String sellerId = sellerService.createSeller(request);
 
         URI location = uriInfo.getAbsolutePathBuilder()
-                .path(seller.getId())
+                .path(sellerId)
                 .build();
 
         return Response.created(location).build();
@@ -39,7 +35,7 @@ public class SellerResource {
     @Path("{idSeller}")
     @Produces(MediaType.APPLICATION_JSON)
     public Response getSeller(@PathParam("idSeller") String idSeller) {
-        Seller seller = sellerRepository.findSellerById(idSeller);
-        return Response.ok(SellerMapper.toDto(seller)).build();
+        SellerDto seller = sellerService.getSeller(idSeller);
+        return Response.ok(seller).build();
     }
 }
