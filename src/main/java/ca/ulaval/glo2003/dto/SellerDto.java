@@ -4,93 +4,46 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-
 public class SellerDto {
 
-  private String id;
+    private String id;
+    private LocalDateTime createdAt;
+    private String name;
+    private LocalDate birthdate;
+    private String email;
+    private String phoneNumber;
+    private String bio;
+    private List<ProductDto> products;
 
-  private LocalDateTime createdAt;
+    public String getId() { return id; }
 
-  @NotBlank(message = "Paramètre manquant : name")
-  private String name;
+    public void setId(String id) { this.id = id; }
 
-  @NotNull(message = "Paramètre manquant : birthdate")
-  private LocalDate birthdate;
+    public LocalDateTime getCreatedAt() { return createdAt; }
 
-  @NotBlank(message = "Paramètre manquant : email")
-  private String email;
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
-  @NotBlank(message = "Paramètre manquant : phoneNumber")
-  private String phoneNumber;
+    public String getName() { return name; }
 
-  @NotBlank(message = "Paramètre manquant : bio")
-  private String bio;
+    public void setName(String name) { this.name = name; }
 
-  private List<ProductDto> products;
+    public LocalDate getBirthdate() { return birthdate; }
 
-  public String getName() {
-    return name;
-  }
+    public void setBirthdate(LocalDate birthdate) { this.birthdate = birthdate; }
 
-  public String getId() {
-    return id;
-  }
+    public String getEmail() { return email; }
 
-  public void setName(String name) {
-    this.name = name;
-  }
+    public void setEmail(String email) { this.email = email; }
 
-  public LocalDate getBirthdate() {
-    return birthdate;
-  }
+    public String getPhoneNumber() { return phoneNumber; }
 
-  public void setBirthdate(LocalDate birthdate) {
-    this.birthdate = birthdate;
-  }
+    public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
 
-  public LocalDateTime getCreatedAt() {
-    return this.createdAt;
-  }
+    public String getBio() { return bio; }
 
-  public String getEmail() {
-    return email;
-  }
+    public void setBio(String bio) { this.bio = bio; }
 
-  public void setEmail(String email) {
-    this.email = email;
-  }
+    public List<ProductDto> getProducts() { return products; }
 
-  public String getPhoneNumber() {
-    return phoneNumber;
-  }
-
-  public void setPhoneNumber(String phoneNumber) {
-    this.phoneNumber = phoneNumber;
-  }
-
-  public String getBio() {
-    return bio;
-  }
-
-  public void setBio(String bio) {
-    this.bio = bio;
-  }
-
-  public void setProduct(List<ProductDto> products) {
-    this.products = products;
-  }
-
-  public List<ProductDto> getProducts() {
-    return products;
-  }
-
-  public void setId(String id) {
-    this.id = id;
-  }
-
-  public void setCreatedAt(LocalDateTime createdAt) {
-    this.createdAt = createdAt;
-  }
+    public void setProduct(List<ProductDto> products) { this.products = products; }
 }
