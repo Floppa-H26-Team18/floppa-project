@@ -15,8 +15,7 @@ public class OfferMapper {
                 request.getMessage()
         );
     }
-
-    public OfferDto toDto(Offer offer) {
+    public static OfferDto toDto(Offer offer) {
         return new OfferDto(
                 offer.getId(),
                 offer.getProductId(),

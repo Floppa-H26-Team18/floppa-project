@@ -1,5 +1,6 @@
 package ca.ulaval.glo2003.domain;
-
+import java.util.List;
+import java.util.ArrayList;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -89,4 +90,12 @@ public class Product {
   public String getSellerId() {
     return sellerId;
   }
+    private List<Offer> offres = new ArrayList<>();
+
+    public List<Offer> getOffres() {
+        return offres;
+    }
+    public void addOffre(Offer offre) {
+        this.offres.add(offre);
+    }
 }

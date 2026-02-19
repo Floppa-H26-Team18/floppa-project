@@ -1,5 +1,4 @@
 package ca.ulaval.glo2003.dto;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
