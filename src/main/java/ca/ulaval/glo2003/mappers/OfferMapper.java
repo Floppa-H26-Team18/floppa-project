@@ -1,7 +1,6 @@
 package ca.ulaval.glo2003.mappers;
 
 import ca.ulaval.glo2003.domain.Offer;
-import ca.ulaval.glo2003.dto.CreateOfferRequest;
 import ca.ulaval.glo2003.dto.OfferDto;
 
 public class OfferMapper {

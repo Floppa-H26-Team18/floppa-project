@@ -92,7 +92,7 @@ public class Product {
   }
     private List<Offer> offres = new ArrayList<>();
 
-    public List<Offer> getOffres() {
+    public List<Offer> getOffer() {
         return offres;
     }
     public void addOffre(Offer offre) {

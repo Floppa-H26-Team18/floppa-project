@@ -9,7 +9,6 @@ import ca.ulaval.glo2003.dto.ProductResponsedto;
 import ca.ulaval.glo2003.dto.ProductsResponsedto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.service.ProductService;
-
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
