@@ -26,7 +26,6 @@ public class SellerService {
 
     public String createSeller(SellerDto request) {
         validateSellerRequest(request);
-
         Seller seller = SellerMapper.toDomain(request);
         sellerRepository.save(seller);
 
