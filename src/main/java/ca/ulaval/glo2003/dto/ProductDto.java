@@ -1,13 +1,13 @@
 package ca.ulaval.glo2003.dto;
-
-import java.util.ArrayList;
 import java.util.List;
+import java.util.ArrayList;
 
 import ca.ulaval.glo2003.domain.ProductCategory;
 
 public class ProductDto {
   private String title;
-
+    private SellerIdNameDto seller;
+    private OfferStatistics offers;
   private String id;
   private String description;
   private double suggestedPrice;
@@ -74,5 +74,13 @@ public class ProductDto {
 
   public void setOffres(List<OfferDto> offres) {
     this.offres = offres;
-  }
+}
+
+    public SellerIdNameDto getSeller() { return seller; }
+
+    public void setSeller(SellerIdNameDto seller) { this.seller = seller; }
+
+    public OfferStatistics getOffers() { return offers; }
+
+    public void setOffers(OfferStatistics offers) { this.offers = offers; }
 }
