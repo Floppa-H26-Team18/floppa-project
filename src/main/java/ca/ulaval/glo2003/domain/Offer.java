@@ -8,11 +8,11 @@ public class Offer {
     private final String id;
     private final String productId;
     private final String buyerUsername;
-    private final BigDecimal amount;
+    private final double amount;
     private final String message;
     private final LocalDateTime createdAt;
 
-    public Offer(String productId, String buyerUsername, BigDecimal amount, String message) {
+    public Offer(String productId, String buyerUsername, double amount, String message) {
         this.id = UUID.randomUUID().toString();
         this.productId = productId;
         this.buyerUsername = buyerUsername;
@@ -33,7 +33,7 @@ public class Offer {
         return this.buyerUsername;
     }
 
-    public BigDecimal getAmount() {
+    public double getAmount() {
         return this.amount;
     }
 

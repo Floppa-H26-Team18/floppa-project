@@ -3,15 +3,19 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class OfferDto {
-    private final String id;
-    private final String productId;
-    private final String buyerUsername;
-    private final BigDecimal amount;
-    private final String message;
-    private final LocalDateTime createdAt;
+    private  String id;
+    private  String productId;
+    private  String buyerUsername;
+    private  double amount;
+    private  String message;
+    private  LocalDateTime createdAt;
+
+    public OfferDto(){
+
+    }
 
     public OfferDto(String id, String productId, String buyerUsername,
-                    BigDecimal amount, String message, LocalDateTime createdAt) {
+                    double amount, String message, LocalDateTime createdAt) {
         this.id = id;
         this.productId = productId;
         this.buyerUsername = buyerUsername;
@@ -32,7 +36,7 @@ public class OfferDto {
         return this.buyerUsername;
     }
 
-    public BigDecimal getAmount() {
+    public double getAmount() {
         return this.amount;
     }
 
@@ -43,4 +47,18 @@ public class OfferDto {
     public LocalDateTime getCreatedAt() {
         return this.createdAt;
     }
+
+    public void setBuyerUsername(String buyerUsername) {
+        this.buyerUsername = buyerUsername;
+    }
+
+    public void setAmount(double amount) {
+        this.amount = amount;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+
 }

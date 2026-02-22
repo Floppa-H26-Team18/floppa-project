@@ -5,7 +5,7 @@ import ca.ulaval.glo2003.dto.OfferDto;
 
 public class OfferMapper {
 
-    public Offer toEntity(OfferDto request, String productId,
+    public static Offer toDomain(OfferDto request, String productId,
                           String buyerUsername) {
         return new Offer(
                 productId,

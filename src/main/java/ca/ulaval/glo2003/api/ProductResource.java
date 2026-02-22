@@ -4,7 +4,9 @@ import java.util.List;
 
 import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.ProductFilters;
+import ca.ulaval.glo2003.dto.OfferDto;
 import ca.ulaval.glo2003.dto.ProductDto;
+import ca.ulaval.glo2003.service.OfferService;
 import ca.ulaval.glo2003.dto.ProductResponsedto;
 import ca.ulaval.glo2003.dto.ProductsResponsedto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
@@ -20,14 +22,18 @@ public class ProductResource {
 
   private static final String BASE_URL_PRODUCTS = "http://localhost:8080/products/";
 
-  private final ProductService productService;
+        private final ProductService productService;
+        private final OfferService offerService;
 
-  public ProductResource() {
-    this.productService = new ProductService();
-  }
+        public ProductResource() {
+
+            this.productService = new ProductService();
+            this.offerService = new OfferService();
+        }
 
   public ProductResource(ProductService productService) {
     this.productService = productService;
+      this.offerService = new OfferService();
   }
 
   @POST
@@ -66,4 +72,18 @@ public class ProductResource {
 
     return Response.ok(new ProductsResponsedto(products)).build();
   }
+
+
+    @POST
+    @Path("{productId}/offers")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response createOffer(
+            @HeaderParam("X-Buyer-Username") String buyerUsername,
+            @PathParam("productId") String productId,
+            OfferDto request){
+
+        OfferDto response = offerService.createOffer(request,productId,buyerUsername);
+        return Response.status(Response.Status.CREATED).build();
+    }
 }

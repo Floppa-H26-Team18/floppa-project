@@ -98,4 +98,7 @@ public class Product {
     public void addOffre(Offer offre) {
         this.offres.add(offre);
     }
+    public void setOffer(Offer offer){
+        this.offres.add(offer);
+    }
 }
