@@ -2,12 +2,17 @@ package ca.ulaval.glo2003.service;
 
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
+import ca.ulaval.glo2003.domain.ProductFilters;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.dto.ProductDto;
+import ca.ulaval.glo2003.mappers.ProductMapper;
 import ca.ulaval.glo2003.repository.ProductRepository;
 import ca.ulaval.glo2003.repository.SellerRepository;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class ProductService {
     private final ProductRepository productRepository;
@@ -64,6 +69,13 @@ public class ProductService {
         return product.getId();
     }
 
+    public List<ProductDto> getFilteredProducts(ProductFilters filters) {
+        List<Product> filteredProducts = productRepository.findAll(filters);
+
+        return filteredProducts.stream()
+                .map(ProductMapper::toDto)
+                .collect(Collectors.toList());
+    }
 
     private void validateSellerExists(String vendeurId) {
         if (!sellerRepository.existSeller(vendeurId)) {
