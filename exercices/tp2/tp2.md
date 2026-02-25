@@ -10,7 +10,7 @@
 
 - Nombre de personnes qui review chaque pull request: maximum 1 personne, minimum 1 personne et en moyenne 1 personne
 
-- Nombre d’issues en cours d’implémentation en même temps: maximum 2 minimum 1 en moyenne 2
+- Nombre d’issues en cours d’implémentation en même temps: maximum 4 minimum 2 en moyenne 2
 
 - Nombre de pull requests en cours de review en même temps: maximum 1, minimum 1, en moyenne 1
 
@@ -25,8 +25,8 @@ Plus la taille de issue/pull request devient grande plus le temps nécéssaire p
 
 3. Donnez au moins 3 façons d’améliorer votre processus (ex. taille des issues/PR, communication, code review, uniformisation, gestion du WIP, etc.).
 Définir clairement qui fait quoi (assignation explicite des issues).
-Utiliser une checklist de review (tests présents, conventions respectées, cas limites couverts).
-Utiliser bien le Kanban pour bien définir les taches.
+Utiliser une checklist de review (tests présents, conventions respectées, etc).
+...
 
 
 
