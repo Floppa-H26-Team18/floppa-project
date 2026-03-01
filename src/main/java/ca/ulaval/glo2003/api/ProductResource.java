@@ -73,7 +73,6 @@ public class ProductResource {
     return Response.ok(new ProductsResponsedto(products)).build();
   }
 
-
     @POST
     @Path("{productId}/offers")
     @Consumes(MediaType.APPLICATION_JSON)
@@ -81,9 +80,15 @@ public class ProductResource {
     public Response createOffer(
             @HeaderParam("X-Buyer-Username") String buyerUsername,
             @PathParam("productId") String productId,
-            OfferDto request){
+            OfferDto request) {
 
-        OfferDto response = offerService.createOffer(request,productId,buyerUsername);
-        return Response.status(Response.Status.CREATED).build();
+        OfferDto response = offerService.createOffer(request, productId, buyerUsername);
+
+        return Response
+                .status(Response.Status.CREATED)
+                .entity(response)
+                .build();
     }
+
 }
+

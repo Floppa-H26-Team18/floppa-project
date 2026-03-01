@@ -17,6 +17,7 @@ public class Product {
   private final ProductCategory category;
   private final LocalDateTime createdAt;
   private final String sellerId;
+    private final List<Offer> offers = new ArrayList<>();
 
   public Product(
       String title,
@@ -90,15 +91,15 @@ public class Product {
   public String getSellerId() {
     return sellerId;
   }
-    private List<Offer> offres = new ArrayList<>();
-
     public List<Offer> getOffer() {
-        return offres;
+        return offers;
     }
-    public void addOffre(Offer offre) {
-        this.offres.add(offre);
+    public boolean hasOfferFromBuyer(String buyerUsername) {
+        return this.offers.stream()
+                .anyMatch(offer -> offer.getBuyerUsername().equals(buyerUsername));
     }
-    public void setOffer(Offer offer){
-        this.offres.add(offer);
+
+    public void addOffer(Offer offer) {
+        this.offers.add(offer);
     }
 }
