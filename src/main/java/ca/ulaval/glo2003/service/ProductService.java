@@ -7,6 +7,7 @@ import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.dto.ProductDto;
+import ca.ulaval.glo2003.dto.ProductResponsedto;
 import ca.ulaval.glo2003.mappers.ProductMapper;
 import ca.ulaval.glo2003.repository.ProductRepository;
 import ca.ulaval.glo2003.repository.SellerRepository;
@@ -18,11 +19,14 @@ public class ProductService {
     private final SellerRepository sellerRepository;
     private static final double PRIX_MINIMUM =1.0;
 
-    public ProductService() {
-        this.productRepository = ProductRepository.getInstance();
-        this.sellerRepository = new SellerRepository();
+    public ProductService(ProductRepository productRepository, SellerRepository sellerRepository) {
+        this.productRepository = productRepository;
+        this.sellerRepository = sellerRepository;
     }
 
+    public ProductService() {
+        this(ProductRepository.getInstance(), new SellerRepository());
+    }
 
     public String createProduct(ProductDto requete, String vendeurId) {
 
@@ -68,11 +72,11 @@ public class ProductService {
         return product.getId();
     }
 
-    public List<ProductDto> getFilteredProducts(ProductFilters filters) {
+    public List<ProductResponsedto> getFilteredProducts(ProductFilters filters) {
         List<Product> filteredProducts = productRepository.findAll(filters);
 
         return filteredProducts.stream()
-                .map(ProductMapper::toDto)
+                .map(ProductMapper::toResponseDto)
                 .collect(Collectors.toList());
     }
 

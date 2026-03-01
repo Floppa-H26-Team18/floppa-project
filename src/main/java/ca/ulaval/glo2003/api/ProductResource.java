@@ -50,7 +50,6 @@ public class ProductResource {
                 @QueryParam("minPrice") Double minPrice,
                 @QueryParam("maxPrice") Double maxPrice) {
 
-            // 1. Convertir la catégorie string → enum
             ProductCategory categoryEnum = null;
             if (category != null && !category.trim().isEmpty()) {
                 try {
@@ -62,7 +61,6 @@ public class ProductResource {
                 }
             }
 
-            // 2. Créer l'objet de filtres
             ProductFilters filters = new ProductFilters(
                     sellerId,
                     title,
@@ -71,10 +69,8 @@ public class ProductResource {
                     maxPrice
             );
 
-            // 3. Récupérer les produits via le service
-            List<ProductDto> products = productService.getFilteredProducts(filters);
+            List<ProductResponsedto> products = productService.getFilteredProducts(filters);
 
-            // 4. Retourner la réponse
             return Response
                     .ok(new ProductsResponsedto(products))
                     .build();
