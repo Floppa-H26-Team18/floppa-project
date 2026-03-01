@@ -7,7 +7,7 @@ public class Product {
     private final String id;
     private final String title;
     private final String description;
-    private final double suggestPrice;
+    private final double suggestedPrice;
     private final ProductCategory category;
     private final LocalDateTime createdAt;
     private final String sellerId;
@@ -17,7 +17,7 @@ public class Product {
         this.id = UUID.randomUUID().toString();
         this.title = title;
         this.description = description;
-        this.suggestPrice = suggestPrice;
+        this.suggestedPrice = suggestPrice;
         this.category = category;
         this.createdAt = LocalDateTime.now();
         this.sellerId = vendeurId;
@@ -33,8 +33,8 @@ public class Product {
         return this.description;
     }
 
-    public double getSuggestPrice(){
-        return this.suggestPrice;
+    public double getSuggestedPrice(){
+        return this.suggestedPrice;
     }
 
     public ProductCategory getCategory(){

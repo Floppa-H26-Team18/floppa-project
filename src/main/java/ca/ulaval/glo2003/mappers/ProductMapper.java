@@ -10,7 +10,16 @@ public final class ProductMapper {
         dto.setId(product.getId());
         dto.setTitle(product.getTitle());
         dto.setDescription(product.getDescription());
-        dto.setSuggestedPrice(product.getSuggestPrice());
+        dto.setSuggestedPrice(product.getSuggestedPrice());
+        return dto;
+    }
+
+    public static ProductDto toBasicDto(Product product) {
+        ProductDto dto = new ProductDto();
+        dto.setId(product.getId());
+        dto.setTitle(product.getTitle());
+        dto.setDescription(product.getDescription());
+        dto.setSuggestedPrice(product.getSuggestedPrice());
         return dto;
     }
 }

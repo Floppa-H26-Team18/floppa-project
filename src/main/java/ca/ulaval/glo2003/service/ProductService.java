@@ -2,7 +2,7 @@ package ca.ulaval.glo2003.service;
 
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
-import ca.ulaval.glo2003.domain.ProductFilters;
+import ca.ulaval.glo2003.domain.ProductFilters;import ca.ulaval.glo2003.domain.Seller;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
@@ -11,8 +11,7 @@ import ca.ulaval.glo2003.mappers.ProductMapper;
 import ca.ulaval.glo2003.repository.ProductRepository;
 import ca.ulaval.glo2003.repository.SellerRepository;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.List;import java.util.stream.Collectors;
 
 public class ProductService {
     private final ProductRepository productRepository;
@@ -20,7 +19,7 @@ public class ProductService {
     private static final double PRIX_MINIMUM =1.0;
 
     public ProductService() {
-        this.productRepository = new ProductRepository();
+        this.productRepository = ProductRepository.getInstance();
         this.sellerRepository = new SellerRepository();
     }
 
