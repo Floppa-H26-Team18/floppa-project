@@ -40,9 +40,7 @@
  
 **Issues (moyenne 8h) :** Le temps était globalement raisonnable pour ce TP2. Cependant, la variation (6h à 11h) montre que certaines issues étaient mal découpées. Idéalement, nous devrions viser une durée plus uniforme de **4-6 heures par issue** pour faciliter la planification et réduire le risque de blocage.
  
-**Pull Requests (moyenne 1h30) :** Le temps de review était correct. Cependant, avoir une seule personne par review crée un goulot d'étranglement. Un temps idéal serait **30min à 1h** avec 2 reviewers pour avoir un feedback plus rapide et diversifié.
- 
-**Problème identifié :** Une issue de 11h (maximum) est trop longue. Cela bloque le développeur pendant plus d'une journée et retarde l'intégration. Nous devrions **découper les grandes issues** en sous-tâches de 4-6h maximum.
+**Pull Requests (moyenne 1h30) :** Le temps de review était correct. Cependant, avoir une seule personne par review crée un goulot d'étranglement. Un temps idéal serait **30min à 1h** avec 2 reviewers des fois pour avoir un feedback plus rapide et diversifié.
  
 ---
  
@@ -68,7 +66,7 @@
  
 **Problème :** Issues de 11h créent des blocages et retardent l'intégration.
  
-**Solution :** Limiter chaque issue à maximum 6 heures et utiliser des sous-tâches (checkboxes) pour les grandes features.
+**Solution :** Limiter chaque issue à maximum 6 heures et utiliser des sous-tâches pour les grandes features.
  
 **Exemple :** Au lieu de "Implémenter filtrage produits (11h)", découper en :
 - Créer ProductFilters (2h)
@@ -85,9 +83,8 @@
 **Problème :** 1 seul reviewer crée un goulot d'étranglement et limite la qualité du feedback.
  
 **Solution :**
-- Exiger 2 approbations avant de merger
+- Exiger 2 approbations pour les grosses feature avant de merger
 - Rotation des reviewers pour partager les connaissances
-- Utiliser GitHub CODEOWNERS pour assigner automatiquement
  
 **Bénéfice attendu :**
 - Feedback plus diversifié
@@ -112,14 +109,13 @@
  
 ---
  
-#### d) Limiter le Work In Progress (WIP)
+#### d) Limiter le Work In Progress 
  
 **Problème :** 4 issues en même temps crée de la dispersion et des conflits de merge.
  
 **Solution :**
 - Limiter à maximum 2 issues en cours par personne
 - Règle : Finir une issue avant d'en commencer une nouvelle
-- Utiliser GitHub Project avec limite WIP
  
 **Bénéfice attendu :**
 - Moins de conflits de merge
@@ -132,7 +128,7 @@
  
 **Problème :** Manque de communication sur l'avancement, découverte tardive de blocages.
  
-**Solution :** Daily stand-up de 10 minutes (ou message Discord) où chacun partage :
+**Solution :** Un petit Daily stand-up de 10 minutes (ou message Discord) où chacun partage :
 1. Ce que j'ai fait hier
 2. Ce que je fais aujourd'hui
 3. Mes blocages éventuels
@@ -141,3 +137,38 @@
 - Détection rapide des problèmes
 - Coordination améliorée
 - Moins de travail en double
+
+## Outil de formatage
+
+### Plugin utilisé
+
+**Nom :** Spotless Maven Plugin  
+**Version :** 2.43.0  
+**Style :** Google Java Format
+
+### Configuration
+
+Le plugin est configuré pour :
+- Formater tous les fichiers Java dans `src/main/java` et `src/test/java`
+- Utiliser le style Google Java Format
+- Retirer les imports inutilisés
+- Ordonner les imports (java, javax, org, com, ca.ulaval)
+- Ajouter une ligne vide à la fin des fichiers
+- Formater le fichier pom.xml
+
+### Commandes
+
+**Vérifier le formatage :**
+```bash
+mvn spotless:check
+```
+
+**Appliquer le formatage automatiquement :**
+```bash
+mvn spotless:apply
+```
+
+### Intégration CI/CD
+
+Le formatage est vérifié automatiquement dans le pipeline CI via la commande `mvn spotless:check`.  
+Tout commit qui ne respecte pas le formatage fera échouer le build.
