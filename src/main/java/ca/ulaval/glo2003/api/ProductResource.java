@@ -1,74 +1,94 @@
 package ca.ulaval.glo2003.api;
 
-import ca.ulaval.glo2003.exceptions.InvalidParameterException;
-import ca.ulaval.glo2003.exceptions.MissingParameterException;
-import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
+import java.util.List;
+
+import ca.ulaval.glo2003.domain.ProductCategory;
+import ca.ulaval.glo2003.domain.ProductFilters;
+import ca.ulaval.glo2003.dto.OfferDto;
 import ca.ulaval.glo2003.dto.ProductDto;
-import ca.ulaval.glo2003.dto.ErrorResponse;
+import ca.ulaval.glo2003.service.OfferService;
+import ca.ulaval.glo2003.dto.ProductResponsedto;
+import ca.ulaval.glo2003.dto.ProductsResponsedto;
+import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.service.ProductService;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-
 
 @Path("/products")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class ProductResource {
 
-    private final ProductService productService;
-    private static final String B_URL = "http://localhost:8080/products/";
+  private static final String BASE_URL_PRODUCTS = "http://localhost:8080/products/";
 
-    public ProductResource() {
-        this.productService = new ProductService();
+        private final ProductService productService;
+        private final OfferService offerService;
+
+        public ProductResource() {
+
+            this.productService = new ProductService();
+            this.offerService = new OfferService();
+        }
+
+  public ProductResource(ProductService productService) {
+    this.productService = productService;
+      this.offerService = new OfferService();
+  }
+
+  @POST
+  public Response createProduct(@HeaderParam("X-Seller-Id") String sellerId, ProductDto request) {
+
+    String productId = productService.createProduct(request, sellerId);
+    String location = BASE_URL_PRODUCTS + productId;
+
+    return Response.status(Response.Status.CREATED).header("Location", location).build();
+  }
+
+  @GET
+  public Response getProducts(
+      @QueryParam("sellerId") String sellerId,
+      @QueryParam("title") String title,
+      @QueryParam("category") String category,
+      @QueryParam("minPrice") Double minPrice,
+      @QueryParam("maxPrice") Double maxPrice) {
+
+    ProductCategory categoryEnum = null;
+    if (category != null && !category.trim().isEmpty()) {
+      try {
+        categoryEnum = ProductCategory.valueOf(category.toUpperCase());
+      } catch (IllegalArgumentException e) {
+        throw new InvalidParameterException(
+            "Invalid category: '"
+                + category
+                + "'. "
+                + "Accepted values: beauty, electronics, sports, apparel, housing");
+      }
     }
+
+    ProductFilters filters = new ProductFilters(sellerId, title, categoryEnum, minPrice, maxPrice);
+
+    List<ProductResponsedto> products = productService.getFilteredProducts(filters);
+
+    return Response.ok(new ProductsResponsedto(products)).build();
+  }
 
     @POST
-    public Response creerProduit(
-            @HeaderParam("X-Seller-Id") String sellerIdHeader,
-            ProductDto request) {
+    @Path("{productId}/offers")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response createOffer(
+            @HeaderParam("X-Buyer-Username") String buyerUsername,
+            @PathParam("productId") String productId,
+            OfferDto request) {
 
-        try {
-            String produitId = productService.createProduct(request, sellerIdHeader);
+        OfferDto response = offerService.createOffer(request, productId, buyerUsername);
 
-            String location = B_URL + produitId;
-
-            return Response
-                    .status(Response.Status.CREATED)
-                    .header("Location", location)
-                    .build();
-
-        } catch (MissingParameterException e) {
-
-            ErrorResponse error = new ErrorResponse("MISSING_PARAMETER", e.getMessage());
-            return Response
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity(error)
-                    .build();
-
-        } catch (InvalidParameterException e) {
-
-            ErrorResponse error = new ErrorResponse("INVALID_PARAMETER", e.getMessage());
-            return Response
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity(error)
-                    .build();
-
-        } catch (ItemNotFoundException e) {
-
-            ErrorResponse error = new ErrorResponse("NOT_FOUND", e.getMessage());
-            return Response
-                    .status(Response.Status.NOT_FOUND)
-                    .entity(error)
-                    .build();
-
-        } catch (Exception e) {
-
-            ErrorResponse erreur = new ErrorResponse("INTERNAL_ERROR", "Une erreur interne s'est produite");
-            return Response
-                    .status(Response.Status.INTERNAL_SERVER_ERROR)
-                    .entity(erreur)
-                    .build();
-        }
+        return Response
+                .status(Response.Status.CREATED)
+                .entity(response)
+                .build();
     }
+
 }
+
