@@ -116,7 +116,7 @@ public class SellerServiceTest {
   @Test
   void givenPhoneNumberWithLessThan11Digits_whenCreateSeller_thenThrowsInvalidParameterException() {
     SellerDto request = createValidSellerDto();
-    request.setPhoneNumber("1234567890"); // 10 chiffres
+    request.setPhoneNumber("1234567890");
 
     assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(request));
   }
