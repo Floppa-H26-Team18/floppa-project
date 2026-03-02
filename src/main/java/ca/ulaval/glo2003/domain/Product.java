@@ -1,5 +1,6 @@
 package ca.ulaval.glo2003.domain;
-
+import java.util.List;
+import java.util.ArrayList;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -16,6 +17,7 @@ public class Product {
   private final ProductCategory category;
   private final LocalDateTime createdAt;
   private final String sellerId;
+    private final List<Offer> offers = new ArrayList<>();
 
   public Product(
       String title,
@@ -89,4 +91,15 @@ public class Product {
   public String getSellerId() {
     return sellerId;
   }
+    public List<Offer> getOffer() {
+        return offers;
+    }
+    public boolean hasOfferFromBuyer(String buyerUsername) {
+        return this.offers.stream()
+                .anyMatch(offer -> offer.getBuyerUsername().equals(buyerUsername));
+    }
+
+    public void addOffer(Offer offer) {
+        this.offers.add(offer);
+    }
 }
