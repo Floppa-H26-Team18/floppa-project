@@ -16,8 +16,6 @@ public class OfferMapper {
     }
     public static OfferDto toDto(Offer offer) {
         return new OfferDto(
-                offer.getId(),
-                offer.getProductId(),
                 offer.getBuyerUsername(),
                 offer.getAmount(),
                 offer.getMessage(),
