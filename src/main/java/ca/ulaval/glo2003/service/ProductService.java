@@ -13,30 +13,29 @@ import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.mappers.ProductMapper;
-import ca.ulaval.glo2003.dto.OfferStatistics;
-import ca.ulaval.glo2003.dto.ProductDto;
-import ca.ulaval.glo2003.mappers.ProductMapper;
+import ca.ulaval.glo2003.dto.OfferStatisticsDto;
 import ca.ulaval.glo2003.repository.ProductRepository;
 import ca.ulaval.glo2003.repository.SellerRepository;
 import ca.ulaval.glo2003.repository.OfferRepository;
+import ca.ulaval.glo2003.domain.Offer;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.List;
 
 public class ProductService {
   private final ProductRepository productRepository;
   private final SellerRepository sellerRepository;
-    private static final double PRIX_MINIMUM =1.0;
+  private final OfferRepository offerRepository;
+  private static final double PRIX_MINIMUM =1.0;
 
-  public ProductService(ProductRepository productRepository, SellerRepository sellerRepository) {
+  public ProductService(ProductRepository productRepository, SellerRepository sellerRepository, OfferRepository offerRepository) {
     this.productRepository = productRepository;
     this.sellerRepository = sellerRepository;
-
+    this.offerRepository = offerRepository;
   }
 
   public ProductService() {
-    this(ProductRepository.getInstance(), new SellerRepository());
+    this(ProductRepository.getInstance(), new SellerRepository(), new OfferRepository());
   }
 
   public String createProduct(ProductDto requete, String vendeurId) {
@@ -77,7 +76,7 @@ public class ProductService {
     public ProductDto getProduct(String productId) {
         Product product = productRepository.findById(productId);
         Seller seller = sellerRepository.findSellerById(product.getSellerId());
-        OfferStatistics offersStats = calculateOfferStatistics(productId);
+        OfferStatisticsDto offersStats = calculateOfferStatistics(productId);
         return ProductMapper.toDto(product, seller, offersStats);
     }
 
@@ -87,22 +86,20 @@ public class ProductService {
           String.format("Le vendeur avec l'ID '%s' n'existe pas", vendeurId));
     }
   }
-    private OfferStatistics calculateOfferStatistics(String productId) {
-        List<ca.ulaval.glo2003.domain.Offer> offers = offerRepository.findByProductId(productId);
+    private OfferStatisticsDto calculateOfferStatistics(String productId) {
+        List<Offer> offers = offerRepository.findByProductId(productId);
         int count = offers.size();
+
         if (count == 0) {
-            return new OfferStatistics(0, null);
+            return new OfferStatisticsDto(0, null);
         }
-        BigDecimal sum = offers.stream()
-                .map(ca.ulaval.glo2003.domain.Offer::getAmount)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-        double avgAmount = sum.divide(
-                BigDecimal.valueOf(count),
-                2,
-                RoundingMode.HALF_UP
-        ).doubleValue();
+        double sum = offers.stream()
+                .mapToDouble(Offer::getAmount)
+                .sum();
+        double avgAmount = BigDecimal.valueOf(sum)
+                .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
+                .doubleValue();
 
-        return new OfferStatistics(count, avgAmount);
+        return new OfferStatisticsDto(count, avgAmount);
     }
-
 }

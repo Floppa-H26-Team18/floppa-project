@@ -6,9 +6,10 @@ import ca.ulaval.glo2003.domain.ProductCategory;
 
 public class ProductDto {
   private String title;
-    private SellerIdNameDto seller;
-    private OfferStatistics offers;
+  private SellerIdNameDto seller;
+  private OfferStatisticsDto offers;
   private String id;
+  private String createdAt;
   private String description;
   private double suggestedPrice;
   private String category;
@@ -23,6 +24,8 @@ public class ProductDto {
     return id;
   }
 
+  public String getCreatedAt() { return createdAt; }
+
   public String getDescription() {
     return description;
   }
@@ -34,6 +37,8 @@ public class ProductDto {
   public String getCategory() {
     return category;
   }
+
+  public void setCreatedAt(String createdAt) { this.createdAt = createdAt; }
 
   public void setTitle(String title) {
     this.title = title;
@@ -67,7 +72,6 @@ public class ProductDto {
   }
 
   private List<OfferDto> offres = new ArrayList<>();
-
   public List<OfferDto> getOffres() {
     return offres;
   }
@@ -80,7 +84,7 @@ public class ProductDto {
 
     public void setSeller(SellerIdNameDto seller) { this.seller = seller; }
 
-    public OfferStatistics getOffers() { return offers; }
+    public OfferStatisticsDto getOffers() { return offers; }
 
-    public void setOffers(OfferStatistics offers) { this.offers = offers; }
+    public void setOffers(OfferStatisticsDto offers) { this.offers = offers; }
 }

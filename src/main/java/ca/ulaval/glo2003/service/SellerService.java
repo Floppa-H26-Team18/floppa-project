@@ -18,7 +18,7 @@ public class SellerService {
     private static final Pattern EMAIL_PATTERN = Pattern.compile(
             "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
     );
-    private static final Pattern PHONE_PATTERN = Pattern.compile("^\\d{11}$");
+    private static final Pattern PHONE_PATTERN = Pattern.compile("^\\d{11,}$");
 
     public SellerService() {
         this.sellerRepository = new SellerRepository();
@@ -44,7 +44,7 @@ public class SellerService {
         validateRequiredField("bio", request.getBio());
 
         if (request.getBirthdate() == null) {
-            throw new MissingParameterException("Paramètre manquant : birthdate");
+            throw new MissingParameterException("Le paramètre 'birthdate' est obligatoire.");
         }
 
         validateEmail(request.getEmail());
@@ -54,32 +54,30 @@ public class SellerService {
 
     private void validateRequiredField(String fieldName, String value) {
         if (value == null || value.trim().isEmpty()) {
-            throw new MissingParameterException("Paramètre manquant : " + fieldName);
+            throw new MissingParameterException("Le paramètre '" + fieldName + "' est obligatoire.");
         }
     }
 
     private void validateEmail(String email) {
         if (!EMAIL_PATTERN.matcher(email).matches()) {
-            throw new InvalidParameterException("Paramètre invalide: l'email doit être une adresse email valide");
+            throw new InvalidParameterException("Le paramètre 'email' doit être une adresse courriel valide.");
         }
     }
 
     private void validatePhoneNumber(String phoneNumber) {
         if (!PHONE_PATTERN.matcher(phoneNumber).matches()) {
-            throw new InvalidParameterException("Paramètre invalide: le numéro de téléphone doit etre valide.");
+            throw new InvalidParameterException("Le paramètre 'phoneNumber' doit contenir exactement 11 chiffres.");
         }
     }
 
     private void validateAge(LocalDate birthdate) {
         if (birthdate.isAfter(LocalDate.now())) {
-            throw new InvalidParameterException("Paramètre invalide: la date de naissance ne peut pas être dans le futur");
+            throw new InvalidParameterException("Le paramètre 'birthdate' ne peut pas être une date dans le futur.");
         }
 
         int age = Period.between(birthdate, LocalDate.now()).getYears();
         if (age < MINIMUM_AGE) {
-            throw new InvalidParameterException(
-                    "Paramètre invalide: le vendeur doit avoir au moins " + MINIMUM_AGE + " ans"
-            );
+            throw new InvalidParameterException("Le paramètre 'birthdate' indique que le vendeur doit avoir au moins \" + MINIMUM_AGE + \" ans\".");
         }
     }
 }
