@@ -3,49 +3,90 @@ package ca.ulaval.glo2003.domain;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+import ca.ulaval.glo2003.exceptions.InvalidParameterException;
+import ca.ulaval.glo2003.exceptions.MissingParameterException;
+
 public class Product {
-    private final String id;
-    private final String title;
-    private final String description;
-    private final double suggestedPrice;
-    private final ProductCategory category;
-    private final LocalDateTime createdAt;
-    private final String sellerId;
+  private static final double MINIMUM_PRICE = 1.0;
 
-    public Product(String title, String description, double suggestPrice, ProductCategory category,
-                   String vendeurId){
-        this.id = UUID.randomUUID().toString();
-        this.title = title;
-        this.description = description;
-        this.suggestedPrice = suggestPrice;
-        this.category = category;
-        this.createdAt = LocalDateTime.now();
-        this.sellerId = vendeurId;
+  private final String id;
+  private final String title;
+  private final String description;
+  private final double suggestedPrice;
+  private final ProductCategory category;
+  private final LocalDateTime createdAt;
+  private final String sellerId;
+
+  public Product(
+      String title,
+      String description,
+      double suggestedPrice,
+      ProductCategory category,
+      String sellerId) {
+    validateTitle(title);
+    validateDescription(description);
+    validatePrice(suggestedPrice);
+    validateCategory(category);
+
+    this.id = UUID.randomUUID().toString();
+    this.title = title;
+    this.description = description;
+    this.suggestedPrice = suggestedPrice;
+    this.category = category;
+    this.createdAt = LocalDateTime.now();
+    this.sellerId = sellerId;
+  }
+
+  private void validateTitle(String title) {
+    if (title == null || title.trim().isEmpty()) {
+      throw new MissingParameterException("Le titre est requis");
     }
+  }
 
-    public String getId(){
-        return this.id;
+  private void validateDescription(String description) {
+    if (description == null || description.trim().isEmpty()) {
+      throw new MissingParameterException("La description est requise");
     }
+  }
 
-    public String getTitle(){return this.title;}
-
-    public String getDescription(){
-        return this.description;
+  private void validatePrice(double price) {
+    if (price < MINIMUM_PRICE) {
+      throw new InvalidParameterException(
+          "Le prix suggéré doit être d'au moins " + MINIMUM_PRICE + "$");
     }
+  }
 
-    public double getSuggestedPrice(){
-        return this.suggestedPrice;
+  private void validateCategory(ProductCategory category) {
+    if (category == null) {
+      throw new MissingParameterException("La catégorie est requise");
     }
+  }
 
-    public ProductCategory getCategory(){
-        return this.category;
-    }
+  public String getId() {
+    return id;
+  }
 
-    public LocalDateTime getCreatedAt(){
-        return this.createdAt;
-    }
+  public String getTitle() {
+    return title;
+  }
 
-    public String getSellerId() {
-        return sellerId;
-    }
+  public String getDescription() {
+    return description;
+  }
+
+  public double getSuggestedPrice() {
+    return suggestedPrice;
+  }
+
+  public ProductCategory getCategory() {
+    return category;
+  }
+
+  public LocalDateTime getCreatedAt() {
+    return createdAt;
+  }
+
+  public String getSellerId() {
+    return sellerId;
+  }
 }
