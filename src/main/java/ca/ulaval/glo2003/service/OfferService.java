@@ -16,7 +16,7 @@ public class OfferService {
     private static final int MIN_MESSAGE_LENGTH = 50;
 
     public OfferService() {
-        this.productRepository = new ProductRepository();
+        this.productRepository = ProductRepository.getInstance();
     }
 
     public OfferDto createOffer(OfferDto offerDto, String productId, String buyerUsername) {
@@ -52,7 +52,7 @@ public class OfferService {
     }
 
     private Product getExistingProduct(String productId) {
-        Product product = productRepository.getProductById(productId);
+        Product product = productRepository.findById(productId);
 
         if (product == null) {
             throw new ItemNotFoundException(
@@ -89,11 +89,10 @@ public class OfferService {
             );
         }
     }
-
     private void validateAmount(double amount, Product product) {
-        if (amount < product.getSuggestPrice()) {
+        if (amount < product.getSuggestedPrice()) {
             throw new InvalidParameterException(
-                    "Le montant minimal doit être de " + product.getSuggestPrice()
+                    "Le montant minimal doit être de " + product.getSuggestedPrice()
             );
         }
     }
