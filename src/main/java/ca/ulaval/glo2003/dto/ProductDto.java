@@ -24,7 +24,9 @@ public class ProductDto {
     return id;
   }
 
-  public String getCreatedAt() { return createdAt; }
+  public String getCreatedAt() {
+    return createdAt;
+  }
 
   public String getDescription() {
     return description;
@@ -38,7 +40,9 @@ public class ProductDto {
     return category;
   }
 
-  public void setCreatedAt(String createdAt) { this.createdAt = createdAt; }
+  public void setCreatedAt(String createdAt) {
+    this.createdAt = createdAt;
+  }
 
   public void setTitle(String title) {
     this.title = title;
@@ -74,9 +78,9 @@ public class ProductDto {
   private List<OfferDto> offres = new ArrayList<>();
   public List<OfferDto> getOffres() {
     return offres;
-  }
+}
 
-  public void setOffres(List<OfferDto> offres) {
+public void setOffres(List<OfferDto> offres) {
     this.offres = offres;
 }
 
@@ -84,7 +88,11 @@ public class ProductDto {
 
     public void setSeller(SellerIdNameDto seller) { this.seller = seller; }
 
-    public OfferStatisticsDto getOffers() { return offers; }
+  public OfferStatisticsDto getOffers() {
+    return offers;
+  }
 
-    public void setOffers(OfferStatisticsDto offers) { this.offers = offers; }
+  public void setOffers(OfferStatisticsDto offers) {
+    this.offers = offers;
+  }
 }

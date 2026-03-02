@@ -15,21 +15,15 @@ public final class SellerMapper {
     return seller;
   }
 
-    public static SellerDto toDto(Seller seller) {
-        SellerDto dto = new SellerDto();
-        dto.setName(seller.getName());
-        dto.setBirthdate(seller.getBirthdate());
-        dto.setEmail(seller.getEmail());
-        dto.setPhoneNumber(seller.getPhoneNumber());
-        dto.setBio(seller.getBio());
-        dto.setProduct(
-                seller.getProducts()
-                        .stream()
-                        .map(ProductMapper::toBasicDto)
-                        .toList()
-        );
+  public static SellerDto toDto(Seller seller) {
+    SellerDto dto = new SellerDto();
+    dto.setName(seller.getName());
+    dto.setBirthdate(seller.getBirthdate());
+    dto.setEmail(seller.getEmail());
+    dto.setPhoneNumber(seller.getPhoneNumber());
+    dto.setBio(seller.getBio());
+    dto.setProduct(seller.getProducts().stream().map(ProductMapper::toBasicDto).toList());
 
-
-        return dto;
-    }
+    return dto;
+  }
 }
