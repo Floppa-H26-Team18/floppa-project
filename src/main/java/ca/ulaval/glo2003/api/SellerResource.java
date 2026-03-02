@@ -16,6 +16,10 @@ public class SellerResource {
 
   private final SellerService sellerService;
 
+  public SellerResource(SellerService sellerService) {
+    this.sellerService = sellerService;
+  }
+
   public SellerResource() {
     this.sellerService = new SellerService();
   }

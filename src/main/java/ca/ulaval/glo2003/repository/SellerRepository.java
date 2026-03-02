@@ -9,7 +9,18 @@ import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 
 public class SellerRepository {
 
-  private static final Map<String, Seller> sellers = new HashMap<>();
+  private static final SellerRepository INSTANCE = new SellerRepository();
+  private final Map<String, Seller> sellers = new HashMap<>();
+
+  private SellerRepository() {}
+
+  public static SellerRepository getInstance() {
+    return INSTANCE;
+  }
+
+  public void clear() {
+    sellers.clear();
+  }
 
   public void save(Seller seller) {
     sellers.put(seller.getId(), seller);

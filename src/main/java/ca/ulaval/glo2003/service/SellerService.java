@@ -19,8 +19,12 @@ public class SellerService {
       Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
   private static final Pattern PHONE_PATTERN = Pattern.compile("^\\d{11,}$");
 
+  public SellerService(SellerRepository sellerRepository) {
+    this.sellerRepository = sellerRepository;
+  }
+
   public SellerService() {
-    this.sellerRepository = new SellerRepository();
+    this.sellerRepository = SellerRepository.getInstance();
   }
 
   public String createSeller(SellerDto request) {
