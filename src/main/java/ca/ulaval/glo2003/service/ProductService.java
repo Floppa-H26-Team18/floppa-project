@@ -9,7 +9,6 @@ import ca.ulaval.glo2003.domain.ProductFilters;
 import ca.ulaval.glo2003.dto.ProductDto;
 import ca.ulaval.glo2003.dto.ProductResponsedto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
-import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.mappers.ProductMapper;

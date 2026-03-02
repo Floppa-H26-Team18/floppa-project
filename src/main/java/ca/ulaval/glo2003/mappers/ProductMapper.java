@@ -17,9 +17,7 @@ public final class ProductMapper {
     dto.setTitle(product.getTitle());
     dto.setDescription(product.getDescription());
     dto.setSuggestedPrice(product.getSuggestedPrice());
-      dto.setOffres(product.getOffer().stream()
-              .map(OfferMapper::toDto)
-              .collect(Collectors.toList()));
+    dto.setOffres(product.getOffer().stream().map(OfferMapper::toDto).collect(Collectors.toList()));
     return dto;
   }
 

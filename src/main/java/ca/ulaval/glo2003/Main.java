@@ -8,12 +8,13 @@ import org.glassfish.jersey.server.ResourceConfig;
 public class Main {
   public static final String BASE_URI = "http://0.0.0.0:8080/";
 
-    public static void startServer() {
-        final ResourceConfig rc = new ResourceConfig()
-                .packages("ca.ulaval.glo2003.api")
-                .packages("ca.ulaval.glo2003.exceptions.mapper");
-        GrizzlyHttpServerFactory.createHttpServer(URI.create(BASE_URI), rc);
-    }
+  public static void startServer() {
+    final ResourceConfig rc =
+        new ResourceConfig()
+            .packages("ca.ulaval.glo2003.api")
+            .packages("ca.ulaval.glo2003.exceptions.mapper");
+    GrizzlyHttpServerFactory.createHttpServer(URI.create(BASE_URI), rc);
+  }
 
   public static void main(String[] args) {
     startServer();

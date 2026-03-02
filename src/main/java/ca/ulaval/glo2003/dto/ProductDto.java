@@ -1,6 +1,7 @@
 package ca.ulaval.glo2003.dto;
-import java.util.List;
+
 import java.util.ArrayList;
+import java.util.List;
 
 import ca.ulaval.glo2003.domain.ProductCategory;
 
@@ -65,12 +66,13 @@ public class ProductDto {
     this.id = id;
   }
 
-    private List<OfferDto> offres = new ArrayList<>();
-public List<OfferDto> getOffres() {
-    return offres;
-}
+  private List<OfferDto> offres = new ArrayList<>();
 
-public void setOffres(List<OfferDto> offres) {
+  public List<OfferDto> getOffres() {
+    return offres;
+  }
+
+  public void setOffres(List<OfferDto> offres) {
     this.offres = offres;
-}
+  }
 }
