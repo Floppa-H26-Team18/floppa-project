@@ -9,10 +9,18 @@ import java.util.stream.Collectors;
 import ca.ulaval.glo2003.domain.Offer;
 
 public class OfferRepository {
-  private final Map<String, Offer> offers;
+  private static final OfferRepository INSTANCE = new OfferRepository();
 
-  public OfferRepository() {
-    this.offers = new HashMap<>();
+  private final Map<String, Offer> offers = new HashMap<>();
+
+  private OfferRepository() {}
+
+  public static OfferRepository getInstance() {
+    return INSTANCE;
+  }
+
+  public void clear(){
+    offers.clear();
   }
 
   public Offer save(Offer offer) {
@@ -47,7 +55,4 @@ public class OfferRepository {
         .collect(Collectors.toList());
   }
 
-  public void clear() {
-    offers.clear();
-  }
 }

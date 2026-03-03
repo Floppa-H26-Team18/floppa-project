@@ -15,9 +15,14 @@ public class OfferService {
   private final ProductRepository productRepository;
   private static final int MIN_MESSAGE_LENGTH = 50;
 
-  public OfferService() {
-    this.productRepository = ProductRepository.getInstance();
+  public OfferService(ProductRepository productRepository) {
+    this.productRepository = productRepository;
   }
+
+  public OfferService() {
+    this(ProductRepository.getInstance());
+  }
+
 
   public OfferDto createOffer(OfferDto offerDto, String productId, String buyerUsername) {
 

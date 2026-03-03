@@ -37,7 +37,7 @@ public class ProductService {
   }
 
   public ProductService() {
-    this(ProductRepository.getInstance(), SellerRepository.getInstance(), new OfferRepository());
+    this(ProductRepository.getInstance(), SellerRepository.getInstance(), OfferRepository.getInstance());
   }
 
   public String createProduct(ProductDto requete, String vendeurId) {
