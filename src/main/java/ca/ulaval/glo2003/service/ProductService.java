@@ -1,31 +1,43 @@
 package ca.ulaval.glo2003.service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import ca.ulaval.glo2003.domain.Offer;
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.ProductFilters;
+import ca.ulaval.glo2003.domain.Seller;
+import ca.ulaval.glo2003.dto.OfferStatisticsDto;
 import ca.ulaval.glo2003.dto.ProductDto;
 import ca.ulaval.glo2003.dto.ProductResponsedto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.mappers.ProductMapper;
+import ca.ulaval.glo2003.repository.OfferRepository;
 import ca.ulaval.glo2003.repository.ProductRepository;
 import ca.ulaval.glo2003.repository.SellerRepository;
 
 public class ProductService {
   private final ProductRepository productRepository;
   private final SellerRepository sellerRepository;
+  private final OfferRepository offerRepository;
+  private static final double PRIX_MINIMUM = 1.0;
 
-  public ProductService(ProductRepository productRepository, SellerRepository sellerRepository) {
+  public ProductService(
+      ProductRepository productRepository,
+      SellerRepository sellerRepository,
+      OfferRepository offerRepository) {
     this.productRepository = productRepository;
     this.sellerRepository = sellerRepository;
+    this.offerRepository = offerRepository;
   }
 
   public ProductService() {
-    this(ProductRepository.getInstance(), new SellerRepository());
+    this(ProductRepository.getInstance(), SellerRepository.getInstance(), new OfferRepository());
   }
 
   public String createProduct(ProductDto requete, String vendeurId) {
@@ -64,10 +76,33 @@ public class ProductService {
     return filteredProducts.stream().map(ProductMapper::toResponseDto).collect(Collectors.toList());
   }
 
+  public ProductDto getProduct(String productId) {
+    Product product = productRepository.findById(productId);
+    Seller seller = sellerRepository.findSellerById(product.getSellerId());
+    OfferStatisticsDto offersStats = calculateOfferStatistics(productId);
+    return ProductMapper.toDto(product, seller, offersStats);
+  }
+
   private void validateSellerExists(String vendeurId) {
     if (!sellerRepository.existSeller(vendeurId)) {
       throw new ItemNotFoundException(
           String.format("Le vendeur avec l'ID '%s' n'existe pas", vendeurId));
     }
+  }
+
+  private OfferStatisticsDto calculateOfferStatistics(String productId) {
+    List<Offer> offers = offerRepository.findByProductId(productId);
+    int count = offers.size();
+
+    if (count == 0) {
+      return new OfferStatisticsDto(0, null);
+    }
+    double sum = offers.stream().mapToDouble(Offer::getAmount).sum();
+    double avgAmount =
+        BigDecimal.valueOf(sum)
+            .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
+            .doubleValue();
+
+    return new OfferStatisticsDto(count, avgAmount);
   }
 }

@@ -11,8 +11,8 @@ import jakarta.ws.rs.ext.Provider;
 public class ItemNotFoundExceptionMapper implements ExceptionMapper<ItemNotFoundException> {
   @Override
   public Response toResponse(ItemNotFoundException exception) {
-    ErrorResponse error = new ErrorResponse("ITEM_NOT_FOUND", exception.getMessage());
+    ErrorResponse error = new ErrorResponse("NOT_FOUND", exception.getMessage());
 
-    return Response.status(Response.Status.BAD_REQUEST).entity(error).build();
+    return Response.status(Response.Status.NOT_FOUND).entity(error).build();
   }
 }

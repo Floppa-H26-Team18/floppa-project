@@ -1,14 +1,15 @@
 package ca.ulaval.glo2003.dto;
-
-import java.util.ArrayList;
 import java.util.List;
+import java.util.ArrayList;
 
 import ca.ulaval.glo2003.domain.ProductCategory;
 
 public class ProductDto {
   private String title;
-
+  private SellerIdNameDto seller;
+  private OfferStatisticsDto offers;
   private String id;
+  private String createdAt;
   private String description;
   private double suggestedPrice;
   private String category;
@@ -23,6 +24,10 @@ public class ProductDto {
     return id;
   }
 
+  public String getCreatedAt() {
+    return createdAt;
+  }
+
   public String getDescription() {
     return description;
   }
@@ -33,6 +38,10 @@ public class ProductDto {
 
   public String getCategory() {
     return category;
+  }
+
+  public void setCreatedAt(String createdAt) {
+    this.createdAt = createdAt;
   }
 
   public void setTitle(String title) {
@@ -67,12 +76,23 @@ public class ProductDto {
   }
 
   private List<OfferDto> offres = new ArrayList<>();
-
   public List<OfferDto> getOffres() {
     return offres;
+}
+
+public void setOffres(List<OfferDto> offres) {
+    this.offres = offres;
+}
+
+    public SellerIdNameDto getSeller() { return seller; }
+
+    public void setSeller(SellerIdNameDto seller) { this.seller = seller; }
+
+  public OfferStatisticsDto getOffers() {
+    return offers;
   }
 
-  public void setOffres(List<OfferDto> offres) {
-    this.offres = offres;
+  public void setOffers(OfferStatisticsDto offers) {
+    this.offers = offers;
   }
 }

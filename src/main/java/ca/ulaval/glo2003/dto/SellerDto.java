@@ -4,38 +4,35 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-
 public class SellerDto {
 
   private String id;
-
   private LocalDateTime createdAt;
-
-  @NotBlank(message = "Paramètre manquant : name")
   private String name;
-
-  @NotNull(message = "Paramètre manquant : birthdate")
   private LocalDate birthdate;
-
-  @NotBlank(message = "Paramètre manquant : email")
   private String email;
-
-  @NotBlank(message = "Paramètre manquant : phoneNumber")
   private String phoneNumber;
-
-  @NotBlank(message = "Paramètre manquant : bio")
   private String bio;
-
   private List<ProductDto> products;
-
-  public String getName() {
-    return name;
-  }
 
   public String getId() {
     return id;
+  }
+
+  public void setId(String id) {
+    this.id = id;
+  }
+
+  public LocalDateTime getCreatedAt() {
+    return createdAt;
+  }
+
+  public void setCreatedAt(LocalDateTime createdAt) {
+    this.createdAt = createdAt;
+  }
+
+  public String getName() {
+    return name;
   }
 
   public void setName(String name) {
@@ -48,10 +45,6 @@ public class SellerDto {
 
   public void setBirthdate(LocalDate birthdate) {
     this.birthdate = birthdate;
-  }
-
-  public LocalDateTime getCreatedAt() {
-    return this.createdAt;
   }
 
   public String getEmail() {
@@ -78,19 +71,11 @@ public class SellerDto {
     this.bio = bio;
   }
 
-  public void setProduct(List<ProductDto> products) {
-    this.products = products;
-  }
-
   public List<ProductDto> getProducts() {
     return products;
   }
 
-  public void setId(String id) {
-    this.id = id;
-  }
-
-  public void setCreatedAt(LocalDateTime createdAt) {
-    this.createdAt = createdAt;
+  public void setProduct(List<ProductDto> products) {
+    this.products = products;
   }
 }

@@ -17,14 +17,15 @@ import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.ProductFilters;
 import ca.ulaval.glo2003.dto.ProductResponsedto;
+import ca.ulaval.glo2003.repository.OfferRepository;
 import ca.ulaval.glo2003.repository.ProductRepository;
 import ca.ulaval.glo2003.repository.SellerRepository;
 
 public class ProductServiceTest {
 
   @Mock private ProductRepository productRepository;
-
   @Mock private SellerRepository sellerRepository;
+  @Mock private OfferRepository offerRepository;
 
   private ProductService productService;
 
@@ -32,7 +33,7 @@ public class ProductServiceTest {
   void setUp() {
     MockitoAnnotations.openMocks(this);
 
-    productService = new ProductService(productRepository, sellerRepository);
+    productService = new ProductService(productRepository, sellerRepository, offerRepository);
   }
 
   @Test
