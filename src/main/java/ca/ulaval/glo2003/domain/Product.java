@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import ca.ulaval.glo2003.exceptions.InvalidParameterException;
+import ca.ulaval.glo2003.dto.OfferDto;import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 
 public class Product {
@@ -18,7 +18,7 @@ public class Product {
   private final ProductCategory category;
   private final LocalDateTime createdAt;
   private final String sellerId;
-  private final List<Offer> offers = new ArrayList<>();
+  private List<Offer> offers = new ArrayList<>();
 
   public Product(
       String title,
@@ -94,6 +94,30 @@ public class Product {
   }
 
   public List<Offer> getOffers() {
+    return offers;
+  }
+
+  public double getAverageOfferAmount() {
+    if (offers == null || offers.isEmpty())
+      return 0.0;
+    return offers.stream().
+            mapToDouble(Offer::getAmount)
+            .average().orElse(0.0);
+  }
+
+  public double getminAmount(){
+    if (offers == null || offers.isEmpty())
+      return 0.0;
+    return offers.stream().mapToDouble(Offer::getAmount).min().orElse(0.0);
+  }
+
+  public double getmaxAmount(){
+    if (offers == null || offers.isEmpty())
+      return 0.0;
+    return offers.stream().mapToDouble(Offer::getAmount).max().orElse(0.0);
+  }
+
+  public List<Offer> getOffer() {
     return offers;
   }
 

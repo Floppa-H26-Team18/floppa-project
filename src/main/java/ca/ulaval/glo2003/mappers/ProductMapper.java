@@ -1,6 +1,6 @@
 package ca.ulaval.glo2003.mappers;
 
-import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatter;import java.util.stream.Collectors;
 
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.Seller;
@@ -40,6 +40,12 @@ public final class ProductMapper {
     dto.setDescription(product.getDescription());
     dto.setSuggestedPrice(product.getSuggestedPrice());
     dto.setCategory(product.getCategory().name().toLowerCase());
+    dto.setAvgAmount(product.getAverageOfferAmount());
+    dto.setMinAmount(product.getminAmount());
+    dto.setMaxAmount(product.getmaxAmount());
+    dto.setOffers(product.getOffer().stream()
+            .map(OfferMapper::toDto)
+            .collect(Collectors.toList()));
     return dto;
   }
 }

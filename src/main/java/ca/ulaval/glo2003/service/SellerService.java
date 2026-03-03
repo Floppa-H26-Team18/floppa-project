@@ -46,7 +46,7 @@ public class SellerService {
     validateRequiredField("phoneNumber", request.getPhoneNumber());
     validateRequiredField("bio", request.getBio());
 
-    if (request.getBirthdate() == null) {
+    if (request.getBirthdate() == null || request.getBirthdate().toString().isEmpty()) {
       throw new MissingParameterException("Le paramètre 'birthdate' est obligatoire.");
     }
 

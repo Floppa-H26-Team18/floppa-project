@@ -2,13 +2,13 @@ package ca.ulaval.glo2003.api;
 
 import java.util.List;
 
+import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.ProductFilters;
-import ca.ulaval.glo2003.dto.OfferDto;
-import ca.ulaval.glo2003.dto.ProductDto;
-import ca.ulaval.glo2003.dto.ProductResponseDto;
-import ca.ulaval.glo2003.dto.ProductsResponseDto;
+import ca.ulaval.glo2003.domain.Seller;
+import ca.ulaval.glo2003.dto.*;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
+import ca.ulaval.glo2003.mappers.ProductMapper;
 import ca.ulaval.glo2003.service.OfferService;
 import ca.ulaval.glo2003.service.ProductService;
 
@@ -72,6 +72,7 @@ public class ProductResource {
 
     return Response.ok(new ProductsResponseDto(products)).build();
   }
+
 
   @POST
   @Path("{productId}/offers")

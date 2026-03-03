@@ -1,11 +1,15 @@
 package ca.ulaval.glo2003.dto;
 
-public class ProductDto {
+import ca.ulaval.glo2003.domain.Offer;import java.util.ArrayList;import java.util.List;public class ProductDto {
   private String id;
   private String title;
   private String description;
   private double suggestedPrice;
   private String category;
+  private double avgAmount;
+  private double minAmount;
+  private double maxAmount;
+  private List<OfferDto> offers = new ArrayList<>();
 
   public ProductDto() {}
 
@@ -47,5 +51,36 @@ public class ProductDto {
 
   public void setCategory(String category) {
     this.category = category;
+  }
+
+  public double getAvgAmount() {
+    return avgAmount;
+  }
+
+  public double getMinAmount() {
+    return minAmount;
+  }
+
+  public double getMaxAmount() {
+    return maxAmount;
+  }
+
+  public List<OfferDto> getOffers() {
+    return offers;
+  }
+
+  public void setOffers(List<OfferDto> offers) {
+    this.offers = offers;
+  }
+  public void setAvgAmount(double averageOfferAmount) {
+    this.avgAmount = averageOfferAmount;
+  }
+
+  public void setMinAmount(double minAmount) {
+    this.minAmount = minAmount;
+  }
+
+  public void setMaxAmount(double maxAmount) {
+    this.maxAmount = maxAmount;
   }
 }

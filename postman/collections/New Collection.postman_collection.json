@@ -1149,6 +1149,18 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "GET SELLER",
+      "id": "faac6505-e063-43fe-b940-ba9fb23cb22b",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
     }
   ]
 }
