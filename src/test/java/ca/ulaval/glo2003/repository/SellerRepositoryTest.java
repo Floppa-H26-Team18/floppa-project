@@ -25,6 +25,7 @@ public class SellerRepositoryTest {
   void setUp() {
     sellerRepository = SellerRepository.getInstance();
     sellerRepository.clear();
+
     seller = createValidSeller();
     sellerRepository.save(seller);
   }

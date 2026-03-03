@@ -19,7 +19,7 @@ public class OfferRepository {
     return INSTANCE;
   }
 
-  public void clear(){
+  public void clear() {
     offers.clear();
   }
 
@@ -54,5 +54,4 @@ public class OfferRepository {
         .filter(offer -> offer.getProductId().equals(productId))
         .collect(Collectors.toList());
   }
-
 }

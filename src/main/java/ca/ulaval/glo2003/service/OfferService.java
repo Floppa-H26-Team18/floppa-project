@@ -23,7 +23,6 @@ public class OfferService {
     this(ProductRepository.getInstance());
   }
 
-
   public OfferDto createOffer(OfferDto offerDto, String productId, String buyerUsername) {
 
     validateRequiredParameters(offerDto, productId, buyerUsername);

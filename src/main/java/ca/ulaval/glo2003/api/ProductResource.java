@@ -6,8 +6,8 @@ import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.ProductFilters;
 import ca.ulaval.glo2003.dto.OfferDto;
 import ca.ulaval.glo2003.dto.ProductDto;
-import ca.ulaval.glo2003.dto.ProductResponsedto;
-import ca.ulaval.glo2003.dto.ProductsResponsedto;
+import ca.ulaval.glo2003.dto.ProductResponseDto;
+import ca.ulaval.glo2003.dto.ProductsResponseDto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.service.OfferService;
 import ca.ulaval.glo2003.service.ProductService;
@@ -27,7 +27,6 @@ public class ProductResource {
   private final OfferService offerService;
 
   public ProductResource() {
-
     this.productService = new ProductService();
     this.offerService = new OfferService();
   }
@@ -69,9 +68,9 @@ public class ProductResource {
 
     ProductFilters filters = new ProductFilters(sellerId, title, categoryEnum, minPrice, maxPrice);
 
-    List<ProductResponsedto> products = productService.getFilteredProducts(filters);
+    List<ProductResponseDto> products = productService.getFilteredProducts(filters);
 
-    return Response.ok(new ProductsResponsedto(products)).build();
+    return Response.ok(new ProductsResponseDto(products)).build();
   }
 
   @POST

@@ -93,7 +93,7 @@ public class Product {
     return sellerId;
   }
 
-  public List<Offer> getOffer() {
+  public List<Offer> getOffers() {
     return offers;
   }
 
