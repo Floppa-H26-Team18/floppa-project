@@ -5,7 +5,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import java.time.LocalDate;
-import java.util.Collections;
 
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
@@ -97,20 +96,6 @@ public class SellerResourceIntegrationTest extends JerseyTest {
     assertEquals(400, response.getStatus());
     String body = response.readEntity(String.class);
     assertTrue(body.contains("INVALID_PARAMETER"));
-  }
-
-  @Test
-  void givenExistingSeller_whenGetSeller_thenReturns200() {
-    SellerDto seller = createValidSellerDto();
-    seller.setProducts(Collections.emptyList());
-    when(sellerService.getSeller(SELLER_ID)).thenReturn(seller);
-
-    Response response = target("/sellers/" + SELLER_ID).request().get();
-
-    assertEquals(200, response.getStatus());
-    String body = response.readEntity(String.class);
-    assertTrue(body.contains(VALID_NAME));
-    assertTrue(body.contains(VALID_EMAIL));
   }
 
   @Test

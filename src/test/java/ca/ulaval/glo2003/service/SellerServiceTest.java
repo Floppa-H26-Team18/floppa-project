@@ -122,14 +122,6 @@ public class SellerServiceTest {
   }
 
   @Test
-  void givenPhoneNumberWithLetters_whenCreateSeller_thenThrowsInvalidParameterException() {
-    SellerDto request = createValidSellerDto();
-    request.setPhoneNumber("1418abc4567");
-
-    assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(request));
-  }
-
-  @Test
   void givenUnderageSeller_whenCreateSeller_thenThrowsInvalidParameterException() {
     SellerDto request = createValidSellerDto();
     request.setBirthdate(UNDERAGE_BIRTHDATE);

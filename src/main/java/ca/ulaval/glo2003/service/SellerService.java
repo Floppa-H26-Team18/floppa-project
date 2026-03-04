@@ -73,6 +73,10 @@ public class SellerService {
       throw new InvalidParameterException(
           "Le paramètre 'phoneNumber' doit contenir au moins " + MIN_SIZE_NUMBER + " caracteres.");
     }
+    if (phoneNumber.matches(".*[a-zA-Z].*")) {
+      throw new InvalidParameterException(
+          "Le numero de telephone ne doit pas contenir des lettres");
+    }
   }
 
   private void validateAge(LocalDate birthdate) {
