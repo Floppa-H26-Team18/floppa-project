@@ -66,11 +66,11 @@ public class SellerServiceTest {
   }
 
   @Test
-  void givenEmptyName_whenCreateSeller_thenThrowsMissingParameterException() {
+  void givenEmptyName_whenCreateSeller_thenThrowsInvalidParameterException() {
     SellerDto request = createValidSellerDto();
     request.setName("   ");
 
-    assertThrows(MissingParameterException.class, () -> sellerService.createSeller(request));
+    assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(request));
   }
 
   @Test
