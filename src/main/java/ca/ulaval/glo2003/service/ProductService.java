@@ -58,7 +58,7 @@ public class ProductService {
             requete.getDescription(),
             requete.getSuggestedPrice(),
             categorie,
-                sellerId);
+            sellerId);
 
     productRepository.save(product);
     sellerRepository.addProductSeller(product, sellerId);
