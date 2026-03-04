@@ -40,7 +40,7 @@
  
 **Issues (moyenne 8h) :** Le temps était globalement raisonnable pour ce TP2. Cependant, la variation (6h à 11h) montre que certaines issues étaient mal découpées. Idéalement, nous devrions viser une durée plus uniforme de **4-6 heures par issue** pour faciliter la planification et réduire le risque de blocage.
  
-**Pull Requests (moyenne 1h30) :** Le temps de review était correct. Cependant, avoir une seule personne par review crée un goulot d'étranglement. Un temps idéal serait **30min à 1h** avec 2 reviewers des fois pour avoir un feedback plus rapide et diversifié.
+**Pull Requests (moyenne 1h30) :** Le temps de review reste raisonnable, mais confier chaque PR à un seul reviewer ralentit le processus. Impliquer deux reviewers ponctuellement permettrait de viser une fenêtre de 30min à 1h, tout en apportant un feedback plus rapide et diversifié.
  
 ---
  
@@ -49,8 +49,8 @@
 **Constat direct :** Plus une issue/PR est grande, plus le temps nécessaire augmente **exponentiellement**, pas linéairement. Une issue deux fois plus grosse prend souvent plus du double du temps à cause de la complexité croissante.
  
 **Impact concret observé :**
-- **Issues petites (6h)** : Review rapide (~1h), peu de bugs, intégration fluide
-- **Issues grandes (11h)** : Review plus longue (~3h), plus de conflits de merge, risque de dérive des objectifs
+- **Issues petites (6h)** : Review rapide (1h), peu de bugs, intégration fluide
+- **Issues grandes (11h)** : Review plus longue (3h), plus de conflits de merge, risque de dérive des objectifs
  
 **Effet sur la qualité :**
 - **PR petites** : Code review de meilleure qualité (le reviewer peut se concentrer)
@@ -172,3 +172,17 @@ mvn spotless:apply
 
 Le formatage est vérifié automatiquement dans le pipeline CI via la commande `mvn spotless:check`.  
 Tout commit qui ne respecte pas le formatage fera échouer le build.
+
+### Diagrammes d'achitecture
+**Explication**
+Les ressources Jersey SellerResource, ProductResource reçoivent les requêtes HTTP et délèguent la logique aux services. Les services tels que SellerService, ProductService et OfferService appliquent les règles métier et coordonnent les repositories et les mappers. Les repositories (SellerRepository, ProductRepository, OfferRepository) stockent et retrouvent les objets du domaine en mémoire. Les objets du domaine (Seller, Product, Offer) représentent les entités principales de l'application. Les mappers convertissent les objets du domaine en DTOs et vice-versa. Les DTOs représentent les données échangées avec le client.
+
+**Choix d'achitecture**
+Nous avons adopté une structure par couches (api, service, domain, dto, repository) car elle sépare les responsabilités de chaque classe et facilite les tests unitaires. Les DTOs et les mappers sont placés dans des packages séparés car ils servent de pont entre la couche API et la couche domaine.
+
+**Problèmes identifiées**
+ProductService dépend directement de SellerRepository et OfferService dépend directement de ProductRepository. Un service ne devrait pas accéder au repository d'un autre module il devrait passer par le service correspondant. ProductService devrait dépendre de SellerService et OfferService devrait dépendre de ProductService. De plus, les offres sont stockées à la fois dans Product et dans OfferRepository, ce qui crée deux sources de vérité et un risque d'incohérence. Il faudrait choisir une seule source de vérité pour les offres.
+
+### Déclaration d'utilisation de l'IA
+Dans le cadre de ce travail pratique, nous avons eu recours à l’outil d’intelligence artificielle (ChatGPT) afin de nous assister dans le développement de certaines fonctionnalités.
+L’utilisation de l’IA a porté sur différents aspects, notamment la création de l’offre, ainsi que sur la compréhension de l’implémentation des tests unitaires des ressources. Pour chacune de ces fonctionnalités, l’IA a été utilisée à la compréhension de certains concepts. Les solutions proposées ont été analysées, adaptées et intégrées de manière à répondre aux exigences du travail pratique.
