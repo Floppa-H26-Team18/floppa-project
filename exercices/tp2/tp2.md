@@ -186,3 +186,17 @@ ProductService dépend directement de SellerRepository et OfferService dépend d
 ### Déclaration d'utilisation de l'IA
 Dans le cadre de ce travail pratique, nous avons eu recours à l’outil d’intelligence artificielle (ChatGPT) afin de nous assister dans le développement de certaines fonctionnalités.
 L’utilisation de l’IA a porté sur différents aspects, notamment la création de l’offre, ainsi que sur la compréhension de l’implémentation des tests unitaires des ressources. Pour chacune de ces fonctionnalités, l’IA a été utilisée à la compréhension de certains concepts. Les solutions proposées ont été analysées, adaptées et intégrées de manière à répondre aux exigences du travail pratique.
+
+## Images
+- ![Arbre de commit TP2](./images/tp2-commit-tree.png)
+- ![Issue 1 du TP2](./images/tp2-issue-1.png)
+- ![Issue 2 du TP2](./images/tp2-issue-2.png)
+- ![Issue 3 du TP2](./images/tp2-issue-3.png)
+- ![Milestone du TP2](./images/tp1-milestone.png)
+- ![Pull request 1 – partie 1](./images/tp2-pr-1-partie1.png)
+- ![Pull request 1 – partie 2](./images/tp2-pr-1-partie2.png)
+- ![Pull request 2 – partie 1](./images/tp2-pr-2-partie1.png)
+- ![Pull request 2 – partie 2](./images/tp2-pr-2-partie2.png)
+- ![Pull request 3 – partie 1](./images/tp2-pr-3.png)
+- ![Vue générale du projet TP2](./images/tp2-project.png)
+- ![Diagrammes d'architecture TP2](./images/tp2-diagrammes d'architecture.png)
