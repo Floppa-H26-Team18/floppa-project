@@ -1,51 +1,126 @@
 package ca.ulaval.glo2003.domain;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
+import ca.ulaval.glo2003.exceptions.InvalidParameterException;
+import ca.ulaval.glo2003.exceptions.MissingParameterException;
+
 public class Product {
-    private final String id;
-    private final String title;
-    private final String description;
-    private final double SuggestPrice;
-    private final ProductCategory categorie;
-    private final LocalDateTime createAt;
-    private final String vendeurId;
+  private static final double MINIMUM_PRICE = 1.0;
 
-    public Product(String title, String description, double SuggestPrice, ProductCategory categorie,
-                   String vendeurId){
-        this.id = UUID.randomUUID().toString();
-        this.title = title;
-        this.description = description;
-        this.SuggestPrice = SuggestPrice;
-        this.categorie = categorie;
-        this.createAt = LocalDateTime.now();
-        this.vendeurId = vendeurId;
+  private final String id;
+  private final String title;
+  private final String description;
+  private final double suggestedPrice;
+  private final ProductCategory category;
+  private final LocalDateTime createdAt;
+  private final String sellerId;
+  private List<Offer> offers = new ArrayList<>();
+
+  public Product(
+      String title,
+      String description,
+      double suggestedPrice,
+      ProductCategory category,
+      String sellerId) {
+    validateTitle(title);
+    validateDescription(description);
+    validatePrice(suggestedPrice);
+    validateCategory(category);
+
+    this.id = UUID.randomUUID().toString();
+    this.title = title;
+    this.description = description;
+    this.suggestedPrice = suggestedPrice;
+    this.category = category;
+    this.createdAt = LocalDateTime.now();
+    this.sellerId = sellerId;
+  }
+
+  private void validateTitle(String title) {
+    if (title == null || title.trim().isEmpty()) {
+      throw new MissingParameterException("Le titre est requis");
     }
+  }
 
-    public String getId(){
-        return this.id;
+  private void validateDescription(String description) {
+    if (description == null || description.trim().isEmpty()) {
+      throw new MissingParameterException("La description est requise");
     }
+  }
 
-    public String getTitre(){return this.title;}
-
-    public String getDescription(){
-        return this.description;
+  private void validatePrice(double price) {
+    if (price < MINIMUM_PRICE) {
+      throw new InvalidParameterException(
+          "Le prix suggéré doit être d'au moins " + MINIMUM_PRICE + "$");
     }
+  }
 
-    public double getSuggestPrice(){
-        return this.SuggestPrice;
+  private void validateCategory(ProductCategory category) {
+    if (category == null) {
+      throw new MissingParameterException("La catégorie est requise");
     }
+  }
 
-    public ProductCategory getCategorie(){
-        return this.categorie;
-    }
+  public String getId() {
+    return id;
+  }
 
-    public LocalDateTime getCreateAt(){
-        return this.createAt;
-    }
+  public String getTitle() {
+    return title;
+  }
 
-    public String getVendeurId() {
-        return vendeurId;
-    }
+  public String getDescription() {
+    return description;
+  }
+
+  public double getSuggestedPrice() {
+    return suggestedPrice;
+  }
+
+  public ProductCategory getCategory() {
+    return category;
+  }
+
+  public LocalDateTime getCreatedAt() {
+    return createdAt;
+  }
+
+  public String getSellerId() {
+    return sellerId;
+  }
+
+  public List<Offer> getOffers() {
+    return offers;
+  }
+
+  public double getAverageOfferAmount() {
+    if (offers == null || offers.isEmpty()) return 0.0;
+    return offers.stream().mapToDouble(Offer::getAmount).average().orElse(0.0);
+  }
+
+  public double getminAmount() {
+    if (offers == null || offers.isEmpty()) return 0.0;
+    return offers.stream().mapToDouble(Offer::getAmount).min().orElse(0.0);
+  }
+
+  public double getmaxAmount() {
+    if (offers == null || offers.isEmpty()) return 0.0;
+    return offers.stream().mapToDouble(Offer::getAmount).max().orElse(0.0);
+  }
+
+  public List<Offer> getOffer() {
+    return offers;
+  }
+
+  public boolean hasOfferFromBuyer(String buyerUsername) {
+    return this.offers.stream().anyMatch(offer -> offer.getBuyerUsername().equals(buyerUsername));
+  }
+
+  public void addOffer(Offer offer) {
+    this.offers.add(offer);
+  }
 }
