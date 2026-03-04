@@ -89,7 +89,7 @@ public class OfferService {
     if (message.trim().isEmpty()) throw new InvalidParameterException("Le message est obligatoire");
 
     if (message.length() < MIN_MESSAGE_LENGTH) {
-      throw new InvalidParameterException(
+      throw new MissingParameterException(
           "Le message doit contenir au minimum " + MIN_MESSAGE_LENGTH + " caractères");
     }
   }

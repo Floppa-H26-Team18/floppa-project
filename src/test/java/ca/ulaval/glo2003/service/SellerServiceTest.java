@@ -70,7 +70,7 @@ public class SellerServiceTest {
     SellerDto request = createValidSellerDto();
     request.setName("   ");
 
-    assertThrows(MissingParameterException.class, () -> sellerService.createSeller(request));
+    assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(request));
   }
 
   @Test

@@ -100,15 +100,18 @@ public class Product {
     return offers;
   }
 
-  public double getAverageOfferAmount() {
+  public Double getAverageOfferAmount() {
+    if (offers == null || offers.isEmpty()) return null;
     return offers.stream().mapToDouble(Offer::getAmount).average().orElse(0.0);
   }
 
-  public double getminAmount() {
+  public Double getminAmount() {
+    if (offers == null || offers.isEmpty()) return null;
     return offers.stream().mapToDouble(Offer::getAmount).min().orElse(0.0);
   }
 
-  public double getmaxAmount() {
+  public Double getmaxAmount() {
+    if (offers == null || offers.isEmpty()) return null;
     return offers.stream().mapToDouble(Offer::getAmount).max().orElse(0.0);
   }
 
