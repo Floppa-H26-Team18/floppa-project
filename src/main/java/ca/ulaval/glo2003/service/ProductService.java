@@ -101,6 +101,14 @@ public class ProductService {
     }
   }
 
+  public Product getProductById(String idProduc) {
+    return productRepository.findById(idProduc);
+  }
+
+  public Seller getSeller(String isSeller) {
+    return sellerRepository.findSellerById(isSeller);
+  }
+
   private OfferStatisticsDto calculateOfferStatistics(Product product) {
     List<Offer> offers = product.getOffers();
     int count = offers.size();

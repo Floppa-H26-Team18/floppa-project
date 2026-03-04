@@ -1,6 +1,9 @@
 package ca.ulaval.glo2003.dto;
 
-import ca.ulaval.glo2003.domain.Offer;import java.util.ArrayList;import java.util.List;public class ProductDto {
+import java.util.ArrayList;
+import java.util.List;
+
+public class ProductDto {
   private String id;
   private String title;
   private String description;
@@ -72,6 +75,7 @@ import ca.ulaval.glo2003.domain.Offer;import java.util.ArrayList;import java.uti
   public void setOffers(List<OfferDto> offers) {
     this.offers = offers;
   }
+
   public void setAvgAmount(double averageOfferAmount) {
     this.avgAmount = averageOfferAmount;
   }

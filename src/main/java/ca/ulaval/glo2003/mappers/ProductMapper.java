@@ -1,13 +1,11 @@
 package ca.ulaval.glo2003.mappers;
 
-import java.time.format.DateTimeFormatter;import java.util.stream.Collectors;
+import java.time.format.DateTimeFormatter;
+import java.util.stream.Collectors;
 
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.Seller;
-import ca.ulaval.glo2003.dto.OfferStatisticsDto;
-import ca.ulaval.glo2003.dto.ProductDto;
-import ca.ulaval.glo2003.dto.ProductResponseDto;
-import ca.ulaval.glo2003.dto.SellerIdNameDto;
+import ca.ulaval.glo2003.dto.*;
 
 public final class ProductMapper {
 
@@ -43,9 +41,22 @@ public final class ProductMapper {
     dto.setAvgAmount(product.getAverageOfferAmount());
     dto.setMinAmount(product.getminAmount());
     dto.setMaxAmount(product.getmaxAmount());
-    dto.setOffers(product.getOffer().stream()
-            .map(OfferMapper::toDto)
-            .collect(Collectors.toList()));
+    dto.setOffers(product.getOffer().stream().map(OfferMapper::toDto).collect(Collectors.toList()));
+    return dto;
+  }
+
+  public static ProductDtoWhithStat toDto(Product product, Seller seller) {
+    ProductDtoWhithStat dto = new ProductDtoWhithStat();
+    dto.setId(product.getId());
+    dto.setCreatedAt(product.getCreatedAt().format(ISO_FORMATTER));
+    dto.setTitle(product.getTitle());
+    dto.setDescription(product.getDescription());
+    dto.setSuggestedPrice(product.getSuggestedPrice());
+    dto.setCategory(product.getCategory().name().toLowerCase());
+    dto.setSeller(new SellerIdNameDto(seller.getId(), seller.getName()));
+    dto.setOffers(
+        new OfferStatisticsDto(product.getOffer().size(), product.getAverageOfferAmount()));
+
     return dto;
   }
 }
