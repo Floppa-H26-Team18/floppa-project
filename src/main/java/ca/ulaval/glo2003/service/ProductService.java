@@ -42,13 +42,13 @@ public class ProductService {
         OfferRepository.getInstance());
   }
 
-  public String createProduct(ProductDto requete, String vendeurId) {
+  public String createProduct(ProductDto requete, String sellerId) {
 
-    if (vendeurId == null || vendeurId.trim().isEmpty()) {
+    if (sellerId == null || sellerId.trim().isEmpty()) {
       throw new MissingParameterException("L'identifiant du vendeur (X-Seller-Id) est requis");
     }
 
-    validateSellerExists(vendeurId);
+    validateSellerExists(sellerId);
 
     ProductCategory categorie = parseCategory(requete.getCategory());
 
@@ -58,10 +58,10 @@ public class ProductService {
             requete.getDescription(),
             requete.getSuggestedPrice(),
             categorie,
-            vendeurId);
+                sellerId);
 
     productRepository.save(product);
-    sellerRepository.addProductSeller(product, vendeurId);
+    sellerRepository.addProductSeller(product, sellerId);
     return product.getId();
   }
 
@@ -78,10 +78,10 @@ public class ProductService {
         .collect(Collectors.toList());
   }
 
-  private void validateSellerExists(String vendeurId) {
-    if (!sellerRepository.existSeller(vendeurId)) {
+  private void validateSellerExists(String sellerId) {
+    if (!sellerRepository.existSeller(sellerId)) {
       throw new ItemNotFoundException(
-          String.format("Le vendeur avec l'ID '%s' n'existe pas", vendeurId));
+          String.format("Le vendeur avec l'ID '%s' n'existe pas", sellerId));
     }
   }
 
