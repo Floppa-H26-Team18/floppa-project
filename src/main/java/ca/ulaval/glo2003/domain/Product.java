@@ -48,13 +48,13 @@ public class Product {
 
   private void validateDescription(String description) {
     if (description == null || description.trim().isEmpty()) {
-      throw new MissingParameterException("La description est requise");
+      throw new InvalidParameterException("La description est requise");
     }
   }
 
   private void validatePrice(double price) {
     if (price < MINIMUM_PRICE) {
-      throw new InvalidParameterException(
+      throw new MissingParameterException(
           "Le prix suggéré doit être d'au moins " + MINIMUM_PRICE + "$");
     }
   }
@@ -62,6 +62,9 @@ public class Product {
   private void validateCategory(ProductCategory category) {
     if (category == null) {
       throw new MissingParameterException("La catégorie est requise");
+    }
+    if (category.toString().isEmpty()) {
+      throw new InvalidParameterException("La catégorie est requise");
     }
   }
 
@@ -97,18 +100,18 @@ public class Product {
     return offers;
   }
 
-  public double getAverageOfferAmount() {
-    if (offers == null || offers.isEmpty()) return 0.0;
+  public Double getAverageOfferAmount() {
+    if (offers == null || offers.isEmpty()) return null;
     return offers.stream().mapToDouble(Offer::getAmount).average().orElse(0.0);
   }
 
-  public double getminAmount() {
-    if (offers == null || offers.isEmpty()) return 0.0;
+  public Double getminAmount() {
+    if (offers == null || offers.isEmpty()) return null;
     return offers.stream().mapToDouble(Offer::getAmount).min().orElse(0.0);
   }
 
-  public double getmaxAmount() {
-    if (offers == null || offers.isEmpty()) return 0.0;
+  public Double getmaxAmount() {
+    if (offers == null || offers.isEmpty()) return null;
     return offers.stream().mapToDouble(Offer::getAmount).max().orElse(0.0);
   }
 

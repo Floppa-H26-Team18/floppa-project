@@ -56,12 +56,21 @@ public class SellerService {
   }
 
   private void validateRequiredField(String fieldName, String value) {
-    if (value == null || value.trim().isEmpty()) {
+    if (value == null) {
       throw new MissingParameterException("Le paramètre '" + fieldName + "' est obligatoire.");
+    }
+
+    if (value.trim().isEmpty()) {
+      throw new InvalidParameterException("Le paramètre '" + fieldName + "' est obligatoire.");
     }
   }
 
   private void validateEmail(String email) {
+    if (email.trim().isEmpty()) {
+      throw new InvalidParameterException(
+          "Le paramètre 'email' doit être une adresse courriel valide.");
+    }
+
     if (!EMAIL_PATTERN.matcher(email).matches()) {
       throw new InvalidParameterException(
           "Le paramètre 'email' doit être une adresse courriel valide.");

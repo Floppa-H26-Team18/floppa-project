@@ -1,7 +1,6 @@
 package ca.ulaval.glo2003.dto;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.time.LocalDateTime;
 
 public class ProductDto {
   private String id;
@@ -9,10 +8,9 @@ public class ProductDto {
   private String description;
   private double suggestedPrice;
   private String category;
-  private double avgAmount;
-  private double minAmount;
-  private double maxAmount;
-  private List<OfferDto> offers = new ArrayList<>();
+
+  private LocalDateTime created_at;
+  private OfferStatDto offers;
 
   public ProductDto() {}
 
@@ -36,6 +34,14 @@ public class ProductDto {
     return category;
   }
 
+  public LocalDateTime getCreated_at() {
+    return this.created_at;
+  }
+
+  public void setCreated_at(LocalDateTime createdAt) {
+    this.created_at = createdAt;
+  }
+
   public void setId(String id) {
     this.id = id;
   }
@@ -56,35 +62,11 @@ public class ProductDto {
     this.category = category;
   }
 
-  public double getAvgAmount() {
-    return avgAmount;
+  public OfferStatDto getOffers() {
+    return this.offers;
   }
 
-  public double getMinAmount() {
-    return minAmount;
-  }
-
-  public double getMaxAmount() {
-    return maxAmount;
-  }
-
-  public List<OfferDto> getOffers() {
-    return offers;
-  }
-
-  public void setOffers(List<OfferDto> offers) {
+  public void setOffers(OfferStatDto offers) {
     this.offers = offers;
-  }
-
-  public void setAvgAmount(double averageOfferAmount) {
-    this.avgAmount = averageOfferAmount;
-  }
-
-  public void setMinAmount(double minAmount) {
-    this.minAmount = minAmount;
-  }
-
-  public void setMaxAmount(double maxAmount) {
-    this.maxAmount = maxAmount;
   }
 }
