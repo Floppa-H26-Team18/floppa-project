@@ -2,13 +2,13 @@ package ca.ulaval.glo2003.api;
 
 import java.util.List;
 
+import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.ProductFilters;
-import ca.ulaval.glo2003.dto.OfferDto;
-import ca.ulaval.glo2003.dto.ProductDto;
-import ca.ulaval.glo2003.dto.ProductResponsedto;
-import ca.ulaval.glo2003.dto.ProductsResponsedto;
+import ca.ulaval.glo2003.domain.Seller;
+import ca.ulaval.glo2003.dto.*;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
+import ca.ulaval.glo2003.mappers.ProductMapper;
 import ca.ulaval.glo2003.service.OfferService;
 import ca.ulaval.glo2003.service.ProductService;
 
@@ -27,7 +27,6 @@ public class ProductResource {
   private final OfferService offerService;
 
   public ProductResource() {
-
     this.productService = new ProductService();
     this.offerService = new OfferService();
   }
@@ -69,22 +68,25 @@ public class ProductResource {
 
     ProductFilters filters = new ProductFilters(sellerId, title, categoryEnum, minPrice, maxPrice);
 
-    List<ProductResponsedto> products = productService.getFilteredProducts(filters);
+    List<ProductResponseDto> products = productService.getFilteredProducts(filters);
 
-    return Response.ok(new ProductsResponsedto(products)).build();
+    return Response.ok(new ProductsResponseDto(products)).build();
   }
 
-  @POST
-  @Path("{productId}/offers")
-  @Consumes(MediaType.APPLICATION_JSON)
+  @GET
+  @Path("/{productId}")
   @Produces(MediaType.APPLICATION_JSON)
-  public Response createOffer(
-      @HeaderParam("X-Buyer-Username") String buyerUsername,
-      @PathParam("productId") String productId,
-      OfferDto request) {
+  public Response getProducts(@PathParam("productId") String productId) {
+    Product product = productService.getProductById(productId);
+    if (product == null) {
+      return Response.status(Response.Status.NOT_FOUND)
+          .entity(
+              new ErrorResponse(
+                  "NOT_FOUND", "Le produit avec l'ID '" + productId + "' n'existe pas"))
+          .build();
+    }
+    Seller seller = productService.getSeller(product.getSellerId());
 
-    OfferDto response = offerService.createOffer(request, productId, buyerUsername);
-
-    return Response.status(Response.Status.CREATED).entity(response).build();
+    return Response.ok(ProductMapper.toDto(product, seller)).build();
   }
 }

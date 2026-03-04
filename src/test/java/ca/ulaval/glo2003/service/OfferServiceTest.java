@@ -1,7 +1,6 @@
 package ca.ulaval.glo2003.service;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -21,141 +20,132 @@ import ca.ulaval.glo2003.repository.ProductRepository;
 
 class OfferServiceTest {
 
-    @Mock private ProductRepository productRepository;
+  @Mock private ProductRepository productRepository;
 
-    private OfferService offerService;
+  private OfferService offerService;
 
-    @BeforeEach
-    void setUp() {
-        MockitoAnnotations.openMocks(this);
-        offerService = new OfferService(productRepository);
-    }
+  private static final String PRODUCT_ID = "product1";
+  private static final String BUYER_USERNAME = "buyer1";
+  private static final String VALID_MESSAGE = "I am very interested in this product! ".repeat(5);
+  private static final String SHORT_MESSAGE = "Short";
+  private static final double VALID_AMOUNT = 50.0;
+  private static final double SUGGESTED_PRICE = 30.0;
 
-    @Test
-    void whenCreateOfferWithValidData_thenOfferCreated() {
-        String productId = "product1";
-        String buyerUsername = "buyer1";
-        String message = "I am very interested in this product! ".repeat(3);
+  @BeforeEach
+  void setUp() {
+    MockitoAnnotations.openMocks(this);
+    offerService = new OfferService(productRepository);
+  }
 
-        OfferDto request = new OfferDto();
-        request.setBuyerUsername(buyerUsername);
-        request.setAmount(50.0);
-        request.setMessage(message);
+  @Test
+  void whenCreateOfferWithValidData_thenOfferCreated() {
+    OfferDto request = createValidOfferDto();
+    Product product = createValidProduct();
 
-        Product product =
-                new Product("Test Product", "Description", 30.0, ProductCategory.BEAUTY, "seller1");
+    when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
 
-        when(productRepository.findById(productId)).thenReturn(product);
+    OfferDto result = offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME);
 
-        OfferDto result = offerService.createOffer(request, productId, buyerUsername);
+    assertNotNull(result);
+    assertEquals(BUYER_USERNAME, result.getBuyerUsername());
+    assertEquals(VALID_AMOUNT, result.getAmount());
+    assertEquals(VALID_MESSAGE, result.getMessage());
+    assertNotNull(result.getCreatedAt());
 
-        assertNotNull(result);
-        assertEquals(buyerUsername, result.getBuyerUsername());
-        assertEquals(50.0, result.getAmount());
-        assertEquals(message, result.getMessage());
-        assertNotNull(result.getCreatedAt());
+    verify(productRepository).findById(PRODUCT_ID);
+    verify(productRepository).save(product);
+  }
 
-        verify(productRepository).findById(productId);
-        verify(productRepository).save(product);
-    }
+  @Test
+  void whenProductIdIsNull_thenThrowsMissingParameterException() {
+    OfferDto request = createValidOfferDto();
 
-    @Test
-    void whenProductIdIsNull_thenThrowsMissingParameterException() {
-        OfferDto request = new OfferDto();
-        request.setAmount(50.0);
-        request.setMessage("Message ".repeat(10));
+    assertThrows(
+        MissingParameterException.class,
+        () -> offerService.createOffer(request, null, BUYER_USERNAME));
+  }
 
-        assertThrows(
-                MissingParameterException.class,
-                () -> offerService.createOffer(request, null, "buyer1"));
-    }
+  @Test
+  void whenBuyerUsernameIsNull_thenThrowsMissingParameterException() {
+    OfferDto request = createValidOfferDto();
 
-    @Test
-    void whenBuyerUsernameIsNull_thenThrowsMissingParameterException() {
-        OfferDto request = new OfferDto();
-        request.setAmount(50.0);
-        request.setMessage("Message ".repeat(10));
+    assertThrows(
+        MissingParameterException.class, () -> offerService.createOffer(request, PRODUCT_ID, null));
+  }
 
-        assertThrows(
-                MissingParameterException.class,
-                () -> offerService.createOffer(request, "product1", null));
-    }
+  @Test
+  void whenMessageIsNull_thenThrowsMissingParameterException() {
+    OfferDto request = createValidOfferDto();
+    request.setMessage(null);
 
-    @Test
-    void whenMessageIsNull_thenThrowsMissingParameterException() {
-        OfferDto request = new OfferDto();
-        request.setAmount(50.0);
-        request.setMessage(null);
+    assertThrows(
+        MissingParameterException.class,
+        () -> offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME));
+  }
 
-        assertThrows(
-                MissingParameterException.class,
-                () -> offerService.createOffer(request, "product1", "buyer1"));
-    }
+  @Test
+  void whenMessageTooShort_thenThrowsInvalidParameterException() {
+    OfferDto request = createValidOfferDto();
+    request.setMessage(SHORT_MESSAGE);
 
-    @Test
-    void whenMessageTooShort_thenThrowsInvalidParameterException() {
-        OfferDto request = new OfferDto();
-        request.setAmount(50.0);
-        request.setMessage("Short");
+    Product product = createValidProduct();
 
-        Product product =
-                new Product("Test Product", "Description", 30.0, ProductCategory.BEAUTY, "seller1");
+    when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
 
-        when(productRepository.findById("product1")).thenReturn(product);
+    assertThrows(
+        InvalidParameterException.class,
+        () -> offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME));
+  }
 
-        assertThrows(
-                InvalidParameterException.class,
-                () -> offerService.createOffer(request, "product1", "buyer1"));
-    }
+  @Test
+  void whenProductNotFound_thenThrowsItemNotFoundException() {
+    OfferDto request = createValidOfferDto();
 
-    @Test
-    void whenProductNotFound_thenThrowsItemNotFoundException() {
-        OfferDto request = new OfferDto();
-        request.setAmount(50.0);
-        request.setMessage("Message ".repeat(10));
+    when(productRepository.findById("nonexistent")).thenReturn(null);
 
-        when(productRepository.findById("nonexistent")).thenReturn(null);
+    assertThrows(
+        ItemNotFoundException.class,
+        () -> offerService.createOffer(request, "nonexistent", BUYER_USERNAME));
+  }
 
-        assertThrows(
-                ItemNotFoundException.class,
-                () -> offerService.createOffer(request, "nonexistent", "buyer1"));
-    }
+  @Test
+  void whenAmountBelowSuggestedPrice_thenThrowsInvalidParameterException() {
+    OfferDto request = createValidOfferDto();
+    request.setAmount(20.0);
 
-    @Test
-    void whenAmountBelowSuggestedPrice_thenThrowsInvalidParameterException() {
-        OfferDto request = new OfferDto();
-        request.setAmount(20.0);
-        request.setMessage("Message ".repeat(10));
+    Product product = createValidProduct();
 
-        Product product =
-                new Product("Test Product", "Description", 30.0, ProductCategory.BEAUTY, "seller1");
+    when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
 
-        when(productRepository.findById("product1")).thenReturn(product);
+    assertThrows(
+        InvalidParameterException.class,
+        () -> offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME));
+  }
 
-        assertThrows(
-                InvalidParameterException.class,
-                () -> offerService.createOffer(request, "product1", "buyer1"));
-    }
+  @Test
+  void whenBuyerAlreadyHasOffer_thenThrowsAlreadyExistsException() {
+    OfferDto request = createValidOfferDto();
+    Product product = createValidProduct();
 
-    @Test
-    void whenBuyerAlreadyHasOffer_thenThrowsAlreadyExistsException() {
-        String productId = "product1";
-        String buyerUsername = "buyer1";
+    Offer existingOffer = new Offer(PRODUCT_ID, BUYER_USERNAME, 40.0, "Existing ".repeat(10));
+    product.addOffer(existingOffer);
 
-        OfferDto request = new OfferDto();
-        request.setAmount(50.0);
-        request.setMessage("Message ".repeat(10));
+    when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
 
-        Product product =
-                new Product("Test Product", "Description", 30.0, ProductCategory.BEAUTY, "seller1");
+    assertThrows(
+        AlreadyExistsException.class,
+        () -> offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME));
+  }
 
-        Offer existingOffer = new Offer(productId, buyerUsername, 40.0, "Existing ".repeat(10));
-        product.addOffer(existingOffer);
+  private OfferDto createValidOfferDto() {
+    OfferDto dto = new OfferDto();
+    dto.setAmount(VALID_AMOUNT);
+    dto.setMessage(VALID_MESSAGE);
+    return dto;
+  }
 
-        when(productRepository.findById(productId)).thenReturn(product);
-
-        assertThrows(
-                AlreadyExistsException.class,
-                () -> offerService.createOffer(request, productId, buyerUsername));
-    }
+  private Product createValidProduct() {
+    return new Product(
+        "Test Product", "Description", SUGGESTED_PRICE, ProductCategory.BEAUTY, "seller1");
+  }
 }

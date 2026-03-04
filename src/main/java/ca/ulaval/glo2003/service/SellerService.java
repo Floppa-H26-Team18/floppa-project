@@ -17,7 +17,7 @@ public class SellerService {
   private static final int MINIMUM_AGE = 18;
   private static final Pattern EMAIL_PATTERN =
       Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
-  private static final Pattern PHONE_PATTERN = Pattern.compile("^\\d{11,}$");
+  private static final int MIN_SIZE_NUMBER = 11;
 
   public SellerService(SellerRepository sellerRepository) {
     this.sellerRepository = sellerRepository;
@@ -46,7 +46,7 @@ public class SellerService {
     validateRequiredField("phoneNumber", request.getPhoneNumber());
     validateRequiredField("bio", request.getBio());
 
-    if (request.getBirthdate() == null) {
+    if (request.getBirthdate() == null || request.getBirthdate().toString().isEmpty()) {
       throw new MissingParameterException("Le paramètre 'birthdate' est obligatoire.");
     }
 
@@ -69,9 +69,13 @@ public class SellerService {
   }
 
   private void validatePhoneNumber(String phoneNumber) {
-    if (!PHONE_PATTERN.matcher(phoneNumber).matches()) {
+    if (phoneNumber.length() < MIN_SIZE_NUMBER) {
       throw new InvalidParameterException(
-          "Le paramètre 'phoneNumber' doit contenir exactement 11 chiffres.");
+          "Le paramètre 'phoneNumber' doit contenir au moins " + MIN_SIZE_NUMBER + " caracteres.");
+    }
+    if (phoneNumber.matches(".*[a-zA-Z].*")) {
+      throw new InvalidParameterException(
+          "Le numero de telephone ne doit pas contenir des lettres");
     }
   }
 

@@ -31,6 +31,10 @@ public class SellerDto {
     this.createdAt = createdAt;
   }
 
+  public void setProducts(List<ProductDto> products) {
+    this.products = products;
+  }
+
   public String getName() {
     return name;
   }

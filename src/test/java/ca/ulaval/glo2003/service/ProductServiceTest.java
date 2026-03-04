@@ -16,7 +16,8 @@ import org.mockito.MockitoAnnotations;
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.ProductFilters;
-import ca.ulaval.glo2003.dto.ProductResponsedto;
+import ca.ulaval.glo2003.domain.Seller;
+import ca.ulaval.glo2003.dto.ProductResponseDto;
 import ca.ulaval.glo2003.repository.OfferRepository;
 import ca.ulaval.glo2003.repository.ProductRepository;
 import ca.ulaval.glo2003.repository.SellerRepository;
@@ -29,26 +30,33 @@ public class ProductServiceTest {
 
   private ProductService productService;
 
+  private static final String SELLER_ID = "seller1";
+
   @BeforeEach
   void setUp() {
     MockitoAnnotations.openMocks(this);
-
     productService = new ProductService(productRepository, sellerRepository, offerRepository);
   }
 
   @Test
   void whenGetFilteredProducts_thenReturnsProducts() {
     Product product1 =
-        new Product("Pink Brush", "Nice brush", 30.0, ProductCategory.BEAUTY, "seller1");
+        new Product("Pink Brush", "Nice brush", 30.0, ProductCategory.BEAUTY, SELLER_ID);
     Product product2 =
-        new Product("Running Shoes", "Great shoes", 80.0, ProductCategory.SPORTS, "seller1");
+        new Product("Running Shoes", "Great shoes", 80.0, ProductCategory.SPORTS, SELLER_ID);
+
+    Seller seller = new Seller();
+    seller.setName("John Doe");
 
     ProductFilters filters = new ProductFilters(null, null, null, null, null);
+
+    when(sellerRepository.findSellerById(SELLER_ID)).thenReturn(seller);
+    when(offerRepository.findByProductId(anyString())).thenReturn(Collections.emptyList());
 
     when(productRepository.findAll(any(ProductFilters.class)))
         .thenReturn(Arrays.asList(product1, product2));
 
-    List<ProductResponsedto> results = productService.getFilteredProducts(filters);
+    List<ProductResponseDto> results = productService.getFilteredProducts(filters);
 
     assertNotNull(results);
     assertEquals(2, results.size());
@@ -61,13 +69,19 @@ public class ProductServiceTest {
   @Test
   void whenGetFilteredProductsWithTitleFilter_thenReturnsMatchingProducts() {
     Product product =
-        new Product("Pink Brush", "Nice brush", 30.0, ProductCategory.BEAUTY, "seller1");
+        new Product("Pink Brush", "Nice brush", 30.0, ProductCategory.BEAUTY, SELLER_ID);
+
+    Seller seller = new Seller();
+    seller.setName("John Doe");
 
     ProductFilters filters = new ProductFilters(null, "brush", null, null, null);
 
     when(productRepository.findAll(any(ProductFilters.class))).thenReturn(Arrays.asList(product));
 
-    List<ProductResponsedto> results = productService.getFilteredProducts(filters);
+    when(sellerRepository.findSellerById(SELLER_ID)).thenReturn(seller);
+    when(offerRepository.findByProductId(anyString())).thenReturn(Collections.emptyList());
+
+    List<ProductResponseDto> results = productService.getFilteredProducts(filters);
 
     assertEquals(1, results.size());
     assertEquals("Pink Brush", results.get(0).getTitle());
@@ -79,7 +93,7 @@ public class ProductServiceTest {
 
     when(productRepository.findAll(any(ProductFilters.class))).thenReturn(Collections.emptyList());
 
-    List<ProductResponsedto> results = productService.getFilteredProducts(filters);
+    List<ProductResponseDto> results = productService.getFilteredProducts(filters);
 
     assertNotNull(results);
     assertTrue(results.isEmpty());

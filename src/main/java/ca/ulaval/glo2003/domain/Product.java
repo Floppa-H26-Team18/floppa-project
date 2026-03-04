@@ -18,7 +18,7 @@ public class Product {
   private final ProductCategory category;
   private final LocalDateTime createdAt;
   private final String sellerId;
-  private final List<Offer> offers = new ArrayList<>();
+  private List<Offer> offers = new ArrayList<>();
 
   public Product(
       String title,
@@ -91,6 +91,25 @@ public class Product {
 
   public String getSellerId() {
     return sellerId;
+  }
+
+  public List<Offer> getOffers() {
+    return offers;
+  }
+
+  public double getAverageOfferAmount() {
+    if (offers == null || offers.isEmpty()) return 0.0;
+    return offers.stream().mapToDouble(Offer::getAmount).average().orElse(0.0);
+  }
+
+  public double getminAmount() {
+    if (offers == null || offers.isEmpty()) return 0.0;
+    return offers.stream().mapToDouble(Offer::getAmount).min().orElse(0.0);
+  }
+
+  public double getmaxAmount() {
+    if (offers == null || offers.isEmpty()) return 0.0;
+    return offers.stream().mapToDouble(Offer::getAmount).max().orElse(0.0);
   }
 
   public List<Offer> getOffer() {
