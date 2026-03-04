@@ -17,6 +17,8 @@ public final class SellerMapper {
 
   public static SellerDto toDto(Seller seller) {
     SellerDto dto = new SellerDto();
+    dto.setId(seller.getId());
+    dto.setCreatedAt(seller.getCreatedAt());
     dto.setName(seller.getName());
     dto.setBirthdate(seller.getBirthdate());
     dto.setEmail(seller.getEmail());

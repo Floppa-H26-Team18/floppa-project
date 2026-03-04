@@ -45,7 +45,7 @@ public class ProductService {
   public String createProduct(ProductDto requete, String sellerId) {
 
     if (sellerId == null || sellerId.trim().isEmpty()) {
-      throw new MissingParameterException("L'identifiant du vendeur (X-Seller-Id) est requis");
+      throw new InvalidParameterException("L'identifiant du vendeur (X-Seller-Id) est requis");
     }
 
     validateSellerExists(sellerId);
