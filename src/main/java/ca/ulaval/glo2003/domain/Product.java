@@ -41,20 +41,26 @@ public class Product {
   }
 
   private void validateTitle(String title) {
-    if (title == null || title.trim().isEmpty()) {
+    if (title == null) {
       throw new MissingParameterException("Le titre est requis");
+    }
+    if (title.trim().isEmpty()) {
+      throw new InvalidParameterException("le titre ne peut pas etre vide");
     }
   }
 
   private void validateDescription(String description) {
-    if (description == null || description.trim().isEmpty()) {
+    if (description == null) {
+      throw new MissingParameterException("La description est requise");
+    }
+    if (description.trim().isEmpty()) {
       throw new InvalidParameterException("La description est requise");
     }
   }
 
   private void validatePrice(double price) {
     if (price < MINIMUM_PRICE) {
-      throw new MissingParameterException(
+      throw new InvalidParameterException(
           "Le prix suggéré doit être d'au moins " + MINIMUM_PRICE + "$");
     }
   }

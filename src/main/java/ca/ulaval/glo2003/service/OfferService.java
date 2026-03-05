@@ -89,14 +89,14 @@ public class OfferService {
     if (message.trim().isEmpty()) throw new InvalidParameterException("Le message est obligatoire");
 
     if (message.length() < MIN_MESSAGE_LENGTH) {
-      throw new MissingParameterException(
+      throw new InvalidParameterException(
           "Le message doit contenir au minimum " + MIN_MESSAGE_LENGTH + " caractères");
     }
   }
 
   private void validateAmount(double amount, Product product) {
     if (amount < product.getSuggestedPrice()) {
-      throw new MissingParameterException(
+      throw new InvalidParameterException(
           "Le montant minimal doit être de " + product.getSuggestedPrice());
     }
   }

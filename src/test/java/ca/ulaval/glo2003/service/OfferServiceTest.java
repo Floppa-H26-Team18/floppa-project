@@ -13,6 +13,7 @@ import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.dto.OfferDto;
 import ca.ulaval.glo2003.exceptions.AlreadyExistsException;
+import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.repository.ProductRepository;
@@ -92,7 +93,7 @@ class OfferServiceTest {
     when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
 
     assertThrows(
-        MissingParameterException.class,
+        InvalidParameterException.class,
         () -> offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME));
   }
 
@@ -117,7 +118,7 @@ class OfferServiceTest {
     when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
 
     assertThrows(
-        MissingParameterException.class,
+        InvalidParameterException.class,
         () -> offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME));
   }
 
