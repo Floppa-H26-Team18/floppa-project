@@ -16,6 +16,7 @@ import ca.ulaval.glo2003.dto.ProductResponseDto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
+import ca.ulaval.glo2003.exceptions.NotPermittedException;
 import ca.ulaval.glo2003.mappers.ProductMapper;
 import ca.ulaval.glo2003.repository.OfferRepository;
 import ca.ulaval.glo2003.repository.ProductRepository;
@@ -63,6 +64,29 @@ public class ProductService {
     productRepository.save(product);
     sellerRepository.addProductSeller(product, sellerId);
     return product.getId();
+  }
+
+  public void sellProduct(String productId, String sellerId, String buyerUsername) {
+    Seller seller = sellerRepository.findSellerById(sellerId);
+
+    Product product = productRepository.findById(productId);
+
+    if (!product.getSellerId().equals(sellerId)) {
+      throw new NotPermittedException("Vous n'etes pas le proprietaire de ce produit");
+    }
+
+    Offer offer =
+        product.getOffers().stream()
+            .filter(o -> o.getBuyerUsername().equals(buyerUsername))
+            .findFirst()
+            .orElseThrow(
+                () ->
+                    new ItemNotFoundException(
+                        "Aucune offre de '" + buyerUsername + "' sur ce produit"));
+
+    product.sell(offer);
+
+    productRepository.save(product);
   }
 
   public List<ProductResponseDto> getFilteredProducts(ProductFilters filters) {
