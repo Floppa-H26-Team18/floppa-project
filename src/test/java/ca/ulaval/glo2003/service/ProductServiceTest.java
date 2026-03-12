@@ -8,9 +8,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import ca.ulaval.glo2003.repository.OfferRepository;
-import ca.ulaval.glo2003.repository.ProductRepository;
-import ca.ulaval.glo2003.repository.SellerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -20,12 +17,13 @@ import ca.ulaval.glo2003.domain.*;
 import ca.ulaval.glo2003.dto.ProductResponseDto;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.NotPermittedException;
+import ca.ulaval.glo2003.repository.ProductRepository;
+import ca.ulaval.glo2003.repository.SellerRepository;
 
 public class ProductServiceTest {
 
   @Mock private ProductRepository productRepository;
   @Mock private SellerRepository sellerRepository;
-  @Mock private OfferRepository offerRepository;
 
   private ProductService productService;
   private static final String PRODUCT_ID = "product-456";
@@ -49,7 +47,7 @@ public class ProductServiceTest {
   @BeforeEach
   void setUp() {
     MockitoAnnotations.openMocks(this);
-    productService = new ProductService(productRepository, sellerRepository, offerRepository);
+    productService = new ProductService(productRepository, sellerRepository);
   }
 
   @Test
@@ -65,7 +63,6 @@ public class ProductServiceTest {
     ProductFilters filters = new ProductFilters(null, null, null, null, null);
 
     when(sellerRepository.findSellerById(SELLER_ID)).thenReturn(seller);
-    when(offerRepository.findByProductId(anyString())).thenReturn(Collections.emptyList());
 
     when(productRepository.findAll(any(ProductFilters.class)))
         .thenReturn(Arrays.asList(product1, product2));
@@ -93,7 +90,6 @@ public class ProductServiceTest {
     when(productRepository.findAll(any(ProductFilters.class))).thenReturn(Arrays.asList(product));
 
     when(sellerRepository.findSellerById(SELLER_ID)).thenReturn(seller);
-    when(offerRepository.findByProductId(anyString())).thenReturn(Collections.emptyList());
 
     List<ProductResponseDto> results = productService.getFilteredProducts(filters);
 

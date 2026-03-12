@@ -7,7 +7,6 @@ import ca.ulaval.glo2003.dto.OfferDto;
 import ca.ulaval.glo2003.exceptions.*;
 import ca.ulaval.glo2003.mappers.OfferMapper;
 import ca.ulaval.glo2003.repository.ProductRepository;
-import ca.ulaval.glo2003.repository.memory.InMemoryProductRepository;
 
 public class OfferService {
 
