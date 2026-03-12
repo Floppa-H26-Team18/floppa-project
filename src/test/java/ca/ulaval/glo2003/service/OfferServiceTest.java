@@ -3,6 +3,7 @@ package ca.ulaval.glo2003.service;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+import ca.ulaval.glo2003.repository.ProductRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -16,7 +17,6 @@ import ca.ulaval.glo2003.exceptions.AlreadyExistsException;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
-import ca.ulaval.glo2003.repository.ProductRepository;
 
 class OfferServiceTest {
 

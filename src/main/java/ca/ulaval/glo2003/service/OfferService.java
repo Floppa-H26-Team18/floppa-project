@@ -1,11 +1,13 @@
 package ca.ulaval.glo2003.service;
 
+import ca.ulaval.glo2003.AppContext;
 import ca.ulaval.glo2003.domain.Offer;
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.dto.OfferDto;
 import ca.ulaval.glo2003.exceptions.*;
 import ca.ulaval.glo2003.mappers.OfferMapper;
 import ca.ulaval.glo2003.repository.ProductRepository;
+import ca.ulaval.glo2003.repository.memory.InMemoryProductRepository;
 
 public class OfferService {
 
@@ -17,7 +19,7 @@ public class OfferService {
   }
 
   public OfferService() {
-    this(ProductRepository.getInstance());
+    this(AppContext.PRODUCT_REPOSITORY);
   }
 
   public OfferDto createOffer(OfferDto offerDto, String productId, String buyerUsername) {

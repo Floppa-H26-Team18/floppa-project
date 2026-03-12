@@ -101,7 +101,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   @Test
   void givenNonExistingSeller_whenGetSeller_thenReturns404() {
     String unknownId = "unknown-id";
-    when(sellerService.getSeller(unknownId))
+    when(sellerService.getSellerResponse(unknownId))
         .thenThrow(new ItemNotFoundException("Le vendeur n'existe pas"));
 
     Response response = target("/sellers/" + unknownId).request().get();

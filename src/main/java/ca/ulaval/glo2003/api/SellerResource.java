@@ -6,7 +6,6 @@ import ca.ulaval.glo2003.domain.Seller;
 import ca.ulaval.glo2003.dto.ErrorResponse;
 import ca.ulaval.glo2003.dto.SellerDto;
 import ca.ulaval.glo2003.mappers.SellerMapper;
-import ca.ulaval.glo2003.repository.SellerRepository;
 import ca.ulaval.glo2003.service.SellerService;
 
 import jakarta.ws.rs.*;
@@ -18,17 +17,14 @@ import jakarta.ws.rs.core.UriInfo;
 @Path("sellers")
 public class SellerResource {
 
-  private final SellerRepository sellerRepository;
   private final SellerService sellerService;
 
   public SellerResource(SellerService sellerService) {
     this.sellerService = sellerService;
-    this.sellerRepository = SellerRepository.getInstance();
   }
 
   public SellerResource() {
     this.sellerService = new SellerService();
-    this.sellerRepository = SellerRepository.getInstance();
   }
 
   @POST
@@ -51,7 +47,7 @@ public class SellerResource {
           .build();
     }
 
-    Seller seller = sellerRepository.findSellerById(idSeller);
+    Seller seller = sellerService.getSeller(idSeller);
 
     return seller != null
         ? Response.ok(SellerMapper.toDto(seller)).build()

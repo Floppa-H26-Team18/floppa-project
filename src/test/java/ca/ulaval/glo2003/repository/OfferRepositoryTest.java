@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.List;
 import java.util.Optional;
 
+import ca.ulaval.glo2003.repository.memory.InMemoryOfferRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,13 +13,13 @@ import ca.ulaval.glo2003.domain.Offer;
 
 class OfferRepositoryTest {
 
-  private OfferRepository repository;
+  private InMemoryOfferRepository repository;
   private Offer offer1;
   private Offer offer2;
 
   @BeforeEach
   void setUp() {
-    repository = OfferRepository.getInstance();
+    repository = InMemoryOfferRepository.getInstance();
     repository.clear();
 
     offer1 = new Offer("product1", "buyer1", 50.0, "Great product! ".repeat(10));

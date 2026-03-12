@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 
+import ca.ulaval.glo2003.repository.memory.InMemoryProductRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -11,16 +12,16 @@ import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.ProductFilters;
 
-public class ProductRepositoryTest {
+public class InMemoryProductRepositoryTest {
 
-  private ProductRepository repository;
+  private InMemoryProductRepository repository;
   private Product product1;
   private Product product2;
   public static final String PRODUCT_TITLE = "Pink Brush";
 
   @BeforeEach
   void setUp() {
-    repository = ProductRepository.getInstance();
+    repository =  new InMemoryProductRepository();
     repository.clear();
 
     product1 = new Product(PRODUCT_TITLE, "Good brush", 30.0, ProductCategory.BEAUTY, "seller1");

@@ -8,6 +8,9 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import ca.ulaval.glo2003.repository.OfferRepository;
+import ca.ulaval.glo2003.repository.ProductRepository;
+import ca.ulaval.glo2003.repository.SellerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -17,9 +20,6 @@ import ca.ulaval.glo2003.domain.*;
 import ca.ulaval.glo2003.dto.ProductResponseDto;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.NotPermittedException;
-import ca.ulaval.glo2003.repository.OfferRepository;
-import ca.ulaval.glo2003.repository.ProductRepository;
-import ca.ulaval.glo2003.repository.SellerRepository;
 
 public class ProductServiceTest {
 

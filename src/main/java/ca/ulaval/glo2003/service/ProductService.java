@@ -5,6 +5,7 @@ import java.math.RoundingMode;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import ca.ulaval.glo2003.AppContext;
 import ca.ulaval.glo2003.domain.Offer;
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
@@ -21,6 +22,9 @@ import ca.ulaval.glo2003.mappers.ProductMapper;
 import ca.ulaval.glo2003.repository.OfferRepository;
 import ca.ulaval.glo2003.repository.ProductRepository;
 import ca.ulaval.glo2003.repository.SellerRepository;
+import ca.ulaval.glo2003.repository.memory.InMemoryOfferRepository;
+import ca.ulaval.glo2003.repository.memory.InMemoryProductRepository;
+import ca.ulaval.glo2003.repository.memory.InMemorySellerRepository;
 
 public class ProductService {
   private final ProductRepository productRepository;
@@ -28,9 +32,9 @@ public class ProductService {
   private final OfferRepository offerRepository;
 
   public ProductService(
-      ProductRepository productRepository,
-      SellerRepository sellerRepository,
-      OfferRepository offerRepository) {
+          ProductRepository productRepository,
+          SellerRepository sellerRepository,
+          OfferRepository offerRepository) {
     this.productRepository = productRepository;
     this.sellerRepository = sellerRepository;
     this.offerRepository = offerRepository;
@@ -38,9 +42,9 @@ public class ProductService {
 
   public ProductService() {
     this(
-        ProductRepository.getInstance(),
-        SellerRepository.getInstance(),
-        OfferRepository.getInstance());
+            AppContext.PRODUCT_REPOSITORY,
+            AppContext.SELLER_REPOSITORY,
+            AppContext.OFFER_REPOSITORY);
   }
 
   public String createProduct(ProductDto requete, String sellerId) {

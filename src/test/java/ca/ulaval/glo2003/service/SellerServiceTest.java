@@ -6,6 +6,7 @@ import static org.mockito.Mockito.*;
 
 import java.time.LocalDate;
 
+import ca.ulaval.glo2003.repository.SellerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -16,7 +17,6 @@ import ca.ulaval.glo2003.dto.SellerDto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
-import ca.ulaval.glo2003.repository.SellerRepository;
 
 public class SellerServiceTest {
 
@@ -138,11 +138,11 @@ public class SellerServiceTest {
   }
 
   @Test
-  void whenGetSeller_thenReturnsSellerDto() {
+  void whenGetSeller_thenReturnsSellerResponseDto() {
     Seller seller = createValidSeller();
     when(sellerRepository.findSellerById(seller.getId())).thenReturn(seller);
 
-    SellerDto result = sellerService.getSeller(seller.getId());
+    SellerDto result = sellerService.getSellerResponse(seller.getId());
 
     assertNotNull(result);
     assertEquals(VALID_NAME, result.getName());
@@ -150,12 +150,12 @@ public class SellerServiceTest {
   }
 
   @Test
-  void givenNonExistingSeller_whenGetSeller_thenThrowsItemNotFoundException() {
+  void givenNonExistingSeller_whenGetSeller_Response_thenThrowsItemNotFoundException() {
     String unknownId = "unknown-id";
     when(sellerRepository.findSellerById(unknownId))
         .thenThrow(new ItemNotFoundException("Le vendeur n'existe pas"));
 
-    assertThrows(ItemNotFoundException.class, () -> sellerService.getSeller(unknownId));
+    assertThrows(ItemNotFoundException.class, () -> sellerService.getSellerResponse(unknownId));
   }
 
   private SellerDto createValidSellerDto() {

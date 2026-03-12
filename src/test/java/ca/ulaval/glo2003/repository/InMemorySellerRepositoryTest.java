@@ -2,6 +2,7 @@ package ca.ulaval.glo2003.repository;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import ca.ulaval.glo2003.repository.memory.InMemorySellerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -10,9 +11,9 @@ import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.Seller;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 
-public class SellerRepositoryTest {
+public class InMemorySellerRepositoryTest {
 
-  private SellerRepository sellerRepository;
+  private InMemorySellerRepository inMemorySellerRepository;
   private Seller seller;
 
   private static final String VALID_NAME = "John Doe";
@@ -23,16 +24,16 @@ public class SellerRepositoryTest {
 
   @BeforeEach
   void setUp() {
-    sellerRepository = SellerRepository.getInstance();
-    sellerRepository.clear();
+    inMemorySellerRepository = new InMemorySellerRepository();
+    inMemorySellerRepository.clear();
 
     seller = createValidSeller();
-    sellerRepository.save(seller);
+    inMemorySellerRepository.save(seller);
   }
 
   @Test
   void givenExistingSeller_whenFindSellerById_thenReturnsSeller() {
-    Seller result = sellerRepository.findSellerById(seller.getId());
+    Seller result = inMemorySellerRepository.findSellerById(seller.getId());
 
     assertNotNull(result);
     assertEquals(seller.getId(), result.getId());
@@ -40,19 +41,19 @@ public class SellerRepositoryTest {
 
   @Test
   void givenNonExistingSeller_whenFindSellerById_thenThrowsItemNotFoundException() {
-    assertThrows(ItemNotFoundException.class, () -> sellerRepository.findSellerById(UNKNOWN_ID));
+    assertThrows(ItemNotFoundException.class, () -> inMemorySellerRepository.findSellerById(UNKNOWN_ID));
   }
 
   @Test
   void givenExistingSeller_whenExistSeller_thenReturnsTrue() {
-    boolean result = sellerRepository.existSeller(seller.getId());
+    boolean result = inMemorySellerRepository.existSeller(seller.getId());
 
     assertTrue(result);
   }
 
   @Test
   void givenNonExistingSeller_whenExistSeller_thenReturnsFalse() {
-    boolean result = sellerRepository.existSeller(UNKNOWN_ID);
+    boolean result = inMemorySellerRepository.existSeller(UNKNOWN_ID);
 
     assertFalse(result);
   }
@@ -63,9 +64,9 @@ public class SellerRepositoryTest {
         new Product(
             "Nice hairbrush", "Pink and all.", 34.21, ProductCategory.BEAUTY, seller.getId());
 
-    sellerRepository.addProductSeller(product, seller.getId());
+    inMemorySellerRepository.addProductSeller(product, seller.getId());
 
-    assertEquals(1, sellerRepository.findSellerById(seller.getId()).getProducts().size());
+    assertEquals(1, inMemorySellerRepository.findSellerById(seller.getId()).getProducts().size());
   }
 
   @Test
@@ -74,7 +75,7 @@ public class SellerRepositoryTest {
         new Product("Nice hairbrush", "Pink and all.", 34.21, ProductCategory.BEAUTY, UNKNOWN_ID);
 
     assertThrows(
-        ItemNotFoundException.class, () -> sellerRepository.addProductSeller(product, UNKNOWN_ID));
+        ItemNotFoundException.class, () -> inMemorySellerRepository.addProductSeller(product, UNKNOWN_ID));
   }
 
   private Seller createValidSeller() {

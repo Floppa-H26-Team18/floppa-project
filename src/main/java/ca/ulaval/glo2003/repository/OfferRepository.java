@@ -1,57 +1,21 @@
 package ca.ulaval.glo2003.repository;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.stream.Collectors;
-
 import ca.ulaval.glo2003.domain.Offer;
 
-public class OfferRepository {
-  private static final OfferRepository INSTANCE = new OfferRepository();
+import java.util.List;
+import java.util.Optional;
 
-  private final Map<String, Offer> offers = new HashMap<>();
+public interface OfferRepository {
 
-  private OfferRepository() {}
+    Offer save(Offer offer);
 
-  public static OfferRepository getInstance() {
-    return INSTANCE;
-  }
+    void clear();
 
-  public void clear() {
-    offers.clear();
-  }
+    Optional<Offer> findById(String id);
 
-  public Offer save(Offer offer) {
-    offers.put(offer.getId(), offer);
-    return offer;
-  }
+    boolean existsByProductIdAndBuyerUsername(String productId, String buyerUsername);
 
-  public Optional<Offer> findById(String id) {
-    return Optional.ofNullable(offers.get(id));
-  }
+    Optional<Offer> findByProductIdAndBuyerUsername(String productId, String buyerUsername);
 
-  public boolean existsByProductIdAndBuyerUsername(String productId, String buyerUsername) {
-    return offers.values().stream()
-        .anyMatch(
-            offer ->
-                offer.getProductId().equals(productId)
-                    && offer.getBuyerUsername().equals(buyerUsername));
-  }
-
-  public Optional<Offer> findByProductIdAndBuyerUsername(String productId, String buyerUsername) {
-    return offers.values().stream()
-        .filter(
-            offer ->
-                offer.getProductId().equals(productId)
-                    && offer.getBuyerUsername().equals(buyerUsername))
-        .findFirst();
-  }
-
-  public List<Offer> findByProductId(String productId) {
-    return offers.values().stream()
-        .filter(offer -> offer.getProductId().equals(productId))
-        .collect(Collectors.toList());
-  }
+    List<Offer> findByProductId(String productId);
 }
