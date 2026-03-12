@@ -8,9 +8,9 @@ public class ProductDto {
   private String description;
   private double suggestedPrice;
   private String category;
-
   private LocalDateTime created_at;
   private OfferStatDto offers;
+  private SelectedOfferDto selectedOffer;
 
   public ProductDto() {}
 
@@ -69,4 +69,8 @@ public class ProductDto {
   public void setOffers(OfferStatDto offers) {
     this.offers = offers;
   }
+
+  public SelectedOfferDto getSelectedOffer() { return selectedOffer; }
+
+  public void setSelectedOffer(SelectedOfferDto selectedOffer) { this.selectedOffer = selectedOffer; }
 }
