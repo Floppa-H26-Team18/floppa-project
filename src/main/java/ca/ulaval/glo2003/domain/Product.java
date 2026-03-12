@@ -82,7 +82,7 @@ public class Product {
 
   public void sell(Offer offer) {
     if (isSold()) {
-      throw new NotPermittedException("Ce produit est deja vendu ");
+      throw new NotPermittedException("Ce produit est deja vendu");
     }
     if (!hasOfferFromBuyer(offer.getBuyerUsername())) {
       throw new ItemNotFoundException("Aucune offre de ce vendeur");

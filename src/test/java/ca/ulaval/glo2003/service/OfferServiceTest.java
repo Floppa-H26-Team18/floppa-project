@@ -26,10 +26,12 @@ class OfferServiceTest {
 
   private static final String PRODUCT_ID = "product1";
   private static final String BUYER_USERNAME = "buyer1";
+  private static final String NEW_BUYER_USERNAME = "new-buyer";
   private static final String VALID_MESSAGE = "I am very interested in this product! ".repeat(5);
   private static final String SHORT_MESSAGE = "Short";
   private static final double VALID_AMOUNT = 50.0;
   private static final double SUGGESTED_PRICE = 30.0;
+  private static final String NON_EXISTING_PRODUCT_ID = "nonexistent";
 
   @BeforeEach
   void setUp() {
@@ -40,7 +42,7 @@ class OfferServiceTest {
   @Test
   void whenCreateOfferWithValidData_thenOfferCreated() {
     OfferDto request = createValidOfferDto();
-    Product product = createValidProduct();
+    Product product = createValidProduct(false);
 
     when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
 
@@ -88,7 +90,7 @@ class OfferServiceTest {
     OfferDto request = createValidOfferDto();
     request.setMessage(SHORT_MESSAGE);
 
-    Product product = createValidProduct();
+    Product product = createValidProduct(false);
 
     when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
 
@@ -113,7 +115,7 @@ class OfferServiceTest {
     OfferDto request = createValidOfferDto();
     request.setAmount(20.0);
 
-    Product product = createValidProduct();
+    Product product = createValidProduct(false);
 
     when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
 
@@ -125,7 +127,7 @@ class OfferServiceTest {
   @Test
   void whenBuyerAlreadyHasOffer_thenThrowsAlreadyExistsException() {
     OfferDto request = createValidOfferDto();
-    Product product = createValidProduct();
+    Product product = createValidProduct(false);
 
     Offer existingOffer = new Offer(PRODUCT_ID, BUYER_USERNAME, 40.0, "Existing ".repeat(10));
     product.addOffer(existingOffer);
@@ -144,8 +146,17 @@ class OfferServiceTest {
     return dto;
   }
 
-  private Product createValidProduct() {
-    return new Product(
-        "Test Product", "Description", SUGGESTED_PRICE, ProductCategory.BEAUTY, "seller1");
+  private Product createValidProduct(boolean sold) {
+    Product product =
+        new Product(
+            "Test Product", "Description", SUGGESTED_PRICE, ProductCategory.BEAUTY, "seller1");
+
+    if (sold) {
+      Offer offer = new Offer(PRODUCT_ID, BUYER_USERNAME, VALID_AMOUNT, VALID_MESSAGE);
+      product.addOffer(offer);
+      product.sell(offer);
+    }
+
+    return product;
   }
 }

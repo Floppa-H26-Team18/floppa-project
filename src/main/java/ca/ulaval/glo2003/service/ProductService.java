@@ -70,6 +70,10 @@ public class ProductService {
     Seller seller = sellerRepository.findSellerById(sellerId);
 
     Product product = productRepository.findById(productId);
+    if (product == null) {
+      throw new ItemNotFoundException(
+          "Le produit avec l'identifiant '" + productId + "' n'existe pas");
+    }
 
     if (!product.getSellerId().equals(sellerId)) {
       throw new NotPermittedException("Vous n'etes pas le proprietaire de ce produit");
