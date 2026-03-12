@@ -3,10 +3,7 @@ package ca.ulaval.glo2003.service;
 import ca.ulaval.glo2003.domain.Offer;
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.dto.OfferDto;
-import ca.ulaval.glo2003.exceptions.AlreadyExistsException;
-import ca.ulaval.glo2003.exceptions.InvalidParameterException;
-import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
-import ca.ulaval.glo2003.exceptions.MissingParameterException;
+import ca.ulaval.glo2003.exceptions.*;
 import ca.ulaval.glo2003.mappers.OfferMapper;
 import ca.ulaval.glo2003.repository.ProductRepository;
 
@@ -34,6 +31,10 @@ public class OfferService {
     validateMessage(message);
 
     Product product = getExistingProduct(productId);
+
+    if (product.isSold()) {
+      throw new NotPermittedException("Ce produit est déjà vendu, aucune offre n'est acceptée");
+    }
 
     validateOfferUniqueness(product, buyerUsername);
 
@@ -89,14 +90,14 @@ public class OfferService {
     if (message.trim().isEmpty()) throw new InvalidParameterException("Le message est obligatoire");
 
     if (message.length() < MIN_MESSAGE_LENGTH) {
-      throw new MissingParameterException(
+      throw new InvalidParameterException(
           "Le message doit contenir au minimum " + MIN_MESSAGE_LENGTH + " caractères");
     }
   }
 
   private void validateAmount(double amount, Product product) {
     if (amount < product.getSuggestedPrice()) {
-      throw new MissingParameterException(
+      throw new InvalidParameterException(
           "Le montant minimal doit être de " + product.getSuggestedPrice());
     }
   }

@@ -9,6 +9,8 @@ public class ProductResponseDto {
   private String category;
   private SellerIdNameDto seller;
   private OfferStatisticsDto offers;
+  private String saleStatus;
+  private SelectedOfferDto selectedOffer;
 
   public ProductResponseDto() {}
 
@@ -20,7 +22,9 @@ public class ProductResponseDto {
       double suggestedPrice,
       String category,
       SellerIdNameDto seller,
-      OfferStatisticsDto offers) {
+      OfferStatisticsDto offers,
+      String saleStatus,
+      SelectedOfferDto selectedOffer) {
     this.id = id;
     this.createdAt = createdAt;
     this.title = title;
@@ -93,5 +97,21 @@ public class ProductResponseDto {
 
   public void setOffers(OfferStatisticsDto offers) {
     this.offers = offers;
+  }
+
+  public String getSaleStatus() {
+    return saleStatus;
+  }
+
+  public void setSaleStatus(String saleStatus) {
+    this.saleStatus = saleStatus;
+  }
+
+  public SelectedOfferDto getSelectedOffer() {
+    return selectedOffer;
+  }
+
+  public void setSelectedOffer(SelectedOfferDto selectedOffer) {
+    this.selectedOffer = selectedOffer;
   }
 }

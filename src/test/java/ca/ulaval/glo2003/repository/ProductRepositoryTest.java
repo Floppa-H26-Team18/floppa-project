@@ -16,13 +16,14 @@ public class ProductRepositoryTest {
   private ProductRepository repository;
   private Product product1;
   private Product product2;
+  public static final String PRODUCT_TITLE = "Pink Brush";
 
   @BeforeEach
   void setUp() {
     repository = ProductRepository.getInstance();
     repository.clear();
 
-    product1 = new Product("Pink Brush", "Good brush", 30.0, ProductCategory.BEAUTY, "seller1");
+    product1 = new Product(PRODUCT_TITLE, "Good brush", 30.0, ProductCategory.BEAUTY, "seller1");
     product2 =
         new Product(
             "Basketball shoes", "Lamelo good shoes", 120.0, ProductCategory.SPORTS, "seller2");
@@ -47,7 +48,7 @@ public class ProductRepositoryTest {
     List<Product> results = repository.findAll(filters);
 
     assertEquals(1, results.size());
-    assertEquals("Pink Brush", results.get(0).getTitle());
+    assertEquals(PRODUCT_TITLE, results.get(0).getTitle());
   }
 
   @Test

@@ -13,11 +13,10 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import ca.ulaval.glo2003.domain.Product;
-import ca.ulaval.glo2003.domain.ProductCategory;
-import ca.ulaval.glo2003.domain.ProductFilters;
-import ca.ulaval.glo2003.domain.Seller;
+import ca.ulaval.glo2003.domain.*;
 import ca.ulaval.glo2003.dto.ProductResponseDto;
+import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
+import ca.ulaval.glo2003.exceptions.NotPermittedException;
 import ca.ulaval.glo2003.repository.OfferRepository;
 import ca.ulaval.glo2003.repository.ProductRepository;
 import ca.ulaval.glo2003.repository.SellerRepository;
@@ -29,8 +28,23 @@ public class ProductServiceTest {
   @Mock private OfferRepository offerRepository;
 
   private ProductService productService;
+  private static final String PRODUCT_ID = "product-456";
+  private static final String SELLER_ID = "seller-123";
+  private static final String BUYER_USERNAME = "buyer-456";
+  private static final String WRONG_SELLER_ID = "wrong-seller-789";
+  private static final String NON_EXISTING_BUYER = "unknown-buyer";
 
-  private static final String SELLER_ID = "seller1";
+  private static final double SUGGESTED_PRICE = 100.0;
+  private static final double OFFER_AMOUNT = 150.0;
+  private static final String OFFER_MESSAGE = "Great product! ".repeat(10);
+
+  private static final String PRODUCT_TITLE = "Test Product";
+  private static final String PRODUCT_DESCRIPTION = "Test Description";
+  private static final ProductCategory PRODUCT_CATEGORY = ProductCategory.BEAUTY;
+
+  private static final String SELLER_NAME = "John Doe";
+  private static final String SELLER_EMAIL = "john.doe@gmail.com";
+  private static final String SELLER_PHONE = "14181234567";
 
   @BeforeEach
   void setUp() {
@@ -97,5 +111,107 @@ public class ProductServiceTest {
 
     assertNotNull(results);
     assertTrue(results.isEmpty());
+  }
+
+  @Test
+  void whenSellProductWithWrongSeller_thenThrowsNotPermittedException() {
+    Product product = createProductWithOffer();
+    Seller seller = createValidSeller();
+
+    when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
+    when(sellerRepository.findSellerById(WRONG_SELLER_ID)).thenReturn(seller);
+
+    NotPermittedException exception =
+        assertThrows(
+            NotPermittedException.class,
+            () -> productService.sellProduct(PRODUCT_ID, WRONG_SELLER_ID, BUYER_USERNAME));
+    assertTrue(exception.getMessage().contains("proprietaire"));
+    verify(productRepository, never()).save(any());
+  }
+
+  @Test
+  void whenSellProductWithNonExistingBuyer_thenThrowsItemNotFoundException() {
+    Product product = createProductWithOffer();
+    Seller seller = createValidSeller();
+
+    when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
+    when(sellerRepository.findSellerById(SELLER_ID)).thenReturn(seller);
+
+    ItemNotFoundException exception =
+        assertThrows(
+            ItemNotFoundException.class,
+            () -> productService.sellProduct(PRODUCT_ID, SELLER_ID, NON_EXISTING_BUYER));
+    assertTrue(exception.getMessage().contains("Aucune offre"));
+    verify(productRepository, never()).save(any());
+  }
+
+  @Test
+  void whenSellProductWithNonExistingProduct_thenThrowsItemNotFoundException() {
+    String nonExistingId = "non-existing";
+    Seller seller = createValidSeller();
+
+    when(productRepository.findById(nonExistingId)).thenReturn(null);
+    when(sellerRepository.findSellerById(SELLER_ID)).thenReturn(seller);
+
+    ItemNotFoundException exception =
+        assertThrows(
+            ItemNotFoundException.class,
+            () -> productService.sellProduct(nonExistingId, SELLER_ID, BUYER_USERNAME));
+    assertTrue(exception.getMessage().contains("n'existe pas"));
+    verify(productRepository, never()).save(any());
+  }
+
+  @Test
+  void whenSellProductWithValidData_thenProductIsSold() {
+    Product product = createProductWithOffer();
+    Seller seller = createValidSeller();
+
+    when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
+    when(sellerRepository.findSellerById(SELLER_ID)).thenReturn(seller);
+
+    productService.sellProduct(PRODUCT_ID, SELLER_ID, BUYER_USERNAME);
+
+    verify(productRepository).save(product);
+    assertTrue(product.isSold());
+    assertNotNull(product.getSelectedOffer());
+    assertEquals(BUYER_USERNAME, product.getSelectedOffer().getBuyerUsername());
+  }
+
+  @Test
+  void whenSellProductWithNonExistingSeller_thenThrowsItemNotFoundException() {
+    Product product = createProductWithOffer();
+    String nonExistingSeller = "non-existing";
+
+    when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
+    when(sellerRepository.findSellerById(nonExistingSeller))
+        .thenThrow(new ItemNotFoundException("Vendeur non trouvé"));
+
+    assertThrows(
+        ItemNotFoundException.class,
+        () -> productService.sellProduct(PRODUCT_ID, nonExistingSeller, BUYER_USERNAME));
+    verify(productRepository, never()).save(any());
+  }
+
+  private Product createProduct(String title, double price, ProductCategory category) {
+    return new Product(title, "Description", price, category, SELLER_ID);
+  }
+
+  private Product createProductWithOffer() {
+    Product product =
+        new Product(
+            PRODUCT_TITLE, PRODUCT_DESCRIPTION, SUGGESTED_PRICE, PRODUCT_CATEGORY, SELLER_ID);
+
+    Offer offer = new Offer(PRODUCT_ID, BUYER_USERNAME, OFFER_AMOUNT, OFFER_MESSAGE);
+
+    product.addOffer(offer);
+    return product;
+  }
+
+  private Seller createValidSeller() {
+    Seller seller = new Seller();
+    seller.setName(SELLER_NAME);
+    seller.setEmail(SELLER_EMAIL);
+    seller.setPhoneNumber(SELLER_PHONE);
+    return seller;
   }
 }

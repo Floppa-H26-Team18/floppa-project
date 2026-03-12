@@ -7,7 +7,9 @@ import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.ProductFilters;
 import ca.ulaval.glo2003.domain.Seller;
 import ca.ulaval.glo2003.dto.*;
+import ca.ulaval.glo2003.dto.SellRequestDto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
+import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.mappers.ProductMapper;
 import ca.ulaval.glo2003.service.OfferService;
 import ca.ulaval.glo2003.service.ProductService;
@@ -88,5 +90,27 @@ public class ProductResource {
     Seller seller = productService.getSeller(product.getSellerId());
 
     return Response.ok(ProductMapper.toDto(product, seller)).build();
+  }
+
+  @POST
+  @Path("/{productId}/sell")
+  @Consumes(MediaType.APPLICATION_JSON)
+  public Response sellProduct(
+      @PathParam("productId") String productId,
+      @HeaderParam("X-Seller-Id") String sellerId,
+      SellRequestDto requestDto) {
+
+    if (sellerId == null || sellerId.isBlank()) {
+      throw new MissingParameterException("L'en-tête X-Seller-Id est requis");
+    }
+
+    if (requestDto == null
+        || requestDto.getUsername() == null
+        || requestDto.getUsername().isBlank()) {
+      throw new MissingParameterException("Le username est requis");
+    }
+
+    productService.sellProduct(productId, sellerId, requestDto.getUsername());
+    return Response.ok().build();
   }
 }

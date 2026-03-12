@@ -6,7 +6,9 @@ import java.util.List;
 import java.util.UUID;
 
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
+import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
+import ca.ulaval.glo2003.exceptions.NotPermittedException;
 
 public class Product {
   private static final double MINIMUM_PRICE = 1.0;
@@ -19,6 +21,8 @@ public class Product {
   private final LocalDateTime createdAt;
   private final String sellerId;
   private List<Offer> offers = new ArrayList<>();
+  private SaleStatus saleStatus;
+  private Offer selectedOffer;
 
   public Product(
       String title,
@@ -38,23 +42,31 @@ public class Product {
     this.category = category;
     this.createdAt = LocalDateTime.now();
     this.sellerId = sellerId;
+    this.saleStatus = SaleStatus.ONGOING;
+    this.selectedOffer = null;
   }
 
   private void validateTitle(String title) {
-    if (title == null || title.trim().isEmpty()) {
+    if (title == null) {
       throw new MissingParameterException("Le titre est requis");
+    }
+    if (title.trim().isEmpty()) {
+      throw new InvalidParameterException("le titre ne peut pas etre vide");
     }
   }
 
   private void validateDescription(String description) {
-    if (description == null || description.trim().isEmpty()) {
+    if (description == null) {
+      throw new MissingParameterException("La description est requise");
+    }
+    if (description.trim().isEmpty()) {
       throw new InvalidParameterException("La description est requise");
     }
   }
 
   private void validatePrice(double price) {
     if (price < MINIMUM_PRICE) {
-      throw new MissingParameterException(
+      throw new InvalidParameterException(
           "Le prix suggéré doit être d'au moins " + MINIMUM_PRICE + "$");
     }
   }
@@ -66,6 +78,30 @@ public class Product {
     if (category.toString().isEmpty()) {
       throw new InvalidParameterException("La catégorie est requise");
     }
+  }
+
+  public void sell(Offer offer) {
+    if (isSold()) {
+      throw new NotPermittedException("Ce produit est deja vendu");
+    }
+    if (!hasOfferFromBuyer(offer.getBuyerUsername())) {
+      throw new ItemNotFoundException("Aucune offre de ce vendeur");
+    }
+
+    this.selectedOffer = offer;
+    this.saleStatus = SaleStatus.SOLD;
+  }
+
+  public boolean isSold() {
+    return saleStatus == SaleStatus.SOLD;
+  }
+
+  public Offer getSelectedOffer() {
+    return selectedOffer;
+  }
+
+  public SaleStatus getSaleStatus() {
+    return saleStatus;
   }
 
   public String getId() {
@@ -105,12 +141,12 @@ public class Product {
     return offers.stream().mapToDouble(Offer::getAmount).average().orElse(0.0);
   }
 
-  public Double getminAmount() {
+  public Double getMinAmount() {
     if (offers == null || offers.isEmpty()) return null;
     return offers.stream().mapToDouble(Offer::getAmount).min().orElse(0.0);
   }
 
-  public Double getmaxAmount() {
+  public Double getMaxAmount() {
     if (offers == null || offers.isEmpty()) return null;
     return offers.stream().mapToDouble(Offer::getAmount).max().orElse(0.0);
   }

@@ -13,11 +13,15 @@ import org.junit.jupiter.api.Test;
 
 import ca.ulaval.glo2003.domain.ProductFilters;
 import ca.ulaval.glo2003.dto.ProductDto;
+import ca.ulaval.glo2003.dto.SellRequestDto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
+import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
+import ca.ulaval.glo2003.exceptions.NotPermittedException;
 import ca.ulaval.glo2003.exceptions.mapper.InvalidParameterExceptionMapper;
 import ca.ulaval.glo2003.exceptions.mapper.ItemNotFoundExceptionMapper;
 import ca.ulaval.glo2003.exceptions.mapper.MissingParameterExceptionMapper;
+import ca.ulaval.glo2003.exceptions.mapper.NotPermittedExceptionMapper;
 import ca.ulaval.glo2003.service.ProductService;
 
 import jakarta.ws.rs.client.Entity;
@@ -30,6 +34,9 @@ public class ProductResourceIntegrationTest extends JerseyTest {
   private ProductService productService;
   private static final String SELLER_ID = "seller-123";
   private static final String PRODUCT_ID = "product-456";
+  private static final String BUYER_USERNAME = "buyer-456";
+  private static final String NON_EXISTING_ID = "non-existing";
+  private static final String INVALID_CATEGORY = "INVALID";
 
   @Override
   protected Application configure() {
@@ -39,7 +46,8 @@ public class ProductResourceIntegrationTest extends JerseyTest {
         .register(new ProductResource(productService))
         .register(MissingParameterExceptionMapper.class)
         .register(InvalidParameterExceptionMapper.class)
-        .register(ItemNotFoundExceptionMapper.class);
+        .register(ItemNotFoundExceptionMapper.class)
+        .register(NotPermittedExceptionMapper.class);
   }
 
   @BeforeEach
@@ -147,5 +155,130 @@ public class ProductResourceIntegrationTest extends JerseyTest {
             .post(Entity.entity(request, MediaType.APPLICATION_JSON));
 
     assertEquals(400, response.getStatus());
+  }
+
+  @Test
+  void givenValidRequest_whenSellProduct_thenReturns200() {
+    SellRequestDto request = new SellRequestDto();
+    request.setUsername(BUYER_USERNAME);
+
+    doNothing().when(productService).sellProduct(PRODUCT_ID, SELLER_ID, BUYER_USERNAME);
+
+    Response response =
+        target("/products/" + PRODUCT_ID + "/sell")
+            .request()
+            .header("X-Seller-Id", SELLER_ID)
+            .post(Entity.entity(request, MediaType.APPLICATION_JSON));
+
+    assertEquals(200, response.getStatus());
+    verify(productService).sellProduct(PRODUCT_ID, SELLER_ID, BUYER_USERNAME);
+  }
+
+  @Test
+  void givenMissingSellerId_whenSellProduct_thenReturns400() {
+    SellRequestDto request = new SellRequestDto();
+    request.setUsername(BUYER_USERNAME);
+
+    Response response =
+        target("/products/" + PRODUCT_ID + "/sell")
+            .request()
+            .post(Entity.entity(request, MediaType.APPLICATION_JSON));
+
+    assertEquals(400, response.getStatus());
+    verify(productService, never()).sellProduct(any(), any(), any());
+  }
+
+  @Test
+  void givenMissingUsername_whenSellProduct_thenReturns400() {
+    SellRequestDto request = new SellRequestDto();
+
+    Response response =
+        target("/products/" + PRODUCT_ID + "/sell")
+            .request()
+            .header("X-Seller-Id", SELLER_ID)
+            .post(Entity.entity(request, MediaType.APPLICATION_JSON));
+
+    assertEquals(400, response.getStatus());
+    verify(productService, never()).sellProduct(any(), any(), any());
+  }
+
+  @Test
+  void givenNonExistingProduct_whenSellProduct_thenReturns404() {
+    SellRequestDto request = new SellRequestDto();
+    request.setUsername(BUYER_USERNAME);
+
+    doThrow(new ItemNotFoundException("Produit non trouvé"))
+        .when(productService)
+        .sellProduct(NON_EXISTING_ID, SELLER_ID, BUYER_USERNAME);
+
+    Response response =
+        target("/products/" + NON_EXISTING_ID + "/sell")
+            .request()
+            .header("X-Seller-Id", SELLER_ID)
+            .post(Entity.entity(request, MediaType.APPLICATION_JSON));
+
+    assertEquals(404, response.getStatus());
+    String body = response.readEntity(String.class);
+    assertTrue(body.contains("NOT_FOUND"));
+  }
+
+  @Test
+  void givenNonExistingBuyer_whenSellProduct_thenReturns404() {
+    String nonExistingBuyer = "unknown-buyer";
+    SellRequestDto request = new SellRequestDto();
+    request.setUsername(nonExistingBuyer);
+
+    doThrow(new ItemNotFoundException("Aucune offre de cet acheteur"))
+        .when(productService)
+        .sellProduct(PRODUCT_ID, SELLER_ID, nonExistingBuyer);
+
+    Response response =
+        target("/products/" + PRODUCT_ID + "/sell")
+            .request()
+            .header("X-Seller-Id", SELLER_ID)
+            .post(Entity.entity(request, MediaType.APPLICATION_JSON));
+
+    assertEquals(404, response.getStatus());
+  }
+
+  @Test
+  void givenWrongSeller_whenSellProduct_thenReturns409() {
+    String wrongSeller = "wrong-seller";
+    SellRequestDto request = new SellRequestDto();
+    request.setUsername(BUYER_USERNAME);
+
+    doThrow(new NotPermittedException("Vous n'êtes pas le propriétaire"))
+        .when(productService)
+        .sellProduct(PRODUCT_ID, wrongSeller, BUYER_USERNAME);
+
+    Response response =
+        target("/products/" + PRODUCT_ID + "/sell")
+            .request()
+            .header("X-Seller-Id", wrongSeller)
+            .post(Entity.entity(request, MediaType.APPLICATION_JSON));
+
+    assertEquals(409, response.getStatus());
+    String body = response.readEntity(String.class);
+    assertTrue(body.contains("NOT_PERMITTED"));
+  }
+
+  @Test
+  void givenAlreadySoldProduct_whenSellProduct_thenReturns409() {
+    SellRequestDto request = new SellRequestDto();
+    request.setUsername(BUYER_USERNAME);
+
+    doThrow(new NotPermittedException("Produit déjà vendu"))
+        .when(productService)
+        .sellProduct(PRODUCT_ID, SELLER_ID, BUYER_USERNAME);
+
+    Response response =
+        target("/products/" + PRODUCT_ID + "/sell")
+            .request()
+            .header("X-Seller-Id", SELLER_ID)
+            .post(Entity.entity(request, MediaType.APPLICATION_JSON));
+
+    assertEquals(409, response.getStatus());
+    String body = response.readEntity(String.class);
+    assertTrue(body.contains("NOT_PERMITTED"));
   }
 }

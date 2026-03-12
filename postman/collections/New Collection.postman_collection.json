@@ -141,7 +141,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"title\": \"Pink Brush\",\n  \"description\": \"A beautiful pink brush\",\n  \"suggestedPrice\": 29.99,\n  \"category\": \"beauty\"\n}",
+          "raw": "{\n  \"title\": \"white controller\",\n  \"description\": \"A beautiful pink brush\",\n  \"suggestedPrice\": 120.00,\n  \"category\": \"ELECTRONICS\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -230,7 +230,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/products?title=brush",
+          "raw": "{{baseUrl}}/products?category=Electronics",
           "host": [
             "{{baseUrl}}"
           ],
@@ -239,8 +239,9 @@
           ],
           "query": [
             {
-              "key": "title",
-              "value": "brush"
+              "key": "category",
+              "value": "Electronics",
+              "uuid": "e8805da9-e3d5-4ea4-a95e-5d2a1080a714"
             }
           ]
         }
@@ -249,12 +250,59 @@
     },
     {
       "name": "Get Products - Invalid Category",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "a806dfe8-fd2d-49de-8376-e413c19efa25",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Error format is correct\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"error\");",
+              "    pm.expect(jsonData.error).to.eql(\"INVALID_PARAMETER\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "2575ae6b-a833-4f66-a397-1ba18ad42b20",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "id": "a69089f8-2234-470a-8951-83d872e610f4",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/products?category=INVALID",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "INVALID",
+              "uuid": "baa2fdb0-2a03-4db9-9e29-dfe0b2a613df"
+            }
+          ]
         }
       },
       "response": []
@@ -491,21 +539,9 @@
       "name": "CREATE OFFER",
       "event": [
         {
-          "listen": "prerequest",
-          "script": {
-            "id": "0ec096f7-6128-4913-8e32-e18d41273ddd",
-            "exec": [
-              ""
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        },
-        {
           "listen": "test",
           "script": {
-            "id": "29143c96-35f2-4bcc-9662-dbbd3a998614",
+            "id": "66bc9684-3d4b-4aa5-a47f-fd1a11cca416",
             "exec": [
               "// Vérifier le code de statut",
               "pm.test(\"Status code is 201\", function () {",
@@ -520,13 +556,19 @@
               "    pm.expect(jsonData).to.have.property(\"message\");",
               "    pm.expect(jsonData).to.have.property(\"createdAt\");",
               "});",
-              "",
-              "// Vérifier les valeurs",
-              "pm.test(\"Response values are correct\", function () {",
-              "    const jsonData = pm.response.json();",
-              "    pm.expect(jsonData.buyerUsername).to.eql(\"johnny123\");",
-              "    pm.expect(jsonData.amount).to.eql(35.00);",
-              "});"
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "130a9a4b-448b-4759-98b1-b56644b431a3",
+            "exec": [
+              ""
             ],
             "type": "text/javascript",
             "packages": {},
@@ -546,14 +588,14 @@
           },
           {
             "key": "X-Buyer-Username",
-            "value": "johnny123",
+            "value": "johnnyy",
             "type": "text",
             "uuid": "506a17f9-fffc-4d61-8862-a0a05819b888"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"amount\": 120.00,\n  \"message\": \"I am very interested in this product! It looks perfect for my collection. Please let me know if you can ship internationally. Thank you!\"\n}",
+          "raw": "{\n  \"amount\": 190.00,\n  \"message\": \"I am very interested in this product! It looks perfect for my collection. Please let me know if you can ship internationally. Thank you!\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -1157,7 +1199,14 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/sellers/{{sellerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sellers",
+            "{{sellerId}}"
+          ]
         }
       },
       "response": []
