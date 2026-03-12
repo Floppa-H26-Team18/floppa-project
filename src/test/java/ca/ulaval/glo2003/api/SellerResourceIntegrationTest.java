@@ -11,9 +11,12 @@ import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import ca.ulaval.glo2003.domain.Offer;
+import ca.ulaval.glo2003.domain.Product;
+import ca.ulaval.glo2003.domain.ProductCategory;
+import ca.ulaval.glo2003.domain.Seller;
 import ca.ulaval.glo2003.dto.SellerDto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
-import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.exceptions.mapper.InvalidParameterExceptionMapper;
 import ca.ulaval.glo2003.exceptions.mapper.ItemNotFoundExceptionMapper;
@@ -70,6 +73,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   void givenMissingName_whenCreateSeller_thenReturns400() {
     SellerDto request = createValidSellerDto();
     request.setName(null);
+
     when(sellerService.createSeller(any(SellerDto.class)))
         .thenThrow(new MissingParameterException("Le paramètre 'name' est obligatoire"));
 
@@ -85,6 +89,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   void givenInvalidEmail_whenCreateSeller_thenReturns400() {
     SellerDto request = createValidSellerDto();
     request.setEmail("not-an-email");
+
     when(sellerService.createSeller(any(SellerDto.class)))
         .thenThrow(
             new InvalidParameterException(
@@ -101,8 +106,8 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   @Test
   void givenNonExistingSeller_whenGetSeller_thenReturns404() {
     String unknownId = "unknown-id";
-    when(sellerService.getSellerResponse(unknownId))
-        .thenThrow(new ItemNotFoundException("Le vendeur n'existe pas"));
+
+    when(sellerService.getSeller(unknownId)).thenReturn(null);
 
     Response response = target("/sellers/" + unknownId).request().get();
 
@@ -119,5 +124,52 @@ public class SellerResourceIntegrationTest extends JerseyTest {
     dto.setBio(VALID_BIO);
     dto.setBirthdate(VALID_BIRTHDATE);
     return dto;
+  }
+
+  // ---------------- FEATURE : Selected Offer ----------------
+  @Test
+  void givenSellerWithSoldProduct_whenGetSeller_thenSelectedOfferContainsBuyerAndAmount() {
+    Seller seller = new Seller();
+    seller.setName(VALID_NAME);
+    seller.setEmail(VALID_EMAIL);
+    seller.setPhoneNumber(VALID_PHONE);
+    seller.setBio(VALID_BIO);
+    seller.setBirthdate(VALID_BIRTHDATE);
+    Product product =
+        new Product("PS5", "Console", 100.0, ProductCategory.ELECTRONICS, seller.getId());
+
+    Offer offer = new Offer(product.getId(), "buyer123", 150.0, "Valid message ".repeat(10));
+    product.addOffer(offer);
+    product.sell(offer);
+    seller.addProduct(product);
+    when(sellerService.getSeller(SELLER_ID)).thenReturn(seller);
+
+    Response response = target("/sellers/" + SELLER_ID).request().get();
+
+    assertEquals(200, response.getStatus());
+    String body = response.readEntity(String.class);
+    assertTrue(body.contains("buyer123"));
+    assertTrue(body.contains("150.0"));
+  }
+
+  @Test
+  void givenSellerWithUnsoldProduct_whenGetSeller_thenSelectedOfferIsNull() {
+    Seller seller = new Seller();
+    seller.setName(VALID_NAME);
+    seller.setEmail(VALID_EMAIL);
+    seller.setPhoneNumber(VALID_PHONE);
+    seller.setBio(VALID_BIO);
+    seller.setBirthdate(VALID_BIRTHDATE);
+
+    Product product =
+        new Product("PS5", "Console", 100.0, ProductCategory.ELECTRONICS, seller.getId());
+    seller.addProduct(product);
+
+    when(sellerService.getSeller(SELLER_ID)).thenReturn(seller);
+    Response response = target("/sellers/" + SELLER_ID).request().get();
+
+    assertEquals(200, response.getStatus());
+    String body = response.readEntity(String.class);
+    assertTrue(body.contains("\"selectedOffer\":null"));
   }
 }

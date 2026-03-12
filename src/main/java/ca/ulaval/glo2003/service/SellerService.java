@@ -102,7 +102,9 @@ public class SellerService {
     int age = Period.between(birthdate, LocalDate.now()).getYears();
     if (age < MINIMUM_AGE) {
       throw new InvalidParameterException(
-          "Le paramètre 'birthdate' indique que le vendeur doit avoir au moins " + MINIMUM_AGE + " ans.");
+          "Le paramètre 'birthdate' indique que le vendeur doit avoir au moins "
+              + MINIMUM_AGE
+              + " ans.");
     }
   }
 }

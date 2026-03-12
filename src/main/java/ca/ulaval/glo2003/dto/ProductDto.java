@@ -2,6 +2,9 @@ package ca.ulaval.glo2003.dto;
 
 import java.time.LocalDateTime;
 
+import jakarta.json.bind.annotation.JsonbNillable;
+
+@JsonbNillable
 public class ProductDto {
   private String id;
   private String title;
@@ -70,7 +73,11 @@ public class ProductDto {
     this.offers = offers;
   }
 
-  public SelectedOfferDto getSelectedOffer() { return selectedOffer; }
+  public SelectedOfferDto getSelectedOffer() {
+    return selectedOffer;
+  }
 
-  public void setSelectedOffer(SelectedOfferDto selectedOffer) { this.selectedOffer = selectedOffer; }
+  public void setSelectedOffer(SelectedOfferDto selectedOffer) {
+    this.selectedOffer = selectedOffer;
+  }
 }

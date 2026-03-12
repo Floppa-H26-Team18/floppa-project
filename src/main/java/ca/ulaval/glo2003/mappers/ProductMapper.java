@@ -1,6 +1,7 @@
 package ca.ulaval.glo2003.mappers;
 
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.stream.Collectors;
 
 import ca.ulaval.glo2003.domain.Offer;
@@ -50,12 +51,27 @@ public final class ProductMapper {
     dto.setDescription(product.getDescription());
     dto.setSuggestedPrice(product.getSuggestedPrice());
     dto.setCategory(product.getCategory().name().toLowerCase());
-    dto.setOffers(
-        new OfferStatDto(
+    /*dto.setOffers(
+    new OfferStatDto(
             product.getAverageOfferAmount(),
             product.getMinAmount(),
             product.getMaxAmount(),
-            product.getOffer().stream().map(OfferMapper::toDto).collect(Collectors.toList())));
+            product.getOffer() == null
+                    ? java.util.List.of()
+                    : product.getOffer().stream()
+                    .map(OfferMapper::toDto)
+                    .collect(Collectors.toList())));*/
+    List<Offer> offerList = product.getOffer();
+    boolean hasOffers = offerList != null && !offerList.isEmpty();
+
+    dto.setOffers(
+        new OfferStatDto(
+            hasOffers ? product.getAverageOfferAmount() : 0.0,
+            hasOffers ? product.getMinAmount() : 0.0,
+            hasOffers ? product.getMaxAmount() : 0.0,
+            hasOffers
+                ? offerList.stream().map(OfferMapper::toDto).collect(Collectors.toList())
+                : java.util.List.of()));
 
     return dto;
   }
