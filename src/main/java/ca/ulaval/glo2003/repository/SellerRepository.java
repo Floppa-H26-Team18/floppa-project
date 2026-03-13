@@ -2,36 +2,15 @@ package ca.ulaval.glo2003.repository;
 
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.Seller;
-import ca.ulaval.glo2003.dto.ProductDto;
 
-import java.util.ArrayList;
-import java.util.List;
+public interface SellerRepository {
+    void clear();
 
-public class SellerRepository {
+    void save(Seller seller);
 
-    private static final List<Seller> sellers = new ArrayList<>();
+    boolean existSeller(String idSeller);
 
-    public void save(Seller seller) {
-        sellers.add(seller);
-    }
-    public boolean existSeller(String idSeller) {
-        return sellers.stream()
-                .anyMatch(seller -> seller.getId().equals(idSeller));
-    }
+    void addProductSeller(Product newProduct, String idSeller);
 
-    public void addProductSeller(Product newProduct, String idSeller){
-        Seller seller = findSellerById(idSeller);
-
-        seller.addProduct(newProduct);
-    }
-
-    public Seller findSellerById(String idSeller){
-       if (!existSeller(idSeller)) return null;
-
-        return sellers.stream()
-                .filter(seller -> seller.getId().equals(idSeller))
-                .findFirst()
-                .orElseThrow(() -> new IllegalStateException("Vendeur introuvable"));
-    }
-
+    Seller findSellerById(String idSeller);
 }

@@ -1,19 +1,16 @@
 package ca.ulaval.glo2003.repository;
 
 import ca.ulaval.glo2003.domain.Product;
+import ca.ulaval.glo2003.domain.ProductFilters;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
-public class ProductRepository {
+public interface ProductRepository {
+    void save(Product product);
 
-    private static final Map<String, Product> produits = new HashMap<>();
+    void clear();
 
-    public void save(Product product) {
-        produits.put(product.getId(), product);
-    }
+    Product findById(String id);
 
-    public boolean existe(String id) {
-        return produits.containsKey(id);
-    }
+    List<Product> findAll(ProductFilters filters);
 }

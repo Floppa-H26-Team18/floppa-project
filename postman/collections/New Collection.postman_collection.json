@@ -1,0 +1,1215 @@
+{
+  "info": {
+    "_postman_id": "06d8569a-add2-49a2-a9a7-46c32986c675",
+    "name": "Floppa TP2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Seller",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "252d4383-d103-4a56-9ab9-a8e551cef9f7",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "3a45d6e0-fcc1-4005-9084-d401efc75977",
+            "exec": [
+              "// Vérifier le status code",
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Vérifier le header Location",
+              "pm.test(\"Location header is present\", function () {",
+              "    pm.response.to.have.header(\"Location\");",
+              "});",
+              "",
+              "// Extraire le sellerId du Location header",
+              "const location = pm.response.headers.get(\"Location\");",
+              "if (location) {",
+              "    const sellerId = location.split(\"/\").pop();",
+              "    pm.environment.set(\"sellerId\", sellerId);",
+              "    console.log(\"Seller ID saved: \" + sellerId);",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "804afff0-1596-4bb3-ab78-88abbaeeaced",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "64066071-e4cc-4446-a701-fc895ae5003a"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"bio\": \"Passionate seller\",\n  \"birthdate\": \"1990-01-15\",\n  \"email\": \"john@example.com\",\n  \"phoneNumber\": \"14181234567\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/sellers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sellers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Product",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "17a7d140-9f8a-4946-b9be-96437076a2cb",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "19851916-4803-4a1b-a9ad-b2555cd1794f",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Location header is present\", function () {",
+              "    pm.response.to.have.header(\"Location\");",
+              "});",
+              "",
+              "const location = pm.response.headers.get(\"Location\");",
+              "if (location) {",
+              "    const productId = location.split(\"/\").pop();",
+              "    pm.environment.set(\"productId\", productId);",
+              "    console.log(\"Product ID saved: \" + productId);",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "acd94efe-73c2-4e7b-9622-1a77568ad0b1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "8c0e148b-ac0e-47ba-bda0-46a485a96f58"
+          },
+          {
+            "key": "X-Seller-Id",
+            "value": "{{sellerId}}",
+            "type": "text",
+            "uuid": "3fe1f401-3a92-426b-b6a5-6e0f19972f42"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"white controller\",\n  \"description\": \"A beautiful pink brush\",\n  \"suggestedPrice\": 120.00,\n  \"category\": \"ELECTRONICS\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Products",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "ea74a6d5-c735-4f58-857f-1bc725df304a",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "f9c11936-6a0c-4206-989b-de76f12bb353",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response has products array\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"products\");",
+              "    pm.expect(jsonData.products).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"Products have seller and offers\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    if (jsonData.products.length > 0) {",
+              "        const product = jsonData.products[0];",
+              "        pm.expect(product).to.have.property(\"seller\");",
+              "        pm.expect(product).to.have.property(\"offers\");",
+              "        pm.expect(product.seller).to.have.property(\"name\");",
+              "        pm.expect(product.offers).to.have.property(\"count\");",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "de628d4d-bbf5-4841-9deb-e7a5002b65a9",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Products - Filter by Title",
+      "id": "7a4bcb5c-f96e-40f8-a98d-c2ab7b7c0854",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products?category=Electronics",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "Electronics",
+              "uuid": "e8805da9-e3d5-4ea4-a95e-5d2a1080a714"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Products - Invalid Category",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "a806dfe8-fd2d-49de-8376-e413c19efa25",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Error format is correct\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"error\");",
+              "    pm.expect(jsonData.error).to.eql(\"INVALID_PARAMETER\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "2575ae6b-a833-4f66-a397-1ba18ad42b20",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "a69089f8-2234-470a-8951-83d872e610f4",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products?category=INVALID",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "INVALID",
+              "uuid": "baa2fdb0-2a03-4db9-9e29-dfe0b2a613df"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CREATE SELLER",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "a2d6a02f-f866-4102-bd3f-4789a40d3625",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "11d396a2-2afe-4722-ba26-4ad2346ee75f",
+            "exec": [
+              "// Vérifier le status 201",
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Vérifier le header Location",
+              "pm.test(\"Location header is present\", function () {",
+              "    pm.response.to.have.header(\"Location\");",
+              "});",
+              "",
+              "// Extraire le sellerId pour les requêtes suivantes",
+              "const location = pm.response.headers.get(\"Location\");",
+              "if (location) {",
+              "    const sellerId = location.split(\"/\").pop();",
+              "    pm.environment.set(\"sellerId\", sellerId);",
+              "    console.log(\"Seller ID: \" + sellerId);",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "a38e31f9-8e29-4d4b-a3bf-fb255789f112",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "e91a234e-ef0b-4903-94f5-e73265de7f63"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"bio\": \"Passionate seller\",\n  \"birthdate\": \"1990-01-15\",\n  \"email\": \"john@example.com\",\n  \"phoneNumber\": \"14181234567\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/sellers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sellers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CREATE PRODUCT",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "5ca50c61-baa1-461c-b912-26ad5e6d2246",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "8cb01407-0a9d-453c-bdb7-5e35348e866a",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Location header is present\", function () {",
+              "    pm.response.to.have.header(\"Location\");",
+              "});",
+              "",
+              "const location = pm.response.headers.get(\"Location\");",
+              "if (location) {",
+              "    const productId = location.split(\"/\").pop();",
+              "    pm.environment.set(\"productId\", productId);",
+              "    console.log(\"Product ID: \" + productId);",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "0b24430a-50fc-4886-866c-6c7b4fbb9dba",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "a8ef1a93-2e75-4de4-9b74-456f32cd2a12"
+          },
+          {
+            "key": "X-Seller-Id",
+            "value": "{{sellerId}}",
+            "type": "text",
+            "uuid": "ec309f76-b2b7-4663-add7-9f6ddf784766"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Pink Brush\",\n  \"description\": \"A beautiful pink brush for makeup\",\n  \"suggestedPrice\": 29.99,\n  \"category\": \"beauty\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CREATE SECOND PRODUCT",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "575e064d-2008-4971-a434-3360cbd88815",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "f68580a8-cbda-4f6b-9da2-763b35506654",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Location header is present\", function () {",
+              "    pm.response.to.have.header(\"Location\");",
+              "});",
+              "",
+              "const location = pm.response.headers.get(\"Location\");",
+              "if (location) {",
+              "    const productId = location.split(\"/\").pop();",
+              "    pm.environment.set(\"productId\", productId);",
+              "    console.log(\"Product ID: \" + productId);",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "e8ef8b1a-8fb4-4ff6-aa7a-e8624f95cf10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Seller-Id",
+            "value": "{{sellerId}}",
+            "type": "text",
+            "uuid": "47b5dce0-2865-47f3-b90c-00cc320a7f72"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Running Shoes\",\n  \"description\": \"Comfortable running shoes for sports\",\n  \"suggestedPrice\": 89.99,\n  \"category\": \"sports\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CREATE OFFER",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "66bc9684-3d4b-4aa5-a47f-fd1a11cca416",
+            "exec": [
+              "// Vérifier le code de statut",
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Vérifier la structure de la réponse",
+              "pm.test(\"Response has correct fields\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"buyerUsername\");",
+              "    pm.expect(jsonData).to.have.property(\"amount\");",
+              "    pm.expect(jsonData).to.have.property(\"message\");",
+              "    pm.expect(jsonData).to.have.property(\"createdAt\");",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "130a9a4b-448b-4759-98b1-b56644b431a3",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "f71e1fa0-d2da-47cb-80bb-e4d0a5d9f170",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "ec984249-ca37-4688-91a9-c30fcd47fd1c"
+          },
+          {
+            "key": "X-Buyer-Username",
+            "value": "johnnyy",
+            "type": "text",
+            "uuid": "506a17f9-fffc-4d61-8862-a0a05819b888"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 190.00,\n  \"message\": \"I am very interested in this product! It looks perfect for my collection. Please let me know if you can ship internationally. Thank you!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/{{productId}}/offers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}",
+            "offers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CREATE SECOND OFFER",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "ac8a74fd-d883-42ab-a3fc-03171a9b8924",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "60004a01-2d96-49c4-9210-e7a4153e5d81",
+            "exec": [
+              "// Vérifier le code de statut",
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Vérifier la structure de la réponse",
+              "pm.test(\"Response has correct fields\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"buyerUsername\");",
+              "    pm.expect(jsonData).to.have.property(\"amount\");",
+              "    pm.expect(jsonData).to.have.property(\"message\");",
+              "    pm.expect(jsonData).to.have.property(\"createdAt\");",
+              "});",
+              "",
+              "// Vérifier les valeurs",
+              "pm.test(\"Response values are correct\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.buyerUsername).to.eql(\"johnny123\");",
+              "    pm.expect(jsonData.amount).to.eql(35.00);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "7bf5afd1-c37a-42c6-9cba-9dd27f67ae32",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "75bbb5e9-71f5-4b02-af29-733f1c620bed"
+          },
+          {
+            "key": "X-Buyer-Username",
+            "value": "sammy456",
+            "type": "text",
+            "uuid": "7a3fb4de-354d-4b7d-8e6d-66b169687d81"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 312.50,\n  \"message\": \"This is exactly what I've been looking for! The quality seems great. I would love to purchase it. Can you provide more details about shipping?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/{{productId}}/offers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}",
+            "offers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET ALL PRODUCTS",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "0f22d6e3-7cd7-4c9f-90b6-101a9bb4216c",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "3b9ebeb9-899a-4216-b306-c8e7e1077d2b",
+            "exec": [
+              "// Test 1: Status code",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Structure de la réponse",
+              "pm.test(\"Response has products array\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"products\");",
+              "    pm.expect(jsonData.products).to.be.an(\"array\");",
+              "});",
+              "",
+              "// Test 3: Vérifier le premier produit (s'il existe)",
+              "pm.test(\"Products have correct structure\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    if (jsonData.products.length > 0) {",
+              "        const product = jsonData.products[0];",
+              "        pm.expect(product).to.have.property(\"id\");",
+              "        pm.expect(product).to.have.property(\"title\");",
+              "        pm.expect(product).to.have.property(\"description\");",
+              "        pm.expect(product).to.have.property(\"suggestedPrice\");",
+              "        pm.expect(product).to.have.property(\"category\");",
+              "        pm.expect(product).to.have.property(\"seller\");",
+              "        pm.expect(product.seller).to.have.property(\"id\");",
+              "        pm.expect(product.seller).to.have.property(\"name\");",
+              "        pm.expect(product).to.have.property(\"offers\");",
+              "        pm.expect(product.offers).to.have.property(\"count\");",
+              "    }",
+              "});",
+              "",
+              "// Test 4: Vérifier les offres du premier produit",
+              "pm.test(\"Offers structure is correct\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    if (jsonData.products.length > 0) {",
+              "        const product = jsonData.products[0];",
+              "        if (product.offers.count > 0) {",
+              "            pm.expect(product.offers).to.have.property(\"avgAmount\");",
+              "        }",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "be7a9515-2c19-4f51-8af3-6e92a08eebc1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET PRODUCT BY ID",
+      "id": "192c315f-5b01-40fb-b954-5c86ec8f31d7",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET SELLER WITH PRODUCTS AND OFFERS",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "34a32b0f-8f7c-4c79-a393-7854790f9a7f",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "38c30b7e-e41d-45fb-9c54-c339eaa932da",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Seller has correct structure\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"id\");",
+              "    pm.expect(jsonData).to.have.property(\"name\");",
+              "    pm.expect(jsonData).to.have.property(\"email\");",
+              "    pm.expect(jsonData).to.have.property(\"phoneNumber\");",
+              "    pm.expect(jsonData).to.have.property(\"bio\");",
+              "    pm.expect(jsonData).to.have.property(\"birthdate\");",
+              "    pm.expect(jsonData).to.have.property(\"products\");",
+              "    pm.expect(jsonData.products).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"Products have offer statistics\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    if (jsonData.products.length > 0) {",
+              "        const product = jsonData.products[0];",
+              "        pm.expect(product).to.have.property(\"offers\");",
+              "        pm.expect(product.offers).to.have.property(\"count\");",
+              "        pm.expect(product.offers).to.have.property(\"avgAmount\");",
+              "        pm.expect(product.offers).to.have.property(\"minAmount\");",
+              "        pm.expect(product.offers).to.have.property(\"maxAmount\");",
+              "        pm.expect(product.offers).to.have.property(\"items\");",
+              "        pm.expect(product.offers.items).to.be.an(\"array\");",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "d93c843d-9e3b-424f-8f13-5f737bb93b64",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/sellers/{{sellerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sellers",
+            "{{sellerId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CREATE OFFER",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "7fe6113d-2947-40c1-a017-eff0d097765e",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "40b5323a-6592-4277-b194-1a414bfbd768",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Error is INVALID_PARAMETER\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"error\");",
+              "    pm.expect(jsonData.error).to.eql(\"INVALID_PARAMETER\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "02d18e0b-3b52-4044-9056-7d9f94baa973",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Buyer-Username",
+            "value": "erroruser",
+            "type": "text",
+            "uuid": "b86ec3c4-4dfe-49c4-b619-cf3283d20ecf"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 10.00,\n  \"message\": \"This is a very long message that should be long enough to pass the message length validation but the amount is too low...\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/{{productId}}/offers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}",
+            "offers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CREATE OFFER",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "923a6d33-7033-4940-80ec-7b29e5d01d5b",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "a80e5bae-d18c-48b2-af7d-d61a87295e06",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Error is INVALID_PARAMETER\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"error\");",
+              "    pm.expect(jsonData.error).to.eql(\"INVALID_PARAMETER\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "93a3926e-d577-4e6a-a92d-d787c995384a",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Buyer-Username",
+            "value": "erroruser2",
+            "type": "text",
+            "uuid": "a15c7fc5-3678-48a0-bedc-518d70091398"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 35.00,\n  \"message\": \"Too short\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/{{productId}}/offers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}",
+            "offers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CREATE OFFER",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "d924ef3d-4f8b-40c9-80ac-541c3282655d",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "ff5c9e8f-c576-4209-9d68-fb2061a12ce9",
+            "exec": [
+              "pm.test(\"Status code is 409\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "",
+              "pm.test(\"Error is ALREADY_EXISTS\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"error\");",
+              "    pm.expect(jsonData.error).to.eql(\"ALREADY_EXISTS\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "6f254d21-b590-4a3a-9fad-0192a09bd14f",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Buyer-Username",
+            "value": "johnny123",
+            "type": "text",
+            "uuid": "2b9f53ac-5cef-4a44-a18c-34a3ef72b26c"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 160.00,\n  \"message\": \"I am very interested in this product! It looks perfect for my collection. Please let me know if you can ship internationally. Thank you!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/{{productId}}/offers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}",
+            "offers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET PRODUCT",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "2a5a8040-ef6c-4eaa-92d2-c13f4823c775",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "e5c5fa29-4793-4bbe-81de-03379cb17a91",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Error is NOT_FOUND\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"error\");",
+              "    pm.expect(jsonData.error).to.eql(\"NOT_FOUND\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "fac3a15b-1566-471e-a343-86edf9d04d14",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/nonexistent123",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "nonexistent123"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET PRODUCTS-Catégorie invalide (400)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "036a3732-3ab1-4034-907d-e1d8f9462e18",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "54d23ad6-a678-4031-82ce-c94787a262e4",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Error is INVALID_PARAMETER\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"error\");",
+              "    pm.expect(jsonData.error).to.eql(\"INVALID_PARAMETER\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "460aebf2-d44b-48f6-b3cd-5ab0fd8090a8",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products?category=INVALID",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "INVALID"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET SELLER",
+      "id": "faac6505-e063-43fe-b940-ba9fb23cb22b",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/sellers/{{sellerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sellers",
+            "{{sellerId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

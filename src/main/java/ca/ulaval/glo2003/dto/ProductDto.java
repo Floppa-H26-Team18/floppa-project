@@ -1,64 +1,72 @@
 package ca.ulaval.glo2003.dto;
 
-import ca.ulaval.glo2003.domain.ProductCategory;
+import java.time.LocalDateTime;
 
 public class ProductDto {
-    private String title;
+  private String id;
+  private String title;
+  private String description;
+  private double suggestedPrice;
+  private String category;
 
-    private String id;
-    private String description;
-    private double suggestedPrice;
-    private String category;
+  private LocalDateTime created_at;
+  private OfferStatDto offers;
 
-    public ProductDto(){
-    }
+  public ProductDto() {}
 
-    public String getTitle() {
-        return title;
-    }
+  public String getId() {
+    return id;
+  }
 
-    public String getId() {
-        return id;
-    }
+  public String getTitle() {
+    return title;
+  }
 
-    public String getDescription() {
-        return description;
-    }
+  public String getDescription() {
+    return description;
+  }
 
-    public double getSuggestedPrice() {
-        return suggestedPrice;
-    }
+  public double getSuggestedPrice() {
+    return suggestedPrice;
+  }
 
-    public String getCategory() {
-        return category;
-    }
+  public String getCategory() {
+    return category;
+  }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+  public LocalDateTime getCreated_at() {
+    return this.created_at;
+  }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+  public void setCreated_at(LocalDateTime createdAt) {
+    this.created_at = createdAt;
+  }
 
-    public void setSuggestedPrice(double suggestedPrice) {
-        this.suggestedPrice = suggestedPrice;
-    }
+  public void setId(String id) {
+    this.id = id;
+  }
 
-    public void setCategory(String category) {
-        this.category = category;
-    }
+  public void setTitle(String title) {
+    this.title = title;
+  }
 
-    public ProductCategory getCategoryEnum() {
-        if (category == null) {
-            return null;
-        }
-        try {
-            return ProductCategory.valueOf(category.toUpperCase());
-        } catch (IllegalArgumentException e) {
-            return null;
-        }
-    }
-    public void setId(String id) { this.id = id; }
+  public void setDescription(String description) {
+    this.description = description;
+  }
 
+  public void setSuggestedPrice(double suggestedPrice) {
+    this.suggestedPrice = suggestedPrice;
+  }
+
+  public void setCategory(String category) {
+    this.category = category;
+  }
+
+  public OfferStatDto getOffers() {
+    return this.offers;
+  }
+
+  public void setOffers(OfferStatDto offers) {
+    this.offers = offers;
+  }
 }
