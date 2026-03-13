@@ -13,4 +13,5 @@ public interface ProductRepository {
     Product findById(String id);
 
     List<Product> findAll(ProductFilters filters);
+
 }

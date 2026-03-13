@@ -101,6 +101,46 @@ public class ProductServiceTest {
     assertEquals("Pink Brush", results.get(0).getTitle());
   }
 
+
+  @Test
+  void givenNewProduct_whenGetProductDtoById_thenSaleStatusIsOngoing() {
+    Product product = new Product(
+            PRODUCT_TITLE, PRODUCT_DESCRIPTION, SUGGESTED_PRICE, PRODUCT_CATEGORY, SELLER_ID);
+    Seller seller = createValidSeller();
+
+    when(productRepository.findById(product.getId())).thenReturn(product);
+    when(sellerRepository.findSellerById(SELLER_ID)).thenReturn(seller);
+
+    ProductResponseDto result = productService.getProductDtoById(product.getId());
+
+    assertEquals("ongoing", result.getSaleStatus());
+  }
+  @Test
+  void givenInvalidProductId_whenGetProductDtoById_thenThrowsItemNotFoundException() {
+    when(productRepository.findById("invalid")).thenReturn(null);
+
+    assertThrows(ItemNotFoundException.class,
+            () -> productService.getProductDtoById("invalid"));
+  }
+  @Test
+  void givenSoldProduct_whenGetProductDtoById_thenSaleStatusIsSold() {
+    Product product = createProductWithOffer();
+    Seller seller = createValidSeller();
+
+    when(productRepository.findById(product.getId())).thenReturn(product);
+    when(sellerRepository.findSellerById(SELLER_ID)).thenReturn(seller);
+
+    productService.sellProduct(product.getId(), SELLER_ID, BUYER_USERNAME);
+
+    ProductResponseDto result = productService.getProductDtoById(product.getId());
+
+    assertEquals("sold", result.getSaleStatus());
+  }
+
+
+
+
+
   @Test
   void whenGetFilteredProductsWithNoMatch_thenReturnsEmptyList() {
     ProductFilters filters = new ProductFilters(null, "nonexistent", null, null, null);

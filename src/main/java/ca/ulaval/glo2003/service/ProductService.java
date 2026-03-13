@@ -137,6 +137,17 @@ public class ProductService {
     return productRepository.findById(idProduc);
   }
 
+  public ProductResponseDto getProductDtoById(String productId) {
+    Product product = productRepository.findById(productId);
+    if (product == null) {
+      throw new ItemNotFoundException(
+              "Le produit avec l'identifiant '" + productId + "' n'existe pas");
+    }
+    Seller seller = sellerRepository.findSellerById(product.getSellerId());
+    OfferStatisticsDto offerStats = calculateOfferStatistics(product);
+    return ProductMapper.toResponseDto(product, seller, offerStats);
+  }
+
   public Seller getSeller(String isSeller) {
     return sellerRepository.findSellerById(isSeller);
   }

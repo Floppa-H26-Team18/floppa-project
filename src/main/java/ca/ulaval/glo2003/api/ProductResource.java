@@ -28,6 +28,7 @@ public class ProductResource {
   private final ProductService productService;
   private final OfferService offerService;
 
+
   public ProductResource() {
     this.productService = new ProductService();
     this.offerService = new OfferService();
@@ -78,18 +79,9 @@ public class ProductResource {
   @GET
   @Path("/{productId}")
   @Produces(MediaType.APPLICATION_JSON)
-  public Response getProducts(@PathParam("productId") String productId) {
-    Product product = productService.getProductById(productId);
-    if (product == null) {
-      return Response.status(Response.Status.NOT_FOUND)
-          .entity(
-              new ErrorResponse(
-                  "NOT_FOUND", "Le produit avec l'ID '" + productId + "' n'existe pas"))
-          .build();
-    }
-    Seller seller = productService.getSeller(product.getSellerId());
-
-    return Response.ok(ProductMapper.toDto(product, seller)).build();
+  public Response getProductById(@PathParam("productId") String productId) {
+    ProductResponseDto response = productService.getProductDtoById(productId);
+    return Response.ok(response).build();
   }
 
   @POST

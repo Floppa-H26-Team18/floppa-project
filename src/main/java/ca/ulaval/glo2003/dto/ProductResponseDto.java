@@ -33,6 +33,8 @@ public class ProductResponseDto {
     this.category = category;
     this.seller = seller;
     this.offers = offers;
+    this.saleStatus = saleStatus;
+    this.selectedOffer = selectedOffer;
   }
 
   public String getId() {
