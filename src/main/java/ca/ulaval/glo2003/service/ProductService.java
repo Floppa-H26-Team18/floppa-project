@@ -52,12 +52,7 @@ public class ProductService {
 
     Product product =
         new Product(
-                requete.title(),
-                requete.description(),
-            requete
-                .suggestedPrice(),
-            categorie,
-            sellerId);
+            requete.title(), requete.description(), requete.suggestedPrice(), categorie, sellerId);
 
     productRepository.save(product);
     sellerRepository.addProductSeller(product, sellerId);

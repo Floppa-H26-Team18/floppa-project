@@ -78,7 +78,7 @@ class OfferServiceTest {
 
   @Test
   void whenMessageIsNull_thenThrowsMissingParameterException() {
-    OfferDto request = new OfferDto(null, VALID_AMOUNT,null,null);
+    OfferDto request = new OfferDto(null, VALID_AMOUNT, null, null);
     assertThrows(
         MissingParameterException.class,
         () -> offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME));
@@ -86,7 +86,7 @@ class OfferServiceTest {
 
   @Test
   void whenMessageTooShort_thenThrowsInvalidParameterException() {
-    OfferDto request = new OfferDto(null, VALID_AMOUNT,SHORT_MESSAGE,null);
+    OfferDto request = new OfferDto(null, VALID_AMOUNT, SHORT_MESSAGE, null);
     Product product = createValidProduct(false);
 
     when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
@@ -109,7 +109,7 @@ class OfferServiceTest {
 
   @Test
   void whenAmountBelowSuggestedPrice_thenThrowsInvalidParameterException() {
-    OfferDto request = new OfferDto(null, INVALID_AMOUNT,VALID_MESSAGE,null);
+    OfferDto request = new OfferDto(null, INVALID_AMOUNT, VALID_MESSAGE, null);
     Product product = createValidProduct(false);
 
     when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
@@ -135,7 +135,7 @@ class OfferServiceTest {
   }
 
   private OfferDto createValidOfferDto() {
-    OfferDto dto = new OfferDto(null, VALID_AMOUNT,VALID_MESSAGE,null);
+    OfferDto dto = new OfferDto(null, VALID_AMOUNT, VALID_MESSAGE, null);
     return dto;
   }
 

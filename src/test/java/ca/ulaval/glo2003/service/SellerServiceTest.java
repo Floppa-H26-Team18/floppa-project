@@ -61,70 +61,74 @@ public class SellerServiceTest {
 
   @Test
   void givenMissingName_whenCreateSeller_thenThrowsMissingParameterException() {
-    SellerDto request = new SellerDto(null,VALID_EMAIL,VALID_PHONE,VALID_BIO,VALID_BIRTHDATE);
+    SellerDto request = new SellerDto(null, VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
 
     assertThrows(MissingParameterException.class, () -> sellerService.createSeller(request));
   }
 
   @Test
   void givenEmptyName_whenCreateSeller_thenThrowsMissingParameterException() {
-    SellerDto request = new SellerDto(" ",VALID_EMAIL,VALID_PHONE,VALID_BIO,VALID_BIRTHDATE);
+    SellerDto request = new SellerDto(" ", VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
 
     assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(request));
   }
 
   @Test
   void givenMissingEmail_whenCreateSeller_thenThrowsMissingParameterException() {
-    SellerDto request = new SellerDto(VALID_NAME,null,VALID_PHONE,VALID_BIO,VALID_BIRTHDATE);
+    SellerDto request = new SellerDto(VALID_NAME, null, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
 
     assertThrows(MissingParameterException.class, () -> sellerService.createSeller(request));
   }
 
   @Test
   void givenMissingPhoneNumber_whenCreateSeller_thenThrowsMissingParameterException() {
-    SellerDto request = new SellerDto(VALID_NAME,VALID_EMAIL,null,VALID_BIO,VALID_BIRTHDATE);
+    SellerDto request = new SellerDto(VALID_NAME, VALID_EMAIL, null, VALID_BIO, VALID_BIRTHDATE);
 
     assertThrows(MissingParameterException.class, () -> sellerService.createSeller(request));
   }
 
   @Test
   void givenMissingBio_whenCreateSeller_thenThrowsMissingParameterException() {
-    SellerDto request = new SellerDto(VALID_NAME,VALID_EMAIL,VALID_PHONE,null,VALID_BIRTHDATE);
+    SellerDto request = new SellerDto(VALID_NAME, VALID_EMAIL, VALID_PHONE, null, VALID_BIRTHDATE);
 
     assertThrows(MissingParameterException.class, () -> sellerService.createSeller(request));
   }
 
   @Test
   void givenMissingBirthdate_whenCreateSeller_thenThrowsMissingParameterException() {
-    SellerDto request = new SellerDto(VALID_NAME,VALID_EMAIL,VALID_PHONE,VALID_BIO,null);
+    SellerDto request = new SellerDto(VALID_NAME, VALID_EMAIL, VALID_PHONE, VALID_BIO, null);
 
     assertThrows(MissingParameterException.class, () -> sellerService.createSeller(request));
   }
 
   @Test
   void givenInvalidEmail_whenCreateSeller_thenThrowsInvalidParameterException() {
-    SellerDto request = new SellerDto(VALID_NAME,INVALID_EMAIL,VALID_PHONE,VALID_BIO,VALID_BIRTHDATE);
+    SellerDto request =
+        new SellerDto(VALID_NAME, INVALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
 
     assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(request));
   }
 
   @Test
   void givenPhoneNumberWithLessThan11Digits_whenCreateSeller_thenThrowsInvalidParameterException() {
-    SellerDto request = new SellerDto(VALID_NAME,VALID_EMAIL,"1234567890",VALID_BIO,VALID_BIRTHDATE);
+    SellerDto request =
+        new SellerDto(VALID_NAME, VALID_EMAIL, "1234567890", VALID_BIO, VALID_BIRTHDATE);
 
     assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(request));
   }
 
   @Test
   void givenUnderageSeller_whenCreateSeller_thenThrowsInvalidParameterException() {
-    SellerDto request = new SellerDto(VALID_NAME,VALID_EMAIL,VALID_PHONE,VALID_BIO,UNDERAGE_BIRTHDATE);
+    SellerDto request =
+        new SellerDto(VALID_NAME, VALID_EMAIL, VALID_PHONE, VALID_BIO, UNDERAGE_BIRTHDATE);
 
     assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(request));
   }
 
   @Test
   void givenFutureBirthdate_whenCreateSeller_thenThrowsInvalidParameterException() {
-    SellerDto request = new SellerDto(VALID_NAME,VALID_EMAIL,VALID_PHONE,VALID_BIO,FUTURE_BIRTHDATE);
+    SellerDto request =
+        new SellerDto(VALID_NAME, VALID_EMAIL, VALID_PHONE, VALID_BIO, FUTURE_BIRTHDATE);
 
     assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(request));
   }
@@ -151,7 +155,7 @@ public class SellerServiceTest {
   }
 
   private SellerDto createValidSellerDto() {
-    SellerDto dto = new SellerDto(VALID_NAME,VALID_EMAIL,VALID_PHONE,VALID_BIO,VALID_BIRTHDATE);
+    SellerDto dto = new SellerDto(VALID_NAME, VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
     return dto;
   }
 

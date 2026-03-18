@@ -69,7 +69,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenMissingName_whenCreateSeller_thenReturns400() {
-    SellerDto request = new SellerDto(null,VALID_EMAIL,VALID_PHONE,VALID_BIO,VALID_BIRTHDATE);
+    SellerDto request = new SellerDto(null, VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
     when(sellerService.createSeller(any(SellerDto.class)))
         .thenThrow(new MissingParameterException("Le paramètre 'name' est obligatoire"));
 
@@ -83,7 +83,8 @@ public class SellerResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenInvalidEmail_whenCreateSeller_thenReturns400() {
-    SellerDto request = new SellerDto(VALID_NAME,INVALID_EMAIL,VALID_PHONE,VALID_BIO,VALID_BIRTHDATE);
+    SellerDto request =
+        new SellerDto(VALID_NAME, INVALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
     when(sellerService.createSeller(any(SellerDto.class)))
         .thenThrow(
             new InvalidParameterException(
@@ -111,7 +112,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   }
 
   private SellerDto createValidSellerDto() {
-    SellerDto dto = new SellerDto(VALID_NAME,VALID_EMAIL,VALID_PHONE,VALID_BIO,VALID_BIRTHDATE);
+    SellerDto dto = new SellerDto(VALID_NAME, VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
     return dto;
   }
 }

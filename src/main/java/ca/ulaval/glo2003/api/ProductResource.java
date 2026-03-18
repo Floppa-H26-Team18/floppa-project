@@ -104,9 +104,7 @@ public class ProductResource {
       throw new MissingParameterException("L'en-tête X-Seller-Id est requis");
     }
 
-    if (requestDto == null
-        || requestDto.username() == null
-        || requestDto.username().isBlank()) {
+    if (requestDto == null || requestDto.username() == null || requestDto.username().isBlank()) {
       throw new MissingParameterException("Le username est requis");
     }
 

@@ -16,9 +16,16 @@ public final class SellerMapper {
   }
 
   public static SellerDto toDto(Seller seller) {
-    SellerDto dto = new SellerDto(seller.getId(),seller.getName(),seller.getEmail(),
-            seller.getBio(),seller.getPhoneNumber(),seller.getBirthdate(),
-            seller.getProducts().stream().map(ProductMapper::toDto).toList(),seller.getCreatedAt());
+    SellerDto dto =
+        new SellerDto(
+            seller.getId(),
+            seller.getName(),
+            seller.getEmail(),
+            seller.getBio(),
+            seller.getPhoneNumber(),
+            seller.getBirthdate(),
+            seller.getProducts().stream().map(ProductMapper::toDto).toList(),
+            seller.getCreatedAt());
 
     return dto;
   }

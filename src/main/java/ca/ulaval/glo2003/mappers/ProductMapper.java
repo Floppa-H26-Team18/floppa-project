@@ -66,13 +66,9 @@ public final class ProductMapper {
     OfferStatDto offers = null;
 
     if (product.getOffer() != null) {
-      offers = new OfferStatDto(
-              product.getAverageOfferAmount(),
-              null,
-              null,
-              null,
-              product.getOffer().size()
-      );
+      offers =
+          new OfferStatDto(
+              product.getAverageOfferAmount(), null, null, null, product.getOffer().size());
     }
 
     ProductDto dto =
