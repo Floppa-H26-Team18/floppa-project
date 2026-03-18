@@ -1,17 +1,16 @@
 package ca.ulaval.glo2003.repository;
 
+import java.util.List;
+
 import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductFilters;
 
-import java.util.List;
-
 public interface ProductRepository {
-    void save(Product product);
+  void save(Product product);
 
-    void clear();
+  void clear();
 
-    Product findById(String id);
+  Product findById(String id);
 
-    List<Product> findAll(ProductFilters filters);
-
+  List<Product> findAll(ProductFilters filters);
 }

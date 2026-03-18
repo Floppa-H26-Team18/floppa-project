@@ -14,8 +14,7 @@ public final class ProductMapper {
 
   private ProductMapper() {}
 
-  public static ProductResponseDto toResponseDto(
-      Product product, Seller seller, OfferStatisticsDto offerStats) {
+  public static ProductDto toResponseDto(Product product, Seller seller, OfferStatDto offerStats) {
     String createdAtISO = product.getCreatedAt().format(ISO_FORMATTER);
     String categoryLower = product.getCategory().name().toLowerCase();
 
@@ -29,48 +28,65 @@ public final class ProductMapper {
           new SelectedOfferDto(selectedOffer.getBuyerUsername(), selectedOffer.getAmount());
     }
 
-    return new ProductResponseDto(
+    return new ProductDto(
         product.getId(),
         createdAtISO,
         product.getTitle(),
         product.getDescription(),
         product.getSuggestedPrice(),
         categoryLower,
+        saleStatusLower,
         sellerDto,
         offerStats,
-        saleStatusLower,
         selectedOfferDto);
   }
 
   public static ProductDto toDto(Product product) {
-    ProductDto dto = new ProductDto();
-    dto.setId(product.getId());
-    dto.setCreated_at(product.getCreatedAt());
-    dto.setTitle(product.getTitle());
-    dto.setDescription(product.getDescription());
-    dto.setSuggestedPrice(product.getSuggestedPrice());
-    dto.setCategory(product.getCategory().name().toLowerCase());
-    dto.setOffers(
-        new OfferStatDto(
-            product.getAverageOfferAmount(),
-            product.getMinAmount(),
-            product.getMaxAmount(),
-            product.getOffer().stream().map(OfferMapper::toDto).collect(Collectors.toList())));
-
+    ProductDto dto =
+        new ProductDto(
+            product.getId(),
+            String.valueOf(product.getCreatedAt()),
+            product.getTitle(),
+            product.getDescription(),
+            product.getSuggestedPrice(),
+            product.getCategory().name().toLowerCase(),
+            null,
+            null,
+            new OfferStatDto(
+                product.getAverageOfferAmount(),
+                product.getMinAmount(),
+                product.getMaxAmount(),
+                product.getOffer().stream().map(OfferMapper::toDto).collect(Collectors.toList()),
+                product.getOffer().size()),
+            null);
     return dto;
   }
 
-  public static ProductDtoWhithStat toDto(Product product, Seller seller) {
-    ProductDtoWhithStat dto = new ProductDtoWhithStat();
-    dto.setId(product.getId());
-    dto.setCreatedAt(product.getCreatedAt().format(ISO_FORMATTER));
-    dto.setTitle(product.getTitle());
-    dto.setDescription(product.getDescription());
-    dto.setSuggestedPrice(product.getSuggestedPrice());
-    dto.setCategory(product.getCategory().name().toLowerCase());
-    dto.setSeller(new SellerIdNameDto(seller.getId(), seller.getName()));
-    dto.setOffers(
-        new OfferStatisticsDto(product.getOffer().size(), product.getAverageOfferAmount()));
+  public static ProductDto toDto(Product product, Seller seller) {
+    OfferStatDto offers = null;
+
+    if (product.getOffer() != null) {
+      offers = new OfferStatDto(
+              product.getAverageOfferAmount(),
+              null,
+              null,
+              null,
+              product.getOffer().size()
+      );
+    }
+
+    ProductDto dto =
+        new ProductDto(
+            product.getId(),
+            product.getCreatedAt().format(ISO_FORMATTER),
+            product.getTitle(),
+            product.getDescription(),
+            product.getSuggestedPrice(),
+            product.getCategory().name().toLowerCase(),
+            null,
+            new SellerIdNameDto(seller.getId(), seller.getName()),
+            offers,
+            null);
 
     return dto;
   }

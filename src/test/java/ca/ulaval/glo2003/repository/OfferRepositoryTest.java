@@ -5,11 +5,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.List;
 import java.util.Optional;
 
-import ca.ulaval.glo2003.repository.memory.InMemoryOfferRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import ca.ulaval.glo2003.domain.Offer;
+import ca.ulaval.glo2003.repository.memory.InMemoryOfferRepository;
 
 class OfferRepositoryTest {
 

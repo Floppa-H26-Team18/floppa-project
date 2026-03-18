@@ -80,12 +80,18 @@ public class ProductResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenValidRequest_whenCreateProduct_thenReturns201WithLocation() {
-    ProductDto request = new ProductDto();
-    request.setTitle("Valid Product");
-    request.setDescription("Valid Description");
-    request.setSuggestedPrice(100.0);
-    request.setCategory("beauty");
-
+    ProductDto request =
+        new ProductDto(
+            null,
+            null,
+            "Valid Product",
+            "Valid Description",
+            100.0,
+            "beauty",
+            null,
+            null,
+            null,
+            null);
     when(productService.createProduct(any(ProductDto.class), eq(SELLER_ID))).thenReturn(PRODUCT_ID);
 
     Response response =
@@ -103,11 +109,18 @@ public class ProductResourceIntegrationTest extends JerseyTest {
   @Test
   void givenMissingSellerId_whenCreateProduct_thenReturns400() {
 
-    ProductDto request = new ProductDto();
-    request.setTitle("Valid Product");
-    request.setDescription("Valid Description");
-    request.setSuggestedPrice(100.0);
-    request.setCategory("beauty");
+    ProductDto request =
+        new ProductDto(
+            null,
+            null,
+            "Valid Product",
+            "Valid Description",
+            100.0,
+            "beauty",
+            null,
+            null,
+            null,
+            null);
 
     when(productService.createProduct(any(ProductDto.class), isNull()))
         .thenThrow(
@@ -120,11 +133,9 @@ public class ProductResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenMissingTitle_whenCreateProduct_thenReturns400() {
-    ProductDto request = new ProductDto();
-    request.setDescription("Valid Description");
-    request.setSuggestedPrice(100.0);
-    request.setCategory("beauty");
-
+    ProductDto request =
+        new ProductDto(
+            null, null, null, "Valid Description", 100.0, "beauty", null, null, null, null);
     when(productService.createProduct(any(ProductDto.class), eq(SELLER_ID)))
         .thenThrow(new MissingParameterException("Le titre est requis"));
 
@@ -139,11 +150,18 @@ public class ProductResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenInvalidPrice_whenCreateProduct_thenReturns400() {
-    ProductDto request = new ProductDto();
-    request.setTitle("Valid Product");
-    request.setDescription("Valid Description");
-    request.setSuggestedPrice(0.0);
-    request.setCategory("beauty");
+    ProductDto request =
+        new ProductDto(
+            null,
+            null,
+            "Valid Product",
+            "Valid Description",
+            0.0,
+            "beauty",
+            null,
+            null,
+            null,
+            null);
 
     when(productService.createProduct(any(ProductDto.class), eq(SELLER_ID)))
         .thenThrow(new InvalidParameterException("Le prix suggéré doit être d'au moins 1.0$"));
@@ -159,8 +177,7 @@ public class ProductResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenValidRequest_whenSellProduct_thenReturns200() {
-    SellRequestDto request = new SellRequestDto();
-    request.setUsername(BUYER_USERNAME);
+    SellRequestDto request = new SellRequestDto(BUYER_USERNAME);
 
     doNothing().when(productService).sellProduct(PRODUCT_ID, SELLER_ID, BUYER_USERNAME);
 
@@ -176,8 +193,7 @@ public class ProductResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenMissingSellerId_whenSellProduct_thenReturns400() {
-    SellRequestDto request = new SellRequestDto();
-    request.setUsername(BUYER_USERNAME);
+    SellRequestDto request = new SellRequestDto(BUYER_USERNAME);
 
     Response response =
         target("/products/" + PRODUCT_ID + "/sell")
@@ -190,7 +206,7 @@ public class ProductResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenMissingUsername_whenSellProduct_thenReturns400() {
-    SellRequestDto request = new SellRequestDto();
+    SellRequestDto request = new SellRequestDto(null);
 
     Response response =
         target("/products/" + PRODUCT_ID + "/sell")
@@ -204,8 +220,7 @@ public class ProductResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenNonExistingProduct_whenSellProduct_thenReturns404() {
-    SellRequestDto request = new SellRequestDto();
-    request.setUsername(BUYER_USERNAME);
+    SellRequestDto request = new SellRequestDto(BUYER_USERNAME);
 
     doThrow(new ItemNotFoundException("Produit non trouvé"))
         .when(productService)
@@ -225,8 +240,7 @@ public class ProductResourceIntegrationTest extends JerseyTest {
   @Test
   void givenNonExistingBuyer_whenSellProduct_thenReturns404() {
     String nonExistingBuyer = "unknown-buyer";
-    SellRequestDto request = new SellRequestDto();
-    request.setUsername(nonExistingBuyer);
+    SellRequestDto request = new SellRequestDto(nonExistingBuyer);
 
     doThrow(new ItemNotFoundException("Aucune offre de cet acheteur"))
         .when(productService)
@@ -244,8 +258,7 @@ public class ProductResourceIntegrationTest extends JerseyTest {
   @Test
   void givenWrongSeller_whenSellProduct_thenReturns409() {
     String wrongSeller = "wrong-seller";
-    SellRequestDto request = new SellRequestDto();
-    request.setUsername(BUYER_USERNAME);
+    SellRequestDto request = new SellRequestDto(BUYER_USERNAME);
 
     doThrow(new NotPermittedException("Vous n'êtes pas le propriétaire"))
         .when(productService)
@@ -264,8 +277,7 @@ public class ProductResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenAlreadySoldProduct_whenSellProduct_thenReturns409() {
-    SellRequestDto request = new SellRequestDto();
-    request.setUsername(BUYER_USERNAME);
+    SellRequestDto request = new SellRequestDto(BUYER_USERNAME);
 
     doThrow(new NotPermittedException("Produit déjà vendu"))
         .when(productService)

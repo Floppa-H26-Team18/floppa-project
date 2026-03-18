@@ -8,18 +8,18 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import ca.ulaval.glo2003.repository.OfferRepository;
-import ca.ulaval.glo2003.repository.ProductRepository;
-import ca.ulaval.glo2003.repository.SellerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import ca.ulaval.glo2003.domain.*;
-import ca.ulaval.glo2003.dto.ProductResponseDto;
+import ca.ulaval.glo2003.dto.ProductDto;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.NotPermittedException;
+import ca.ulaval.glo2003.repository.OfferRepository;
+import ca.ulaval.glo2003.repository.ProductRepository;
+import ca.ulaval.glo2003.repository.SellerRepository;
 
 public class ProductServiceTest {
 
@@ -70,12 +70,12 @@ public class ProductServiceTest {
     when(productRepository.findAll(any(ProductFilters.class)))
         .thenReturn(Arrays.asList(product1, product2));
 
-    List<ProductResponseDto> results = productService.getFilteredProducts(filters);
+    List<ProductDto> results = productService.getFilteredProducts(filters);
 
     assertNotNull(results);
     assertEquals(2, results.size());
-    assertEquals("Pink Brush", results.get(0).getTitle());
-    assertEquals("Running Shoes", results.get(1).getTitle());
+    assertEquals("Pink Brush", results.get(0).title());
+    assertEquals("Running Shoes", results.get(1).title());
 
     verify(productRepository).findAll(filters);
   }
@@ -95,10 +95,10 @@ public class ProductServiceTest {
     when(sellerRepository.findSellerById(SELLER_ID)).thenReturn(seller);
     when(offerRepository.findByProductId(anyString())).thenReturn(Collections.emptyList());
 
-    List<ProductResponseDto> results = productService.getFilteredProducts(filters);
+    List<ProductDto> results = productService.getFilteredProducts(filters);
 
     assertEquals(1, results.size());
-    assertEquals("Pink Brush", results.get(0).getTitle());
+    assertEquals("Pink Brush", results.get(0).title());
   }
 
 
@@ -147,7 +147,7 @@ public class ProductServiceTest {
 
     when(productRepository.findAll(any(ProductFilters.class))).thenReturn(Collections.emptyList());
 
-    List<ProductResponseDto> results = productService.getFilteredProducts(filters);
+    List<ProductDto> results = productService.getFilteredProducts(filters);
 
     assertNotNull(results);
     assertTrue(results.isEmpty());

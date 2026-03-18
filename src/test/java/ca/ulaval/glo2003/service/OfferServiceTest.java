@@ -3,7 +3,6 @@ package ca.ulaval.glo2003.service;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-import ca.ulaval.glo2003.repository.ProductRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -17,6 +16,7 @@ import ca.ulaval.glo2003.exceptions.AlreadyExistsException;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
+import ca.ulaval.glo2003.repository.ProductRepository;
 
 class OfferServiceTest {
 
@@ -30,6 +30,7 @@ class OfferServiceTest {
   private static final String VALID_MESSAGE = "I am very interested in this product! ".repeat(5);
   private static final String SHORT_MESSAGE = "Short";
   private static final double VALID_AMOUNT = 50.0;
+  private static final double INVALID_AMOUNT = 20.0;
   private static final double SUGGESTED_PRICE = 30.0;
   private static final String NON_EXISTING_PRODUCT_ID = "nonexistent";
 
@@ -49,10 +50,10 @@ class OfferServiceTest {
     OfferDto result = offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME);
 
     assertNotNull(result);
-    assertEquals(BUYER_USERNAME, result.getBuyerUsername());
-    assertEquals(VALID_AMOUNT, result.getAmount());
-    assertEquals(VALID_MESSAGE, result.getMessage());
-    assertNotNull(result.getCreatedAt());
+    assertEquals(BUYER_USERNAME, result.buyerUsername());
+    assertEquals(VALID_AMOUNT, result.amount());
+    assertEquals(VALID_MESSAGE, result.message());
+    assertNotNull(result.createdAt());
 
     verify(productRepository).findById(PRODUCT_ID);
     verify(productRepository).save(product);
@@ -77,9 +78,7 @@ class OfferServiceTest {
 
   @Test
   void whenMessageIsNull_thenThrowsMissingParameterException() {
-    OfferDto request = createValidOfferDto();
-    request.setMessage(null);
-
+    OfferDto request = new OfferDto(null, VALID_AMOUNT,null,null);
     assertThrows(
         MissingParameterException.class,
         () -> offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME));
@@ -87,9 +86,7 @@ class OfferServiceTest {
 
   @Test
   void whenMessageTooShort_thenThrowsInvalidParameterException() {
-    OfferDto request = createValidOfferDto();
-    request.setMessage(SHORT_MESSAGE);
-
+    OfferDto request = new OfferDto(null, VALID_AMOUNT,SHORT_MESSAGE,null);
     Product product = createValidProduct(false);
 
     when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
@@ -112,9 +109,7 @@ class OfferServiceTest {
 
   @Test
   void whenAmountBelowSuggestedPrice_thenThrowsInvalidParameterException() {
-    OfferDto request = createValidOfferDto();
-    request.setAmount(20.0);
-
+    OfferDto request = new OfferDto(null, INVALID_AMOUNT,VALID_MESSAGE,null);
     Product product = createValidProduct(false);
 
     when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
@@ -140,9 +135,7 @@ class OfferServiceTest {
   }
 
   private OfferDto createValidOfferDto() {
-    OfferDto dto = new OfferDto();
-    dto.setAmount(VALID_AMOUNT);
-    dto.setMessage(VALID_MESSAGE);
+    OfferDto dto = new OfferDto(null, VALID_AMOUNT,VALID_MESSAGE,null);
     return dto;
   }
 

@@ -71,9 +71,9 @@ public class ProductResource {
 
     ProductFilters filters = new ProductFilters(sellerId, title, categoryEnum, minPrice, maxPrice);
 
-    List<ProductResponseDto> products = productService.getFilteredProducts(filters);
+    List<ProductDto> products = productService.getFilteredProducts(filters);
 
-    return Response.ok(new ProductsResponseDto(products)).build();
+    return Response.ok(new ProductsDto(products)).build();
   }
 
   @GET
@@ -97,12 +97,12 @@ public class ProductResource {
     }
 
     if (requestDto == null
-        || requestDto.getUsername() == null
-        || requestDto.getUsername().isBlank()) {
+        || requestDto.username() == null
+        || requestDto.username().isBlank()) {
       throw new MissingParameterException("Le username est requis");
     }
 
-    productService.sellProduct(productId, sellerId, requestDto.getUsername());
+    productService.sellProduct(productId, sellerId, requestDto.username());
     return Response.ok().build();
   }
 }

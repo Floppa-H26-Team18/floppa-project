@@ -7,7 +7,6 @@ import ca.ulaval.glo2003.dto.OfferDto;
 import ca.ulaval.glo2003.exceptions.*;
 import ca.ulaval.glo2003.mappers.OfferMapper;
 import ca.ulaval.glo2003.repository.ProductRepository;
-import ca.ulaval.glo2003.repository.memory.InMemoryProductRepository;
 
 public class OfferService {
 
@@ -28,7 +27,7 @@ public class OfferService {
 
     productId = productId.trim();
     buyerUsername = buyerUsername.trim();
-    String message = offerDto.getMessage().trim();
+    String message = offerDto.message().trim();
 
     validateMessage(message);
 
@@ -40,7 +39,7 @@ public class OfferService {
 
     validateOfferUniqueness(product, buyerUsername);
 
-    validateAmount(offerDto.getAmount(), product);
+    validateAmount(offerDto.amount(), product);
 
     Offer offer = OfferMapper.toDomain(offerDto, productId, buyerUsername);
 
@@ -83,7 +82,7 @@ public class OfferService {
       throw new MissingParameterException("Le corps de la requête est requis");
     }
 
-    if (offerDto.getMessage() == null || offerDto.getMessage().isBlank()) {
+    if (offerDto.message() == null || offerDto.message().isBlank()) {
       throw new MissingParameterException("Le message est requis");
     }
   }

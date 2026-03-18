@@ -2,7 +2,6 @@ package ca.ulaval.glo2003.repository;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import ca.ulaval.glo2003.repository.memory.InMemorySellerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -10,6 +9,7 @@ import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.Seller;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
+import ca.ulaval.glo2003.repository.memory.InMemorySellerRepository;
 
 public class InMemorySellerRepositoryTest {
 
@@ -41,7 +41,8 @@ public class InMemorySellerRepositoryTest {
 
   @Test
   void givenNonExistingSeller_whenFindSellerById_thenThrowsItemNotFoundException() {
-    assertThrows(ItemNotFoundException.class, () -> inMemorySellerRepository.findSellerById(UNKNOWN_ID));
+    assertThrows(
+        ItemNotFoundException.class, () -> inMemorySellerRepository.findSellerById(UNKNOWN_ID));
   }
 
   @Test
@@ -75,7 +76,8 @@ public class InMemorySellerRepositoryTest {
         new Product("Nice hairbrush", "Pink and all.", 34.21, ProductCategory.BEAUTY, UNKNOWN_ID);
 
     assertThrows(
-        ItemNotFoundException.class, () -> inMemorySellerRepository.addProductSeller(product, UNKNOWN_ID));
+        ItemNotFoundException.class,
+        () -> inMemorySellerRepository.addProductSeller(product, UNKNOWN_ID));
   }
 
   private Seller createValidSeller() {

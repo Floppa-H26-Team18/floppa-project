@@ -27,6 +27,7 @@ import jakarta.ws.rs.core.Response;
 
 public class SellerResourceIntegrationTest extends JerseyTest {
 
+  private static final String INVALID_EMAIL = "not-an-email";
   private SellerService sellerService;
 
   private static final String VALID_NAME = "John Doe";
@@ -68,8 +69,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenMissingName_whenCreateSeller_thenReturns400() {
-    SellerDto request = createValidSellerDto();
-    request.setName(null);
+    SellerDto request = new SellerDto(null,VALID_EMAIL,VALID_PHONE,VALID_BIO,VALID_BIRTHDATE);
     when(sellerService.createSeller(any(SellerDto.class)))
         .thenThrow(new MissingParameterException("Le paramètre 'name' est obligatoire"));
 
@@ -83,8 +83,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenInvalidEmail_whenCreateSeller_thenReturns400() {
-    SellerDto request = createValidSellerDto();
-    request.setEmail("not-an-email");
+    SellerDto request = new SellerDto(VALID_NAME,INVALID_EMAIL,VALID_PHONE,VALID_BIO,VALID_BIRTHDATE);
     when(sellerService.createSeller(any(SellerDto.class)))
         .thenThrow(
             new InvalidParameterException(
@@ -112,12 +111,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   }
 
   private SellerDto createValidSellerDto() {
-    SellerDto dto = new SellerDto();
-    dto.setName(VALID_NAME);
-    dto.setEmail(VALID_EMAIL);
-    dto.setPhoneNumber(VALID_PHONE);
-    dto.setBio(VALID_BIO);
-    dto.setBirthdate(VALID_BIRTHDATE);
+    SellerDto dto = new SellerDto(VALID_NAME,VALID_EMAIL,VALID_PHONE,VALID_BIO,VALID_BIRTHDATE);
     return dto;
   }
 }

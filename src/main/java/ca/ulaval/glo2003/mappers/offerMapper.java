@@ -6,7 +6,7 @@ import ca.ulaval.glo2003.dto.OfferDto;
 public class OfferMapper {
 
   public static Offer toDomain(OfferDto request, String productId, String buyerUsername) {
-    return new Offer(productId, buyerUsername, request.getAmount(), request.getMessage());
+    return new Offer(productId, buyerUsername, request.amount(), request.message());
   }
 
   public static OfferDto toDto(Offer offer) {

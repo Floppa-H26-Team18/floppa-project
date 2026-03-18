@@ -11,9 +11,8 @@ import ca.ulaval.glo2003.domain.Product;
 import ca.ulaval.glo2003.domain.ProductCategory;
 import ca.ulaval.glo2003.domain.ProductFilters;
 import ca.ulaval.glo2003.domain.Seller;
-import ca.ulaval.glo2003.dto.OfferStatisticsDto;
+import ca.ulaval.glo2003.dto.OfferStatDto;
 import ca.ulaval.glo2003.dto.ProductDto;
-import ca.ulaval.glo2003.dto.ProductResponseDto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
@@ -22,9 +21,6 @@ import ca.ulaval.glo2003.mappers.ProductMapper;
 import ca.ulaval.glo2003.repository.OfferRepository;
 import ca.ulaval.glo2003.repository.ProductRepository;
 import ca.ulaval.glo2003.repository.SellerRepository;
-import ca.ulaval.glo2003.repository.memory.InMemoryOfferRepository;
-import ca.ulaval.glo2003.repository.memory.InMemoryProductRepository;
-import ca.ulaval.glo2003.repository.memory.InMemorySellerRepository;
 
 public class ProductService {
   private final ProductRepository productRepository;
@@ -32,19 +28,16 @@ public class ProductService {
   private final OfferRepository offerRepository;
 
   public ProductService(
-          ProductRepository productRepository,
-          SellerRepository sellerRepository,
-          OfferRepository offerRepository) {
+      ProductRepository productRepository,
+      SellerRepository sellerRepository,
+      OfferRepository offerRepository) {
     this.productRepository = productRepository;
     this.sellerRepository = sellerRepository;
     this.offerRepository = offerRepository;
   }
 
   public ProductService() {
-    this(
-            AppContext.PRODUCT_REPOSITORY,
-            AppContext.SELLER_REPOSITORY,
-            AppContext.OFFER_REPOSITORY);
+    this(AppContext.PRODUCT_REPOSITORY, AppContext.SELLER_REPOSITORY, AppContext.OFFER_REPOSITORY);
   }
 
   public String createProduct(ProductDto requete, String sellerId) {
@@ -55,13 +48,14 @@ public class ProductService {
 
     validateSellerExists(sellerId);
 
-    ProductCategory categorie = parseCategory(requete.getCategory());
+    ProductCategory categorie = parseCategory(requete.category());
 
     Product product =
         new Product(
-            requete.getTitle(),
-            requete.getDescription(),
-            requete.getSuggestedPrice(),
+                requete.title(),
+                requete.description(),
+            requete
+                .suggestedPrice(),
             categorie,
             sellerId);
 
@@ -97,14 +91,14 @@ public class ProductService {
     productRepository.save(product);
   }
 
-  public List<ProductResponseDto> getFilteredProducts(ProductFilters filters) {
+  public List<ProductDto> getFilteredProducts(ProductFilters filters) {
     List<Product> filteredProducts = productRepository.findAll(filters);
 
     return filteredProducts.stream()
         .map(
             product -> {
               Seller seller = sellerRepository.findSellerById(product.getSellerId());
-              OfferStatisticsDto offerStats = calculateOfferStatistics(product);
+              OfferStatDto offerStats = calculateOfferStatistics(product);
               return ProductMapper.toResponseDto(product, seller, offerStats);
             })
         .collect(Collectors.toList());
@@ -137,35 +131,23 @@ public class ProductService {
     return productRepository.findById(idProduc);
   }
 
-  public ProductResponseDto getProductDtoById(String productId) {
-    Product product = productRepository.findById(productId);
-    if (product == null) {
-      throw new ItemNotFoundException(
-              "Le produit avec l'identifiant '" + productId + "' n'existe pas");
-    }
-    Seller seller = sellerRepository.findSellerById(product.getSellerId());
-    OfferStatisticsDto offerStats = calculateOfferStatistics(product);
-    return ProductMapper.toResponseDto(product, seller, offerStats);
-  }
-
   public Seller getSeller(String isSeller) {
     return sellerRepository.findSellerById(isSeller);
   }
 
-  private OfferStatisticsDto calculateOfferStatistics(Product product) {
+  private OfferStatDto calculateOfferStatistics(Product product) {
     List<Offer> offers = product.getOffers();
-    int count = offers.size();
 
-    if (count == 0) {
-      return new OfferStatisticsDto(0, null);
+    if (offers.isEmpty()) {
+      return null;
     }
-
+    int count = offers.size();
     double sum = offers.stream().mapToDouble(Offer::getAmount).sum();
     double avgAmount =
         BigDecimal.valueOf(sum)
             .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
             .doubleValue();
 
-    return new OfferStatisticsDto(count, avgAmount);
+    return new OfferStatDto(avgAmount, 0.0, 0.0, null, count);
   }
 }

@@ -7,24 +7,18 @@ public final class SellerMapper {
 
   public static Seller toDomain(SellerDto dto) {
     Seller seller = new Seller();
-    seller.setName(dto.getName());
-    seller.setBirthdate(dto.getBirthdate());
-    seller.setEmail(dto.getEmail());
-    seller.setPhoneNumber(dto.getPhoneNumber());
-    seller.setBio(dto.getBio());
+    seller.setName(dto.name());
+    seller.setBirthdate(dto.birthdate());
+    seller.setEmail(dto.email());
+    seller.setPhoneNumber(dto.phoneNumber());
+    seller.setBio(dto.bio());
     return seller;
   }
 
   public static SellerDto toDto(Seller seller) {
-    SellerDto dto = new SellerDto();
-    dto.setId(seller.getId());
-    dto.setCreatedAt(seller.getCreatedAt());
-    dto.setName(seller.getName());
-    dto.setBirthdate(seller.getBirthdate());
-    dto.setEmail(seller.getEmail());
-    dto.setPhoneNumber(seller.getPhoneNumber());
-    dto.setBio(seller.getBio());
-    dto.setProduct(seller.getProducts().stream().map(ProductMapper::toDto).toList());
+    SellerDto dto = new SellerDto(seller.getId(),seller.getName(),seller.getEmail(),
+            seller.getBio(),seller.getPhoneNumber(),seller.getBirthdate(),
+            seller.getProducts().stream().map(ProductMapper::toDto).toList(),seller.getCreatedAt());
 
     return dto;
   }
