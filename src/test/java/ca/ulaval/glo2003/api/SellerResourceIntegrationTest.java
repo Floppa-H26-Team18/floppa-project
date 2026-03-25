@@ -11,6 +11,7 @@ import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import ca.ulaval.glo2003.domain.Seller;
 import ca.ulaval.glo2003.dto.SellerDto;
 import ca.ulaval.glo2003.exceptions.InvalidParameterException;
 import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
@@ -27,92 +28,85 @@ import jakarta.ws.rs.core.Response;
 
 public class SellerResourceIntegrationTest extends JerseyTest {
 
-  private static final String INVALID_EMAIL = "not-an-email";
-  private SellerService sellerService;
+    private SellerService sellerService;
 
-  private static final String VALID_NAME = "John Doe";
-  private static final String VALID_EMAIL = "john.doe@gmail.com";
-  private static final String VALID_PHONE = "14181234567";
-  private static final String VALID_BIO = "A simple man.";
-  private static final LocalDate VALID_BIRTHDATE = LocalDate.of(1990, 1, 1);
-  private static final String SELLER_ID = "seller-123";
+    private static final String VALID_NAME = "John Doe";
+    private static final String VALID_EMAIL = "john.doe@gmail.com";
+    private static final String VALID_PHONE = "14181234567";
+    private static final String VALID_BIO = "A simple man.";
+    private static final LocalDate VALID_BIRTHDATE = LocalDate.of(1990, 1, 1);
+    private static final String INVALID_EMAIL = "not-an-email";
+    private static final String SELLER_ID = "seller-123";
 
-  @Override
-  protected Application configure() {
-    sellerService = mock(SellerService.class);
+    @Override
+    protected Application configure() {
+        sellerService = mock(SellerService.class);
+        return new ResourceConfig()
+                .register(new SellerResource(sellerService))
+                .register(MissingParameterExceptionMapper.class)
+                .register(InvalidParameterExceptionMapper.class)
+                .register(ItemNotFoundExceptionMapper.class);
+    }
 
-    return new ResourceConfig()
-        .register(new SellerResource(sellerService))
-        .register(MissingParameterExceptionMapper.class)
-        .register(InvalidParameterExceptionMapper.class)
-        .register(ItemNotFoundExceptionMapper.class);
-  }
+    @BeforeEach
+    void setUpMocks() {
+        reset(sellerService);
+    }
 
-  @BeforeEach
-  void setUpMocks() {
-    reset(sellerService);
-  }
+    @Test
+    void givenValidRequest_whenCreateSeller_thenReturns201() {
+        SellerDto request = createValidSellerDto();
+        when(sellerService.createSeller(any(Seller.class))).thenReturn(SELLER_ID);
 
-  @Test
-  void givenValidRequest_whenCreateSeller_thenReturns201() {
-    SellerDto request = createValidSellerDto();
-    when(sellerService.createSeller(any(SellerDto.class))).thenReturn(SELLER_ID);
+        Response response = target("/sellers").request()
+                .post(Entity.entity(request, MediaType.APPLICATION_JSON));
 
-    Response response =
-        target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
+        assertEquals(201, response.getStatus());
+        String location = response.getHeaderString("Location");
+        assertNotNull(location);
+        assertTrue(location.contains(SELLER_ID));
+    }
 
-    assertEquals(201, response.getStatus());
-    String location = response.getHeaderString("Location");
-    assertNotNull(location);
-    assertTrue(location.contains(SELLER_ID));
-  }
+    @Test
+    void givenMissingName_whenCreateSeller_thenReturns400() {
+        SellerDto request = new SellerDto(null, VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
+        when(sellerService.createSeller(any(Seller.class)))
+                .thenThrow(new MissingParameterException("Le paramètre 'name' est obligatoire"));
 
-  @Test
-  void givenMissingName_whenCreateSeller_thenReturns400() {
-    SellerDto request = new SellerDto(null, VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
-    when(sellerService.createSeller(any(SellerDto.class)))
-        .thenThrow(new MissingParameterException("Le paramètre 'name' est obligatoire"));
+        Response response = target("/sellers").request()
+                .post(Entity.entity(request, MediaType.APPLICATION_JSON));
 
-    Response response =
-        target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
+        assertEquals(400, response.getStatus());
+        assertTrue(response.readEntity(String.class).contains("MISSING_PARAMETER"));
+    }
 
-    assertEquals(400, response.getStatus());
-    String body = response.readEntity(String.class);
-    assertTrue(body.contains("MISSING_PARAMETER"));
-  }
+    @Test
+    void givenInvalidEmail_whenCreateSeller_thenReturns400() {
+        SellerDto request = new SellerDto(VALID_NAME, INVALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
+        when(sellerService.createSeller(any(Seller.class)))
+                .thenThrow(new InvalidParameterException(
+                        "Le paramètre 'email' doit être une adresse courriel valide"));
 
-  @Test
-  void givenInvalidEmail_whenCreateSeller_thenReturns400() {
-    SellerDto request =
-        new SellerDto(VALID_NAME, INVALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
-    when(sellerService.createSeller(any(SellerDto.class)))
-        .thenThrow(
-            new InvalidParameterException(
-                "Le paramètre 'email' doit être une adresse courriel valide"));
+        Response response = target("/sellers").request()
+                .post(Entity.entity(request, MediaType.APPLICATION_JSON));
 
-    Response response =
-        target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
+        assertEquals(400, response.getStatus());
+        assertTrue(response.readEntity(String.class).contains("INVALID_PARAMETER"));
+    }
 
-    assertEquals(400, response.getStatus());
-    String body = response.readEntity(String.class);
-    assertTrue(body.contains("INVALID_PARAMETER"));
-  }
+    @Test
+    void givenNonExistingSeller_whenGetSeller_thenReturns404() {
+        String unknownId = "unknown-id";
+        when(sellerService.getSeller(unknownId))
+                .thenThrow(new ItemNotFoundException("Le vendeur n'existe pas"));
 
-  @Test
-  void givenNonExistingSeller_whenGetSeller_thenReturns404() {
-    String unknownId = "unknown-id";
-    when(sellerService.getSellerResponse(unknownId))
-        .thenThrow(new ItemNotFoundException("Le vendeur n'existe pas"));
+        Response response = target("/sellers/" + unknownId).request().get();
 
-    Response response = target("/sellers/" + unknownId).request().get();
+        assertEquals(404, response.getStatus());
+        assertTrue(response.readEntity(String.class).contains("NOT_FOUND"));
+    }
 
-    assertEquals(404, response.getStatus());
-    String body = response.readEntity(String.class);
-    assertTrue(body.contains("NOT_FOUND"));
-  }
-
-  private SellerDto createValidSellerDto() {
-    SellerDto dto = new SellerDto(VALID_NAME, VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
-    return dto;
-  }
+    private SellerDto createValidSellerDto() {
+        return new SellerDto(VALID_NAME, VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
+    }
 }
