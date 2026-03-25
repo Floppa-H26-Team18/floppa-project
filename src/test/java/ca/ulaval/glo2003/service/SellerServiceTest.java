@@ -6,16 +6,17 @@ import static org.mockito.Mockito.*;
 
 import java.time.LocalDate;
 
+import ca.ulaval.glo2003.application.service.SellerService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import ca.ulaval.glo2003.domain.Seller;
-import ca.ulaval.glo2003.exceptions.InvalidParameterException;
-import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
-import ca.ulaval.glo2003.exceptions.MissingParameterException;
-import ca.ulaval.glo2003.repository.SellerRepository;
+import ca.ulaval.glo2003.domain.model.Seller;
+import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
+import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
+import ca.ulaval.glo2003.domain.exception.MissingParameterException;
+import ca.ulaval.glo2003.domain.repository.SellerRepository;
 
 public class SellerServiceTest {
 

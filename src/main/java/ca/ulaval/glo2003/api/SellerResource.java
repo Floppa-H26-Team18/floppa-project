@@ -2,10 +2,10 @@ package ca.ulaval.glo2003.api;
 
 import java.net.URI;
 
-import ca.ulaval.glo2003.domain.Seller;
-import ca.ulaval.glo2003.dto.SellerDto;
-import ca.ulaval.glo2003.mappers.SellerMapper;
-import ca.ulaval.glo2003.service.SellerService;
+import ca.ulaval.glo2003.domain.model.Seller;
+import ca.ulaval.glo2003.api.dto.SellerDto;
+import ca.ulaval.glo2003.infrastructure.mapper.SellerMapper;
+import ca.ulaval.glo2003.application.service.SellerService;
 
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;

@@ -1,7 +1,7 @@
 package ca.ulaval.glo2003.api;
 
-import ca.ulaval.glo2003.dto.OfferDto;
-import ca.ulaval.glo2003.service.OfferService;
+import ca.ulaval.glo2003.api.dto.OfferDto;
+import ca.ulaval.glo2003.application.service.OfferService;
 
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;

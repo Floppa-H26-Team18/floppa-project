@@ -8,16 +8,17 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import ca.ulaval.glo2003.application.service.ProductService;
+import ca.ulaval.glo2003.domain.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import ca.ulaval.glo2003.domain.*;
-import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
-import ca.ulaval.glo2003.exceptions.NotPermittedException;
-import ca.ulaval.glo2003.repository.ProductRepository;
-import ca.ulaval.glo2003.repository.SellerRepository;
+import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
+import ca.ulaval.glo2003.domain.exception.NotPermittedException;
+import ca.ulaval.glo2003.domain.repository.ProductRepository;
+import ca.ulaval.glo2003.domain.repository.SellerRepository;
 
 public class ProductServiceTest {
 
