@@ -32,9 +32,9 @@ public class ProductResource {
 
     private final ProductService productService;
 
-    public ProductResource() {
+    /*public ProductResource() {
         this.productService = new ProductService();
-    }
+    }*/
 
     public ProductResource(ProductService productService) {
         this.productService = productService;

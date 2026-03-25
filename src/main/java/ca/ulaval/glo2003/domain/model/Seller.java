@@ -22,6 +22,12 @@ public class Seller {
     products = new ArrayList<>();
   }
 
+  public Seller(String id, LocalDateTime createdAt) {
+      this.id = id;
+      this.createdAt = createdAt;
+      this.products = new ArrayList<>();
+  }
+
   public String getId() {
     return id;
   }

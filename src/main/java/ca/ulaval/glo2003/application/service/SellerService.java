@@ -22,10 +22,6 @@ public class SellerService {
         this.sellerRepository = sellerRepository;
     }
 
-    public SellerService() {
-        this.sellerRepository = AppContext.SELLER_REPOSITORY;
-    }
-
     public String createSeller(Seller seller) {
         validateSeller(seller);
         sellerRepository.save(seller);

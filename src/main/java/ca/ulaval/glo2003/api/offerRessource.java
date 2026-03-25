@@ -14,8 +14,12 @@ public class offerRessource {
 
   private final OfferService offerService;
 
-  public offerRessource() {
+  /*public offerRessource() {
     this.offerService = new OfferService();
+  }*/
+
+  public offerRessource(OfferService offerService) {
+      this.offerService = offerService;
   }
 
   @POST
