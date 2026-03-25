@@ -18,26 +18,22 @@ import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
 import ca.ulaval.glo2003.exceptions.MissingParameterException;
 import ca.ulaval.glo2003.exceptions.NotPermittedException;
 import ca.ulaval.glo2003.mappers.ProductMapper;
-import ca.ulaval.glo2003.repository.OfferRepository;
 import ca.ulaval.glo2003.repository.ProductRepository;
 import ca.ulaval.glo2003.repository.SellerRepository;
 
 public class ProductService {
   private final ProductRepository productRepository;
   private final SellerRepository sellerRepository;
-  private final OfferRepository offerRepository;
 
   public ProductService(
       ProductRepository productRepository,
-      SellerRepository sellerRepository,
-      OfferRepository offerRepository) {
+      SellerRepository sellerRepository) {
     this.productRepository = productRepository;
     this.sellerRepository = sellerRepository;
-    this.offerRepository = offerRepository;
   }
 
   public ProductService() {
-    this(AppContext.PRODUCT_REPOSITORY, AppContext.SELLER_REPOSITORY, AppContext.OFFER_REPOSITORY);
+    this(AppContext.PRODUCT_REPOSITORY, AppContext.SELLER_REPOSITORY);
   }
 
   public String createProduct(ProductDto requete, String sellerId) {
