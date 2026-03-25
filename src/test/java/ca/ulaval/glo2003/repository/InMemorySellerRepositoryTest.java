@@ -5,11 +5,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import ca.ulaval.glo2003.domain.Product;
-import ca.ulaval.glo2003.domain.ProductCategory;
-import ca.ulaval.glo2003.domain.Seller;
-import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
-import ca.ulaval.glo2003.repository.memory.InMemorySellerRepository;
+import ca.ulaval.glo2003.domain.model.Product;
+import ca.ulaval.glo2003.domain.model.ProductCategory;
+import ca.ulaval.glo2003.domain.model.Seller;
+import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
+import ca.ulaval.glo2003.infrastructure.persistence.memory.InMemorySellerRepository;
 
 public class InMemorySellerRepositoryTest {
 

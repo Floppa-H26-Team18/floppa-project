@@ -11,15 +11,15 @@ import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import ca.ulaval.glo2003.domain.Seller;
-import ca.ulaval.glo2003.dto.SellerDto;
-import ca.ulaval.glo2003.exceptions.InvalidParameterException;
-import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
-import ca.ulaval.glo2003.exceptions.MissingParameterException;
-import ca.ulaval.glo2003.exceptions.mapper.InvalidParameterExceptionMapper;
-import ca.ulaval.glo2003.exceptions.mapper.ItemNotFoundExceptionMapper;
-import ca.ulaval.glo2003.exceptions.mapper.MissingParameterExceptionMapper;
-import ca.ulaval.glo2003.service.SellerService;
+import ca.ulaval.glo2003.domain.model.Seller;
+import ca.ulaval.glo2003.api.dto.SellerDto;
+import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
+import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
+import ca.ulaval.glo2003.domain.exception.MissingParameterException;
+import ca.ulaval.glo2003.api.exception.mapper.InvalidParameterExceptionMapper;
+import ca.ulaval.glo2003.api.exception.mapper.ItemNotFoundExceptionMapper;
+import ca.ulaval.glo2003.api.exception.mapper.MissingParameterExceptionMapper;
+import ca.ulaval.glo2003.application.service.SellerService;
 
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;

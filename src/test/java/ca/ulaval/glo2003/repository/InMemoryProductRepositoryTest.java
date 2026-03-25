@@ -7,10 +7,10 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import ca.ulaval.glo2003.domain.Product;
-import ca.ulaval.glo2003.domain.ProductCategory;
-import ca.ulaval.glo2003.domain.ProductFilters;
-import ca.ulaval.glo2003.repository.memory.InMemoryProductRepository;
+import ca.ulaval.glo2003.domain.model.Product;
+import ca.ulaval.glo2003.domain.model.ProductCategory;
+import ca.ulaval.glo2003.domain.model.ProductFilters;
+import ca.ulaval.glo2003.infrastructure.persistence.memory.InMemoryProductRepository;
 
 public class InMemoryProductRepositoryTest {
 
