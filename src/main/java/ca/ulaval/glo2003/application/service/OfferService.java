@@ -17,10 +17,6 @@ public class OfferService {
     this.productRepository = productRepository;
   }
 
-  public OfferService() {
-    this(AppContext.PRODUCT_REPOSITORY);
-  }
-
   public OfferDto createOffer(OfferDto offerDto, String productId, String buyerUsername) {
 
     validateRequiredParameters(offerDto, productId, buyerUsername);

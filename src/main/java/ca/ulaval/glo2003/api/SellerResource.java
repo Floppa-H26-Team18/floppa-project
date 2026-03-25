@@ -22,9 +22,9 @@ public class SellerResource {
         this.sellerService = sellerService;
     }
 
-    public SellerResource() {
+    /*public SellerResource() {
         this.sellerService = new SellerService();
-    }
+    }*/
 
     @POST
     @Consumes(MediaType.APPLICATION_JSON)

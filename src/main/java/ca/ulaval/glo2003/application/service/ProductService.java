@@ -26,10 +26,6 @@ public class ProductService {
         this.sellerRepository = sellerRepository;
     }
 
-    public ProductService() {
-        this(AppContext.PRODUCT_REPOSITORY, AppContext.SELLER_REPOSITORY);
-    }
-
     public String createProduct(
             String title,
             String description,

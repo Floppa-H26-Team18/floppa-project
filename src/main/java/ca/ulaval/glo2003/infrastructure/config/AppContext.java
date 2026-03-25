@@ -1,19 +1,36 @@
 package ca.ulaval.glo2003.infrastructure.config;
 
-import ca.ulaval.glo2003.infrastructure.persistence.memory.InMemoryProductRepository;
-import ca.ulaval.glo2003.infrastructure.persistence.memory.InMemorySellerRepository;
 import ca.ulaval.glo2003.application.service.OfferService;
 import ca.ulaval.glo2003.application.service.ProductService;
 import ca.ulaval.glo2003.application.service.SellerService;
+import ca.ulaval.glo2003.domain.repository.ProductRepository;
+import ca.ulaval.glo2003.domain.repository.SellerRepository;
+import ca.ulaval.glo2003.infrastructure.persistence.memory.InMemoryProductRepository;
+import ca.ulaval.glo2003.infrastructure.persistence.memory.InMemorySellerRepository;
+import ca.ulaval.glo2003.infrastructure.persistence.mongodb.MongoProductRepository;
+import ca.ulaval.glo2003.infrastructure.persistence.mongodb.MongoSellerRepository;
 
 public class AppContext {
-  public static final InMemorySellerRepository SELLER_REPOSITORY = new InMemorySellerRepository();
-  public static final InMemoryProductRepository PRODUCT_REPOSITORY =
-      new InMemoryProductRepository();
 
+    public final SellerRepository sellerRepository;
+    public final ProductRepository productRepository;
+    public final SellerService sellerService;
+    public final ProductService productService;
+    public final OfferService offerService;
 
-  public static final SellerService SELLER_SERVICE = new SellerService(SELLER_REPOSITORY);
-  public static final ProductService PRODUCT_SERVICE =
-      new ProductService(PRODUCT_REPOSITORY, SELLER_REPOSITORY);
-  public static final OfferService OFFER_SERVICE = new OfferService(PRODUCT_REPOSITORY);
+    public AppContext() {
+        String persistence = System.getProperty("persistence", "inmemory");
+
+        if (persistence.equals("mongo")) {
+            this.sellerRepository = new MongoSellerRepository();
+            this.productRepository = new MongoProductRepository();
+        } else {
+            this.sellerRepository = new InMemorySellerRepository();
+            this.productRepository = new InMemoryProductRepository();
+        }
+
+        this.sellerService = new SellerService(sellerRepository);
+        this.productService = new ProductService(productRepository, sellerRepository);
+        this.offerService = new OfferService(productRepository);
+    }
 }
