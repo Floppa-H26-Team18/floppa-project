@@ -6,6 +6,7 @@ import ca.ulaval.glo2003.domain.model.Seller;
 import ca.ulaval.glo2003.api.dto.SellerDto;
 import ca.ulaval.glo2003.infrastructure.mapper.SellerMapper;
 import ca.ulaval.glo2003.application.service.SellerService;
+import ca.ulaval.glo2003.infrastructure.config.AppContext;
 
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
@@ -25,6 +26,10 @@ public class SellerResource {
     /*public SellerResource() {
         this.sellerService = new SellerService();
     }*/
+
+    public SellerResource() {
+        this.sellerService = AppContext.getInstance().sellerService;
+    }
 
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
