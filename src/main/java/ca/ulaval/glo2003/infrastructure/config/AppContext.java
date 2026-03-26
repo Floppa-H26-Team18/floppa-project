@@ -12,13 +12,23 @@ import ca.ulaval.glo2003.infrastructure.persistence.mongodb.MongoSellerRepositor
 
 public class AppContext {
 
+    private static AppContext instance;
+
     public final SellerRepository sellerRepository;
     public final ProductRepository productRepository;
     public final SellerService sellerService;
     public final ProductService productService;
     public final OfferService offerService;
 
-    public AppContext() {
+    public static void initialize() {
+        instance = new AppContext();
+    }
+
+    public static AppContext getInstance() {
+        return instance;
+    }
+
+    private AppContext() {
         String persistence = System.getProperty("persistence", "inmemory");
 
         if (persistence.equals("mongo")) {

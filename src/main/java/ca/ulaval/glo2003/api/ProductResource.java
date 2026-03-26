@@ -18,6 +18,7 @@ import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.MissingParameterException;
 import ca.ulaval.glo2003.infrastructure.mapper.ProductMapper;
 import ca.ulaval.glo2003.application.service.ProductService;
+import ca.ulaval.glo2003.infrastructure.config.AppContext;
 
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -35,6 +36,10 @@ public class ProductResource {
     /*public ProductResource() {
         this.productService = new ProductService();
     }*/
+
+    public ProductResource() {
+        this.productService = AppContext.getInstance().productService;
+    }
 
     public ProductResource(ProductService productService) {
         this.productService = productService;
