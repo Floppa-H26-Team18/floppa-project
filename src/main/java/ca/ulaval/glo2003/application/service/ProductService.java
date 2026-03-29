@@ -2,7 +2,6 @@ package ca.ulaval.glo2003.application.service;
 
 import java.util.List;
 
-import ca.ulaval.glo2003.infrastructure.config.AppContext;
 import ca.ulaval.glo2003.domain.model.Offer;
 import ca.ulaval.glo2003.domain.model.Product;
 import ca.ulaval.glo2003.domain.model.ProductCategory;

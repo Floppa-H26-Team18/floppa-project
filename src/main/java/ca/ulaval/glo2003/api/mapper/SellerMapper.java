@@ -1,4 +1,4 @@
-package ca.ulaval.glo2003.infrastructure.mapper;
+package ca.ulaval.glo2003.api.mapper;
 
 import ca.ulaval.glo2003.domain.model.Seller;
 import ca.ulaval.glo2003.api.dto.SellerDto;
