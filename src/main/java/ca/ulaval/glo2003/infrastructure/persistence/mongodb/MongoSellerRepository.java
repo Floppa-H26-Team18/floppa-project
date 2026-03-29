@@ -16,6 +16,14 @@ public class MongoSellerRepository implements SellerRepository {
         this.datastore = MongoConfig.getDatastore();
     }
 
+    public MongoSellerRepository(String connectionString, String databaseName) {
+        this.datastore = MongoConfig.createDatastore(connectionString, databaseName);
+    }
+
+    public MongoSellerRepository(Datastore datastore) {
+        this.datastore = datastore;
+    }
+
     @Override
     public void save(Seller seller) {
         datastore.save(SellerDocumentMapper.toDocument(seller));
