@@ -3,20 +3,20 @@ package ca.ulaval.glo2003.service;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-import ca.ulaval.glo2003.application.service.OfferService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import ca.ulaval.glo2003.domain.model.Offer;
-import ca.ulaval.glo2003.domain.model.Product;
-import ca.ulaval.glo2003.domain.model.ProductCategory;
 import ca.ulaval.glo2003.api.dto.OfferDto;
+import ca.ulaval.glo2003.application.service.OfferService;
 import ca.ulaval.glo2003.domain.exception.AlreadyExistsException;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
 import ca.ulaval.glo2003.domain.exception.MissingParameterException;
+import ca.ulaval.glo2003.domain.model.Offer;
+import ca.ulaval.glo2003.domain.model.Product;
+import ca.ulaval.glo2003.domain.model.ProductCategory;
 import ca.ulaval.glo2003.domain.repository.ProductRepository;
 
 class OfferServiceTest {

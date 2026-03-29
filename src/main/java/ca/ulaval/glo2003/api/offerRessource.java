@@ -19,11 +19,11 @@ public class offerRessource {
     this.offerService = new OfferService();
   }*/
   public offerRessource() {
-      this.offerService = AppContext.getInstance().offerService;
+    this.offerService = AppContext.getInstance().offerService;
   }
 
   public offerRessource(OfferService offerService) {
-      this.offerService = offerService;
+    this.offerService = offerService;
   }
 
   @POST

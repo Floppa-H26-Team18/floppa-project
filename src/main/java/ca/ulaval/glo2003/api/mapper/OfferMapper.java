@@ -1,7 +1,7 @@
 package ca.ulaval.glo2003.api.mapper;
 
-import ca.ulaval.glo2003.domain.model.Offer;
 import ca.ulaval.glo2003.api.dto.OfferDto;
+import ca.ulaval.glo2003.domain.model.Offer;
 
 public class OfferMapper {
 

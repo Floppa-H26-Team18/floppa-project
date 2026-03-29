@@ -20,13 +20,19 @@ public class Offer {
     this.createdAt = LocalDateTime.now();
   }
 
-  public Offer(String id, String productId, String buyerUsername, double amount, String message, LocalDateTime createdAt) {
-      this.id = id;
-      this.productId = productId;
-      this.buyerUsername = buyerUsername;
-      this.amount = amount;
-      this.message = message;
-      this.createdAt = createdAt;
+  public Offer(
+      String id,
+      String productId,
+      String buyerUsername,
+      double amount,
+      String message,
+      LocalDateTime createdAt) {
+    this.id = id;
+    this.productId = productId;
+    this.buyerUsername = buyerUsername;
+    this.amount = amount;
+    this.message = message;
+    this.createdAt = createdAt;
   }
 
   public String getId() {

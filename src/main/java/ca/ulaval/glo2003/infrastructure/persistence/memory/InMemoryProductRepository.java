@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
 import ca.ulaval.glo2003.domain.model.Product;
 import ca.ulaval.glo2003.domain.model.ProductFilters;
-import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
 import ca.ulaval.glo2003.domain.repository.ProductRepository;
 
 public class InMemoryProductRepository implements ProductRepository {

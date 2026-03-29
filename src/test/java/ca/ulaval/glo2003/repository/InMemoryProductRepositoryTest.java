@@ -5,8 +5,8 @@ import ca.ulaval.glo2003.infrastructure.persistence.memory.InMemoryProductReposi
 
 public class InMemoryProductRepositoryTest extends AbstractProductRepositoryTest {
 
-    @Override
-    protected ProductRepository createRepository() {
-        return new InMemoryProductRepository();
-    }
+  @Override
+  protected ProductRepository createRepository() {
+    return new InMemoryProductRepository();
+  }
 }
