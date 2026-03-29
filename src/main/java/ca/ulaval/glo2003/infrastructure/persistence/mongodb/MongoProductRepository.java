@@ -20,6 +20,14 @@ public class MongoProductRepository implements ProductRepository {
         this.datastore = MongoConfig.getDatastore();
     }
 
+    public MongoProductRepository(String connectionString, String databaseName) {
+        this.datastore = MongoConfig.createDatastore(connectionString, databaseName);
+    }
+
+    public MongoProductRepository(Datastore datastore) {
+        this.datastore = datastore;
+    }
+
     @Override
     public void save(Product product) {
         datastore.save(ProductDocumentMapper.toDocument(product));

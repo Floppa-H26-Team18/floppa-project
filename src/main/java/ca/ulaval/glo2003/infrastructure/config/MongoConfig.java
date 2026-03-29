@@ -1,13 +1,13 @@
 package ca.ulaval.glo2003.infrastructure.config;
 
+import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import dev.morphia.Datastore;
 import dev.morphia.Morphia;
-import ca.ulaval.glo2003.infrastructure.persistence.mongodb.document.ProductDocument;
-import ca.ulaval.glo2003.infrastructure.persistence.mongodb.document.SellerDocument;
 
 public class MongoConfig {
 
+    private static MongoClient mongoClient;
     private static Datastore datastore;
 
     public static Datastore getDatastore() {
@@ -24,11 +24,31 @@ public class MongoConfig {
                         "La variable d'environnement MONGO_DATABASE est requise en mode mongo");
             }
 
-            datastore = Morphia.createDatastore(MongoClients.create(clusterUrl), databaseName);
-            datastore.getMapper().mapPackage(
-                    "ca.ulaval.glo2003.infrastructure.persistence.mongodb.document");
-            datastore.ensureIndexes();
+            datastore = createDatastore(clusterUrl, databaseName);
         }
         return datastore;
+    }
+
+    public static Datastore createDatastore(String connectionString, String databaseName) {
+        mongoClient = MongoClients.create(connectionString);
+        datastore = Morphia.createDatastore(mongoClient, databaseName);
+        datastore.getMapper().mapPackage(
+                "ca.ulaval.glo2003.infrastructure.persistence.mongodb.document");
+        datastore.ensureIndexes();
+        return datastore;
+    }
+
+    public static void reset() {
+        if (mongoClient != null) {
+            mongoClient.close();
+        }
+        mongoClient = null;
+        datastore = null;
+    }
+
+    public static void close() {
+        if (mongoClient != null) {
+            mongoClient.close();
+        }
     }
 }
