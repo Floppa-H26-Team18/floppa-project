@@ -1,10 +1,10 @@
 package ca.ulaval.glo2003.application.service;
 
+import ca.ulaval.glo2003.api.dto.OfferDto;
+import ca.ulaval.glo2003.api.mapper.OfferMapper;
 import ca.ulaval.glo2003.domain.exception.*;
 import ca.ulaval.glo2003.domain.model.Offer;
 import ca.ulaval.glo2003.domain.model.Product;
-import ca.ulaval.glo2003.api.dto.OfferDto;
-import ca.ulaval.glo2003.api.mapper.OfferMapper;
 import ca.ulaval.glo2003.domain.repository.ProductRepository;
 
 public class OfferService {

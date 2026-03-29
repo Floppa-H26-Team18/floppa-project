@@ -5,8 +5,8 @@ import ca.ulaval.glo2003.infrastructure.persistence.memory.InMemorySellerReposit
 
 public class InMemorySellerRepositoryTest extends AbstractSellerRepositoryTest {
 
-    @Override
-    protected SellerRepository createRepository() {
-        return new InMemorySellerRepository();
-    }
+  @Override
+  protected SellerRepository createRepository() {
+    return new InMemorySellerRepository();
+  }
 }

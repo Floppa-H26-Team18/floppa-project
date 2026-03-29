@@ -2,14 +2,14 @@ package ca.ulaval.glo2003.domain;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import ca.ulaval.glo2003.domain.model.Offer;
-import ca.ulaval.glo2003.domain.model.Product;
-import ca.ulaval.glo2003.domain.model.ProductCategory;
-import ca.ulaval.glo2003.domain.model.SaleStatus;
 import org.junit.jupiter.api.Test;
 
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
 import ca.ulaval.glo2003.domain.exception.NotPermittedException;
+import ca.ulaval.glo2003.domain.model.Offer;
+import ca.ulaval.glo2003.domain.model.Product;
+import ca.ulaval.glo2003.domain.model.ProductCategory;
+import ca.ulaval.glo2003.domain.model.SaleStatus;
 
 public class ProductTest {
 

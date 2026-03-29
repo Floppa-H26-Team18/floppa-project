@@ -12,35 +12,35 @@ import ca.ulaval.glo2003.infrastructure.persistence.mongodb.MongoSellerRepositor
 
 public class AppContext {
 
-    private static AppContext instance;
+  private static AppContext instance;
 
-    public final SellerRepository sellerRepository;
-    public final ProductRepository productRepository;
-    public final SellerService sellerService;
-    public final ProductService productService;
-    public final OfferService offerService;
+  public final SellerRepository sellerRepository;
+  public final ProductRepository productRepository;
+  public final SellerService sellerService;
+  public final ProductService productService;
+  public final OfferService offerService;
 
-    public static void initialize() {
-        instance = new AppContext();
+  public static void initialize() {
+    instance = new AppContext();
+  }
+
+  public static AppContext getInstance() {
+    return instance;
+  }
+
+  private AppContext() {
+    String persistence = System.getProperty("persistence", "inmemory");
+
+    if (persistence.equals("mongo")) {
+      this.sellerRepository = new MongoSellerRepository();
+      this.productRepository = new MongoProductRepository();
+    } else {
+      this.sellerRepository = new InMemorySellerRepository();
+      this.productRepository = new InMemoryProductRepository();
     }
 
-    public static AppContext getInstance() {
-        return instance;
-    }
-
-    private AppContext() {
-        String persistence = System.getProperty("persistence", "inmemory");
-
-        if (persistence.equals("mongo")) {
-            this.sellerRepository = new MongoSellerRepository();
-            this.productRepository = new MongoProductRepository();
-        } else {
-            this.sellerRepository = new InMemorySellerRepository();
-            this.productRepository = new InMemoryProductRepository();
-        }
-
-        this.sellerService = new SellerService(sellerRepository);
-        this.productService = new ProductService(productRepository, sellerRepository);
-        this.offerService = new OfferService(productRepository);
-    }
+    this.sellerService = new SellerService(sellerRepository);
+    this.productService = new ProductService(productRepository, sellerRepository);
+    this.offerService = new OfferService(productRepository);
+  }
 }

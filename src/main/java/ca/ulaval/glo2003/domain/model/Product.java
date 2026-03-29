@@ -46,22 +46,29 @@ public class Product {
     this.selectedOffer = null;
   }
 
-   public Product(String id, String title, String description, double suggestedPrice,
-                   ProductCategory category, String sellerId, LocalDateTime createdAt, SaleStatus saleStatus) {
-      this.id = id;
-      this.title = title;
-      this.description = description;
-      this.suggestedPrice = suggestedPrice;
-      this.category = category;
-      this.sellerId = sellerId;
-      this.createdAt = createdAt;
-      this.saleStatus = saleStatus;
-      this.offers = new ArrayList<>();
-      this.selectedOffer = null;
+  public Product(
+      String id,
+      String title,
+      String description,
+      double suggestedPrice,
+      ProductCategory category,
+      String sellerId,
+      LocalDateTime createdAt,
+      SaleStatus saleStatus) {
+    this.id = id;
+    this.title = title;
+    this.description = description;
+    this.suggestedPrice = suggestedPrice;
+    this.category = category;
+    this.sellerId = sellerId;
+    this.createdAt = createdAt;
+    this.saleStatus = saleStatus;
+    this.offers = new ArrayList<>();
+    this.selectedOffer = null;
   }
 
   public void setSelectedOffer(Offer offer) {
-      this.selectedOffer = offer;
+    this.selectedOffer = offer;
   }
 
   private void validateTitle(String title) {
