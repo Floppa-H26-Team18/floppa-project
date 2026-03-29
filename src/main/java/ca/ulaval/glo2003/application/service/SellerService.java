@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.util.regex.Pattern;
 
-import ca.ulaval.glo2003.infrastructure.config.AppContext;
 import ca.ulaval.glo2003.domain.model.Seller;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.MissingParameterException;

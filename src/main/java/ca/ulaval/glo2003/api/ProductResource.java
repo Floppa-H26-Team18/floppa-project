@@ -16,7 +16,7 @@ import ca.ulaval.glo2003.domain.model.ProductFilters;
 import ca.ulaval.glo2003.domain.model.Seller;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.MissingParameterException;
-import ca.ulaval.glo2003.infrastructure.mapper.ProductMapper;
+import ca.ulaval.glo2003.api.mapper.ProductMapper;
 import ca.ulaval.glo2003.application.service.ProductService;
 import ca.ulaval.glo2003.infrastructure.config.AppContext;
 

@@ -1,4 +1,4 @@
-package ca.ulaval.glo2003.infrastructure.mapper;
+package ca.ulaval.glo2003.api.mapper;
 
 import java.time.format.DateTimeFormatter;
 import java.util.stream.Collectors;
