@@ -37,7 +37,7 @@ jobs:
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
       - name: Tag Docker image
-        run: docker tag floppa-app ghcr.io/${{ github.repository }}/floppa-app:latest
+        run: docker tag floppa-app ghcr.io/floppa-h26-team18/floppa-project/floppa-app:latest
 
       - name: Push Docker image
-        run: docker push ghcr.io/${{ github.repository }}/floppa-app:latest
+        run: docker push ghcr.io/floppa-h26-team18/floppa-project/floppa-app:latest
