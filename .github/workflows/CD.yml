@@ -1,0 +1,43 @@
+﻿name: CD Pipeline
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Run tests
+        run: mvn test
+
+      - name: Build
+        run: mvn clean package -DskipTests
+
+      - name: Build Docker image
+        run: docker build -t floppa-app .
+
+      - name: Login to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Tag Docker image
+        run: docker tag floppa-app ghcr.io/${{ github.repository }}/floppa-app:latest
+
+      - name: Push Docker image
+        run: docker push ghcr.io/${{ github.repository }}/floppa-app:latest
