@@ -33,10 +33,6 @@ public class ProductResource {
 
   private final ProductService productService;
 
-  /*public ProductResource() {
-      this.productService = new ProductService();
-  }*/
-
   public ProductResource() {
     this.productService = AppContext.getInstance().productService;
   }

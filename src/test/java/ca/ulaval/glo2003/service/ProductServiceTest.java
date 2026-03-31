@@ -48,7 +48,7 @@ public class ProductServiceTest {
   }
 
   @Test
-  void whenGetFilteredProducts_thenReturnsProducts() {
+  void givenExistingProducts_whenGetFilteredProducts_thenReturnsAllProducts() {
     Product product1 =
         new Product("Pink Brush", "Nice brush", 30.0, ProductCategory.BEAUTY, SELLER_ID);
     Product product2 =
@@ -68,7 +68,7 @@ public class ProductServiceTest {
   }
 
   @Test
-  void whenGetFilteredProductsWithTitleFilter_thenReturnsMatchingProducts() {
+  void givenProductsWithMatchingTitle_whenGetFilteredProducts_thenReturnsMatchingProducts() {
     Product product =
         new Product("Pink Brush", "Nice brush", 30.0, ProductCategory.BEAUTY, SELLER_ID);
     ProductFilters filters = new ProductFilters(null, "brush", null, null, null);
@@ -82,8 +82,9 @@ public class ProductServiceTest {
   }
 
   @Test
-  void whenGetFilteredProductsWithNoMatch_thenReturnsEmptyList() {
+  void givenNoMatchingProducts_whenGetFilteredProducts_thenReturnsEmptyList() {
     ProductFilters filters = new ProductFilters(null, "nonexistent", null, null, null);
+
     when(productRepository.findAll(any(ProductFilters.class))).thenReturn(Collections.emptyList());
 
     List<Product> results = productService.getFilteredProducts(filters);
@@ -93,7 +94,7 @@ public class ProductServiceTest {
   }
 
   @Test
-  void whenSellProductWithWrongSeller_thenThrowsNotPermittedException() {
+  void givenWrongSeller_whenSellProduct_thenThrowsNotPermittedException() {
     Product product = createProductWithOffer();
     Seller seller = createValidSeller();
 
@@ -109,7 +110,7 @@ public class ProductServiceTest {
   }
 
   @Test
-  void whenSellProductWithNonExistingBuyer_thenThrowsItemNotFoundException() {
+  void givenNonExistingBuyer_whenSellProduct_thenThrowsItemNotFoundException() {
     Product product = createProductWithOffer();
     Seller seller = createValidSeller();
 
@@ -125,7 +126,7 @@ public class ProductServiceTest {
   }
 
   @Test
-  void whenSellProductWithNonExistingProduct_thenThrowsItemNotFoundException() {
+  void givenNonExistingProduct_whenSellProduct_thenThrowsItemNotFoundException() {
     String nonExistingId = "non-existing";
     Seller seller = createValidSeller();
 
@@ -141,7 +142,7 @@ public class ProductServiceTest {
   }
 
   @Test
-  void whenSellProductWithValidData_thenProductIsSold() {
+  void givenValidData_whenSellProduct_thenProductIsSold() {
     Product product = createProductWithOffer();
     Seller seller = createValidSeller();
 
@@ -157,7 +158,7 @@ public class ProductServiceTest {
   }
 
   @Test
-  void whenSellProductWithNonExistingSeller_thenThrowsItemNotFoundException() {
+  void givenNonExistingSeller_whenSellProduct_thenThrowsItemNotFoundException() {
     Product product = createProductWithOffer();
     String nonExistingSeller = "non-existing";
 

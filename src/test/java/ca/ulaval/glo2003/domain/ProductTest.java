@@ -20,7 +20,7 @@ public class ProductTest {
   private static final String OFFER_MESSAGE = "I want to buy this! ".repeat(10);
 
   @Test
-  void whenProductCreated_thenStatusIsOngoing() {
+  void givenNewProduct_whenCreated_thenStatusIsOngoing() {
     Product product = createValidProduct();
 
     assertEquals(SaleStatus.ONGOING, product.getSaleStatus());
@@ -29,7 +29,7 @@ public class ProductTest {
   }
 
   @Test
-  void whenSellWithValidOffer_thenProductBecomesSold() {
+  void givenValidOffer_whenSell_thenProductBecomesSold() {
     Offer offer = createValidOffer();
     Product product = createValidProduct();
     product.addOffer(offer);
@@ -42,7 +42,7 @@ public class ProductTest {
   }
 
   @Test
-  void whenSellAlreadySoldProduct_thenThrowsNotPermittedException() {
+  void givenAlreadySoldProduct_whenSell_thenThrowsNotPermittedException() {
     Product product = createValidProduct();
     Offer offer = createValidOffer();
     product.addOffer(offer);
@@ -54,7 +54,7 @@ public class ProductTest {
   }
 
   @Test
-  void whenSellWithNonExistingOffer_thenThrowsItemNotFoundException() {
+  void givenNoOfferFromBuyer_whenSell_thenThrowsItemNotFoundException() {
     Product product = createValidProduct();
     Offer offer = createValidOffer();
 

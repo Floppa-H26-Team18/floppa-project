@@ -40,16 +40,20 @@ public class SellerServiceTest {
   }
 
   @Test
-  void whenCreateSeller_thenSellerIsSaved() {
+  void givenValidSeller_whenCreateSeller_thenSellerIsSaved() {
     Seller seller = createValidSeller();
+
     sellerService.createSeller(seller);
+
     verify(sellerRepository).save(any(Seller.class));
   }
 
   @Test
-  void whenCreateSeller_thenReturnsNonNullId() {
+  void givenValidSeller_whenCreateSeller_thenReturnsNonNullId() {
     Seller seller = createValidSeller();
+
     String sellerId = sellerService.createSeller(seller);
+
     assertNotNull(sellerId);
     assertFalse(sellerId.isBlank());
   }
@@ -58,6 +62,7 @@ public class SellerServiceTest {
   void givenMissingName_whenCreateSeller_thenThrowsMissingParameterException() {
     Seller seller = createValidSeller();
     seller.setName(null);
+
     assertThrows(MissingParameterException.class, () -> sellerService.createSeller(seller));
   }
 
@@ -65,6 +70,7 @@ public class SellerServiceTest {
   void givenEmptyName_whenCreateSeller_thenThrowsInvalidParameterException() {
     Seller seller = createValidSeller();
     seller.setName(" ");
+
     assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(seller));
   }
 
@@ -72,6 +78,7 @@ public class SellerServiceTest {
   void givenMissingEmail_whenCreateSeller_thenThrowsMissingParameterException() {
     Seller seller = createValidSeller();
     seller.setEmail(null);
+
     assertThrows(MissingParameterException.class, () -> sellerService.createSeller(seller));
   }
 
@@ -79,6 +86,7 @@ public class SellerServiceTest {
   void givenMissingPhoneNumber_whenCreateSeller_thenThrowsMissingParameterException() {
     Seller seller = createValidSeller();
     seller.setPhoneNumber(null);
+
     assertThrows(MissingParameterException.class, () -> sellerService.createSeller(seller));
   }
 
@@ -86,6 +94,7 @@ public class SellerServiceTest {
   void givenMissingBio_whenCreateSeller_thenThrowsMissingParameterException() {
     Seller seller = createValidSeller();
     seller.setBio(null);
+
     assertThrows(MissingParameterException.class, () -> sellerService.createSeller(seller));
   }
 
@@ -93,6 +102,7 @@ public class SellerServiceTest {
   void givenMissingBirthdate_whenCreateSeller_thenThrowsMissingParameterException() {
     Seller seller = createValidSeller();
     seller.setBirthdate(null);
+
     assertThrows(MissingParameterException.class, () -> sellerService.createSeller(seller));
   }
 
@@ -100,6 +110,7 @@ public class SellerServiceTest {
   void givenInvalidEmail_whenCreateSeller_thenThrowsInvalidParameterException() {
     Seller seller = createValidSeller();
     seller.setEmail(INVALID_EMAIL);
+
     assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(seller));
   }
 
@@ -107,6 +118,7 @@ public class SellerServiceTest {
   void givenPhoneNumberWithLessThan11Digits_whenCreateSeller_thenThrowsInvalidParameterException() {
     Seller seller = createValidSeller();
     seller.setPhoneNumber("1234567890");
+
     assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(seller));
   }
 
@@ -114,6 +126,7 @@ public class SellerServiceTest {
   void givenUnderageSeller_whenCreateSeller_thenThrowsInvalidParameterException() {
     Seller seller = createValidSeller();
     seller.setBirthdate(UNDERAGE_BIRTHDATE);
+
     assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(seller));
   }
 
@@ -121,11 +134,12 @@ public class SellerServiceTest {
   void givenFutureBirthdate_whenCreateSeller_thenThrowsInvalidParameterException() {
     Seller seller = createValidSeller();
     seller.setBirthdate(FUTURE_BIRTHDATE);
+
     assertThrows(InvalidParameterException.class, () -> sellerService.createSeller(seller));
   }
 
   @Test
-  void whenGetSeller_thenReturnsSeller() {
+  void givenExistingSeller_whenGetSeller_thenReturnsSeller() {
     Seller seller = createValidSeller();
     when(sellerRepository.findSellerById(seller.getId())).thenReturn(seller);
 

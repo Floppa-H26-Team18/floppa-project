@@ -54,7 +54,7 @@ public class ProductResourceIntegrationTest extends JerseyTest {
   }
 
   @Test
-  void whenGetProducts_thenReturns200WithEmptyList() {
+  void givenNoExistingProducts_whenGetProducts_thenReturns200WithEmptyList() {
     when(productService.getFilteredProducts(any(ProductFilters.class)))
         .thenReturn(Collections.emptyList());
 
@@ -65,7 +65,7 @@ public class ProductResourceIntegrationTest extends JerseyTest {
   }
 
   @Test
-  void whenGetProductsWithInvalidCategory_thenReturns400() {
+  void givenInvalidCategory_whenGetProducts_thenReturns400() {
     Response response = target("/products").queryParam("category", "INVALID").request().get();
 
     assertEquals(400, response.getStatus());

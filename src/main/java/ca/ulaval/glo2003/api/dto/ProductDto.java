@@ -1,7 +1,6 @@
 package ca.ulaval.glo2003.api.dto;
 
 import jakarta.json.bind.annotation.JsonbNillable;
-import jakarta.json.bind.annotation.JsonbProperty;
 
 @JsonbNillable(true)
 public record ProductDto(

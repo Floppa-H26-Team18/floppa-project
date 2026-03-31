@@ -15,9 +15,6 @@ public class offerRessource {
 
   private final OfferService offerService;
 
-  /*public offerRessource() {
-    this.offerService = new OfferService();
-  }*/
   public offerRessource() {
     this.offerService = AppContext.getInstance().offerService;
   }

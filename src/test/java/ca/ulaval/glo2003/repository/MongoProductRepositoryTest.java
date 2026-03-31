@@ -20,7 +20,6 @@ public class MongoProductRepositoryTest extends AbstractProductRepositoryTest {
 
   @Override
   protected ProductRepository createRepository() {
-    System.out.println(mongoDBContainer.getConnectionString());
     Datastore datastore =
         Morphia.createDatastore(
             MongoClients.create(mongoDBContainer.getConnectionString()), "floppa-test");

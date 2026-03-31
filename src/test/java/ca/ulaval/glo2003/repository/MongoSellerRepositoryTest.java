@@ -20,7 +20,6 @@ public class MongoSellerRepositoryTest extends AbstractSellerRepositoryTest {
 
   @Override
   protected SellerRepository createRepository() {
-    System.out.println(mongoDBContainer.getConnectionString());
     Datastore datastore =
         Morphia.createDatastore(
             MongoClients.create(mongoDBContainer.getConnectionString()), "floppa-test");

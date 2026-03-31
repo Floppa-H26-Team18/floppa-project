@@ -23,10 +23,6 @@ public class SellerResource {
     this.sellerService = sellerService;
   }
 
-  /*public SellerResource() {
-      this.sellerService = new SellerService();
-  }*/
-
   public SellerResource() {
     this.sellerService = AppContext.getInstance().sellerService;
   }

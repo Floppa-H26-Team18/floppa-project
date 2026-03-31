@@ -73,19 +73,19 @@ public class Product {
 
   private void validateTitle(String title) {
     if (title == null) {
-      throw new MissingParameterException("Le titre est requis");
+      throw new MissingParameterException("Le titre est requis.");
     }
     if (title.trim().isEmpty()) {
-      throw new InvalidParameterException("le titre ne peut pas etre vide");
+      throw new InvalidParameterException("Le titre ne peut pas etre vide.");
     }
   }
 
   private void validateDescription(String description) {
     if (description == null) {
-      throw new MissingParameterException("La description est requise");
+      throw new MissingParameterException("La description est requise.");
     }
     if (description.trim().isEmpty()) {
-      throw new InvalidParameterException("La description est requise");
+      throw new InvalidParameterException("La description est requise.");
     }
   }
 
@@ -98,19 +98,19 @@ public class Product {
 
   private void validateCategory(ProductCategory category) {
     if (category == null) {
-      throw new MissingParameterException("La catégorie est requise");
+      throw new MissingParameterException("La catégorie est requise.");
     }
     if (category.toString().isEmpty()) {
-      throw new InvalidParameterException("La catégorie est requise");
+      throw new InvalidParameterException("La catégorie est requise.");
     }
   }
 
   public void sell(Offer offer) {
     if (isSold()) {
-      throw new NotPermittedException("Ce produit est deja vendu");
+      throw new NotPermittedException("Ce produit est deja vendu.");
     }
     if (!hasOfferFromBuyer(offer.getBuyerUsername())) {
-      throw new ItemNotFoundException("Aucune offre de ce vendeur");
+      throw new ItemNotFoundException("Aucune offre de ce vendeur.");
     }
 
     this.selectedOffer = offer;
