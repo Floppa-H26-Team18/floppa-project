@@ -45,8 +45,8 @@ public class MongoSellerRepository implements SellerRepository {
     return datastore.find(SellerDocument.class).filter(Filters.eq("_id", id)).first() != null;
   }
 
-    @Override
-    public void clear() {
-        datastore.find(SellerDocument.class).delete(new dev.morphia.DeleteOptions().multi(true));
-    }
+  @Override
+  public void clear() {
+    datastore.find(SellerDocument.class).delete(new dev.morphia.DeleteOptions().multi(true));
+  }
 }

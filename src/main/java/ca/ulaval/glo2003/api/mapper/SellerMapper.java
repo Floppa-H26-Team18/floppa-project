@@ -1,5 +1,9 @@
 package ca.ulaval.glo2003.api.mapper;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
+import ca.ulaval.glo2003.api.dto.ProductDto;
 import ca.ulaval.glo2003.api.dto.SellerDto;
 import ca.ulaval.glo2003.domain.model.Seller;
 
@@ -16,6 +20,11 @@ public final class SellerMapper {
   }
 
   public static SellerDto toDto(Seller seller) {
+
+    List<ProductDto> productDtos =
+        seller.getProducts().stream()
+            .map(product -> ProductMapper.toDto(product, seller)) // ← ICI : avec seller
+            .collect(Collectors.toList());
     SellerDto dto =
         new SellerDto(
             seller.getId(),
@@ -24,7 +33,7 @@ public final class SellerMapper {
             seller.getBio(),
             seller.getPhoneNumber(),
             seller.getBirthdate(),
-            seller.getProducts().stream().map(ProductMapper::toDto).toList(),
+            productDtos,
             seller.getCreatedAt());
 
     return dto;

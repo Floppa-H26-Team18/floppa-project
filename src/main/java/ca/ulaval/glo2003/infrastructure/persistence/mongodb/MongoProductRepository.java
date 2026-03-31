@@ -68,9 +68,9 @@ public class MongoProductRepository implements ProductRepository {
 
     return query.stream().map(ProductDocumentMapper::toDomain).collect(Collectors.toList());
   }
-  
+
   @Override
   public void clear() {
-      datastore.find(ProductDocument.class).delete(new dev.morphia.DeleteOptions().multi(true));
+    datastore.find(ProductDocument.class).delete(new dev.morphia.DeleteOptions().multi(true));
   }
 }
