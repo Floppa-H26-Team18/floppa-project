@@ -5,10 +5,7 @@ import java.math.RoundingMode;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import ca.ulaval.glo2003.api.dto.OfferStatDto;
-import ca.ulaval.glo2003.api.dto.ProductDto;
-import ca.ulaval.glo2003.api.dto.ProductsDto;
-import ca.ulaval.glo2003.api.dto.SellRequestDto;
+import ca.ulaval.glo2003.api.dto.*;
 import ca.ulaval.glo2003.api.mapper.ProductMapper;
 import ca.ulaval.glo2003.application.service.ProductService;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
@@ -85,7 +82,7 @@ public class ProductResource {
             .map(
                 product -> {
                   Seller seller = productService.getSellerById(product.getSellerId());
-                  OfferStatDto offerStats = calculateOfferStatistics(product);
+                  OffersStatDto offerStats = calculateOfferStatistics(product);
                   return ProductMapper.toResponseDto(product, seller, offerStats);
                 })
             .collect(Collectors.toList());
@@ -98,7 +95,7 @@ public class ProductResource {
   public Response getProductById(@PathParam("productId") String productId) {
     Product product = productService.getProductById(productId);
     Seller seller = productService.getSellerById(product.getSellerId());
-    return Response.ok(ProductMapper.toDto(product, seller)).build();
+    return Response.ok(ProductMapper.toDto1(product, seller)).build();
   }
 
   @POST
@@ -120,10 +117,10 @@ public class ProductResource {
     return Response.ok().build();
   }
 
-  private OfferStatDto calculateOfferStatistics(Product product) {
+  private OffersStatDto calculateOfferStatistics(Product product) {
     List<Offer> offers = product.getOffers();
     if (offers.isEmpty()) {
-      return null;
+      return new OffersStatDto(null, null, null, null, 0);
     }
     int count = offers.size();
     double sum = offers.stream().mapToDouble(Offer::getAmount).sum();
@@ -131,6 +128,17 @@ public class ProductResource {
         BigDecimal.valueOf(sum)
             .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
             .doubleValue();
-    return new OfferStatDto(avgAmount, 0.0, 0.0, null, count);
+    return new OffersStatDto(avgAmount, null, null, null, count);
+  }
+
+  private OfferStatFullDto calculateFullOfferStatistics(Product product) {
+    List<Offer> offers = product.getOffers();
+    int count = offers.size();
+    double sum = offers.stream().mapToDouble(Offer::getAmount).sum();
+    double avgAmount =
+        BigDecimal.valueOf(sum)
+            .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
+            .doubleValue();
+    return new OfferStatFullDto(avgAmount, 0.0, 0.0, null, count);
   }
 }

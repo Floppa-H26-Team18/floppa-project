@@ -91,9 +91,9 @@ public class OfferService {
     }
   }
 
-  private void validateAmount(double amount, Product product) {
-    if (amount < product.getSuggestedPrice()) {
-      throw new InvalidParameterException(
+  private void validateAmount(Double amount, Product product) {
+    if (amount == null || amount < product.getSuggestedPrice()) {
+      throw new MissingParameterException(
           "Le montant minimal doit être de " + product.getSuggestedPrice());
     }
   }

@@ -7,11 +7,11 @@ public class Offer {
   private final String id;
   private final String productId;
   private final String buyerUsername;
-  private final double amount;
+  private final Double amount;
   private final String message;
   private final LocalDateTime createdAt;
 
-  public Offer(String productId, String buyerUsername, double amount, String message) {
+  public Offer(String productId, String buyerUsername, Double amount, String message) {
     this.id = UUID.randomUUID().toString();
     this.productId = productId;
     this.buyerUsername = buyerUsername;
@@ -24,7 +24,7 @@ public class Offer {
       String id,
       String productId,
       String buyerUsername,
-      double amount,
+      Double amount,
       String message,
       LocalDateTime createdAt) {
     this.id = id;
@@ -47,7 +47,7 @@ public class Offer {
     return this.buyerUsername;
   }
 
-  public double getAmount() {
+  public Double getAmount() {
     return this.amount;
   }
 

@@ -4,7 +4,6 @@ import java.util.List;
 
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
-import ca.ulaval.glo2003.domain.exception.MissingParameterException;
 import ca.ulaval.glo2003.domain.exception.NotPermittedException;
 import ca.ulaval.glo2003.domain.model.Offer;
 import ca.ulaval.glo2003.domain.model.Product;
@@ -92,7 +91,7 @@ public class ProductService {
 
   private ProductCategory parseCategory(String category) {
     if (category == null || category.trim().isEmpty()) {
-      throw new MissingParameterException("La catégorie est requise");
+      throw new InvalidParameterException("La catégorie est requise");
     }
     try {
       return ProductCategory.valueOf(category.toUpperCase());

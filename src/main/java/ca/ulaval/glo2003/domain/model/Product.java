@@ -16,7 +16,7 @@ public class Product {
   private final String id;
   private final String title;
   private final String description;
-  private final double suggestedPrice;
+  private final Double suggestedPrice;
   private final ProductCategory category;
   private final LocalDateTime createdAt;
   private final String sellerId;
@@ -27,7 +27,7 @@ public class Product {
   public Product(
       String title,
       String description,
-      double suggestedPrice,
+      Double suggestedPrice,
       ProductCategory category,
       String sellerId) {
     validateTitle(title);
@@ -50,7 +50,7 @@ public class Product {
       String id,
       String title,
       String description,
-      double suggestedPrice,
+      Double suggestedPrice,
       ProductCategory category,
       String sellerId,
       LocalDateTime createdAt,
@@ -89,8 +89,8 @@ public class Product {
     }
   }
 
-  private void validatePrice(double price) {
-    if (price < MINIMUM_PRICE) {
+  private void validatePrice(Double price) {
+    if (price == null || price < MINIMUM_PRICE) {
       throw new InvalidParameterException(
           "Le prix suggéré doit être d'au moins " + MINIMUM_PRICE + "$");
     }
