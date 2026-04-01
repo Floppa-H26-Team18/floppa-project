@@ -107,14 +107,14 @@ class OfferServiceTest {
   }
 
   @Test
-  void givenAmountBelowSuggestedPrice_whenCreateOffer_thenThrowsInvalidParameterException() {
+  void givenAmountBelowSuggestedPrice_whenCreateOffer_thenThrowsMissingParameterException() {
     OfferDto request = new OfferDto(null, INVALID_AMOUNT, VALID_MESSAGE, null);
     Product product = createValidProduct(false);
 
     when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
 
     assertThrows(
-        InvalidParameterException.class,
+        MissingParameterException.class,
         () -> offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME));
   }
 
