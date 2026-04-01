@@ -11,14 +11,15 @@ import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import ca.ulaval.glo2003.dto.SellerDto;
-import ca.ulaval.glo2003.exceptions.InvalidParameterException;
-import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
-import ca.ulaval.glo2003.exceptions.MissingParameterException;
-import ca.ulaval.glo2003.exceptions.mapper.InvalidParameterExceptionMapper;
-import ca.ulaval.glo2003.exceptions.mapper.ItemNotFoundExceptionMapper;
-import ca.ulaval.glo2003.exceptions.mapper.MissingParameterExceptionMapper;
-import ca.ulaval.glo2003.service.SellerService;
+import ca.ulaval.glo2003.api.dto.SellerDto;
+import ca.ulaval.glo2003.api.exception.mapper.InvalidParameterExceptionMapper;
+import ca.ulaval.glo2003.api.exception.mapper.ItemNotFoundExceptionMapper;
+import ca.ulaval.glo2003.api.exception.mapper.MissingParameterExceptionMapper;
+import ca.ulaval.glo2003.application.service.SellerService;
+import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
+import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
+import ca.ulaval.glo2003.domain.exception.MissingParameterException;
+import ca.ulaval.glo2003.domain.model.Seller;
 
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;
@@ -34,12 +35,12 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   private static final String VALID_PHONE = "14181234567";
   private static final String VALID_BIO = "A simple man.";
   private static final LocalDate VALID_BIRTHDATE = LocalDate.of(1990, 1, 1);
+  private static final String INVALID_EMAIL = "not-an-email";
   private static final String SELLER_ID = "seller-123";
 
   @Override
   protected Application configure() {
     sellerService = mock(SellerService.class);
-
     return new ResourceConfig()
         .register(new SellerResource(sellerService))
         .register(MissingParameterExceptionMapper.class)
@@ -55,7 +56,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   @Test
   void givenValidRequest_whenCreateSeller_thenReturns201() {
     SellerDto request = createValidSellerDto();
-    when(sellerService.createSeller(any(SellerDto.class))).thenReturn(SELLER_ID);
+    when(sellerService.createSeller(any(Seller.class))).thenReturn(SELLER_ID);
 
     Response response =
         target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
@@ -68,24 +69,22 @@ public class SellerResourceIntegrationTest extends JerseyTest {
 
   @Test
   void givenMissingName_whenCreateSeller_thenReturns400() {
-    SellerDto request = createValidSellerDto();
-    request.setName(null);
-    when(sellerService.createSeller(any(SellerDto.class)))
+    SellerDto request = new SellerDto(null, VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
+    when(sellerService.createSeller(any(Seller.class)))
         .thenThrow(new MissingParameterException("Le paramètre 'name' est obligatoire"));
 
     Response response =
         target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
 
     assertEquals(400, response.getStatus());
-    String body = response.readEntity(String.class);
-    assertTrue(body.contains("MISSING_PARAMETER"));
+    assertTrue(response.readEntity(String.class).contains("MISSING_PARAMETER"));
   }
 
   @Test
   void givenInvalidEmail_whenCreateSeller_thenReturns400() {
-    SellerDto request = createValidSellerDto();
-    request.setEmail("not-an-email");
-    when(sellerService.createSeller(any(SellerDto.class)))
+    SellerDto request =
+        new SellerDto(VALID_NAME, INVALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
+    when(sellerService.createSeller(any(Seller.class)))
         .thenThrow(
             new InvalidParameterException(
                 "Le paramètre 'email' doit être une adresse courriel valide"));
@@ -94,8 +93,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
         target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
 
     assertEquals(400, response.getStatus());
-    String body = response.readEntity(String.class);
-    assertTrue(body.contains("INVALID_PARAMETER"));
+    assertTrue(response.readEntity(String.class).contains("INVALID_PARAMETER"));
   }
 
   @Test
@@ -107,17 +105,10 @@ public class SellerResourceIntegrationTest extends JerseyTest {
     Response response = target("/sellers/" + unknownId).request().get();
 
     assertEquals(404, response.getStatus());
-    String body = response.readEntity(String.class);
-    assertTrue(body.contains("NOT_FOUND"));
+    assertTrue(response.readEntity(String.class).contains("NOT_FOUND"));
   }
 
   private SellerDto createValidSellerDto() {
-    SellerDto dto = new SellerDto();
-    dto.setName(VALID_NAME);
-    dto.setEmail(VALID_EMAIL);
-    dto.setPhoneNumber(VALID_PHONE);
-    dto.setBio(VALID_BIO);
-    dto.setBirthdate(VALID_BIRTHDATE);
-    return dto;
+    return new SellerDto(VALID_NAME, VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
   }
 }
