@@ -1,7 +1,8 @@
 package ca.ulaval.glo2003.api;
 
-import ca.ulaval.glo2003.dto.OfferDto;
-import ca.ulaval.glo2003.service.OfferService;
+import ca.ulaval.glo2003.api.dto.OfferDto;
+import ca.ulaval.glo2003.application.service.OfferService;
+import ca.ulaval.glo2003.infrastructure.config.AppContext;
 
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -15,7 +16,11 @@ public class offerRessource {
   private final OfferService offerService;
 
   public offerRessource() {
-    this.offerService = new OfferService();
+    this.offerService = AppContext.getInstance().offerService;
+  }
+
+  public offerRessource(OfferService offerService) {
+    this.offerService = offerService;
   }
 
   @POST

@@ -4,8 +4,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-import ca.ulaval.glo2003.exceptions.ItemNotFoundException;
-import ca.ulaval.glo2003.exceptions.NotPermittedException;
+import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
+import ca.ulaval.glo2003.domain.exception.NotPermittedException;
+import ca.ulaval.glo2003.domain.model.Offer;
+import ca.ulaval.glo2003.domain.model.Product;
+import ca.ulaval.glo2003.domain.model.ProductCategory;
+import ca.ulaval.glo2003.domain.model.SaleStatus;
 
 public class ProductTest {
 
@@ -16,7 +20,7 @@ public class ProductTest {
   private static final String OFFER_MESSAGE = "I want to buy this! ".repeat(10);
 
   @Test
-  void whenProductCreated_thenStatusIsOngoing() {
+  void givenNewProduct_whenCreated_thenStatusIsOngoing() {
     Product product = createValidProduct();
 
     assertEquals(SaleStatus.ONGOING, product.getSaleStatus());
@@ -25,7 +29,7 @@ public class ProductTest {
   }
 
   @Test
-  void whenSellWithValidOffer_thenProductBecomesSold() {
+  void givenValidOffer_whenSell_thenProductBecomesSold() {
     Offer offer = createValidOffer();
     Product product = createValidProduct();
     product.addOffer(offer);
@@ -38,7 +42,7 @@ public class ProductTest {
   }
 
   @Test
-  void whenSellAlreadySoldProduct_thenThrowsNotPermittedException() {
+  void givenAlreadySoldProduct_whenSell_thenThrowsNotPermittedException() {
     Product product = createValidProduct();
     Offer offer = createValidOffer();
     product.addOffer(offer);
@@ -50,7 +54,7 @@ public class ProductTest {
   }
 
   @Test
-  void whenSellWithNonExistingOffer_thenThrowsItemNotFoundException() {
+  void givenNoOfferFromBuyer_whenSell_thenThrowsItemNotFoundException() {
     Product product = createValidProduct();
     Offer offer = createValidOffer();
 

@@ -1,18 +1,24 @@
 package ca.ulaval.glo2003.api;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
+import java.util.stream.Collectors;
 
-import ca.ulaval.glo2003.domain.Product;
-import ca.ulaval.glo2003.domain.ProductCategory;
-import ca.ulaval.glo2003.domain.ProductFilters;
-import ca.ulaval.glo2003.domain.Seller;
-import ca.ulaval.glo2003.dto.*;
-import ca.ulaval.glo2003.dto.SellRequestDto;
-import ca.ulaval.glo2003.exceptions.InvalidParameterException;
-import ca.ulaval.glo2003.exceptions.MissingParameterException;
-import ca.ulaval.glo2003.mappers.ProductMapper;
-import ca.ulaval.glo2003.service.OfferService;
-import ca.ulaval.glo2003.service.ProductService;
+import ca.ulaval.glo2003.api.dto.OfferStatDto;
+import ca.ulaval.glo2003.api.dto.ProductDto;
+import ca.ulaval.glo2003.api.dto.ProductsDto;
+import ca.ulaval.glo2003.api.dto.SellRequestDto;
+import ca.ulaval.glo2003.api.mapper.ProductMapper;
+import ca.ulaval.glo2003.application.service.ProductService;
+import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
+import ca.ulaval.glo2003.domain.exception.MissingParameterException;
+import ca.ulaval.glo2003.domain.model.Offer;
+import ca.ulaval.glo2003.domain.model.Product;
+import ca.ulaval.glo2003.domain.model.ProductCategory;
+import ca.ulaval.glo2003.domain.model.ProductFilters;
+import ca.ulaval.glo2003.domain.model.Seller;
+import ca.ulaval.glo2003.infrastructure.config.AppContext;
 
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -26,24 +32,27 @@ public class ProductResource {
   private static final String BASE_URL_PRODUCTS = "http://localhost:8080/products/";
 
   private final ProductService productService;
-  private final OfferService offerService;
 
   public ProductResource() {
-    this.productService = new ProductService();
-    this.offerService = new OfferService();
+    this.productService = AppContext.getInstance().productService;
   }
 
   public ProductResource(ProductService productService) {
     this.productService = productService;
-    this.offerService = new OfferService();
   }
 
   @POST
   public Response createProduct(@HeaderParam("X-Seller-Id") String sellerId, ProductDto request) {
 
-    String productId = productService.createProduct(request, sellerId);
-    String location = BASE_URL_PRODUCTS + productId;
+    String productId =
+        productService.createProduct(
+            request.title(),
+            request.description(),
+            request.suggestedPrice(),
+            request.category(),
+            sellerId);
 
+    String location = BASE_URL_PRODUCTS + productId;
     return Response.status(Response.Status.CREATED).header("Location", location).build();
   }
 
@@ -61,34 +70,34 @@ public class ProductResource {
         categoryEnum = ProductCategory.valueOf(category.toUpperCase());
       } catch (IllegalArgumentException e) {
         throw new InvalidParameterException(
-            "Invalid category: '"
+            "Catégorie invalide : '"
                 + category
                 + "'. "
-                + "Accepted values: beauty, electronics, sports, apparel, housing");
+                + "Valeurs acceptées : beauty, electronics, sports, apparel, home");
       }
     }
 
     ProductFilters filters = new ProductFilters(sellerId, title, categoryEnum, minPrice, maxPrice);
+    List<Product> products = productService.getFilteredProducts(filters);
 
-    List<ProductDto> products = productService.getFilteredProducts(filters);
+    List<ProductDto> productDtos =
+        products.stream()
+            .map(
+                product -> {
+                  Seller seller = productService.getSellerById(product.getSellerId());
+                  OfferStatDto offerStats = calculateOfferStatistics(product);
+                  return ProductMapper.toResponseDto(product, seller, offerStats);
+                })
+            .collect(Collectors.toList());
 
-    return Response.ok(new ProductsDto(products)).build();
+    return Response.ok(new ProductsDto(productDtos)).build();
   }
 
   @GET
   @Path("/{productId}")
-  @Produces(MediaType.APPLICATION_JSON)
-  public Response getProducts(@PathParam("productId") String productId) {
+  public Response getProductById(@PathParam("productId") String productId) {
     Product product = productService.getProductById(productId);
-    if (product == null) {
-      return Response.status(Response.Status.NOT_FOUND)
-          .entity(
-              new ErrorResponse(
-                  "NOT_FOUND", "Le produit avec l'ID '" + productId + "' n'existe pas"))
-          .build();
-    }
-    Seller seller = productService.getSeller(product.getSellerId());
-
+    Seller seller = productService.getSellerById(product.getSellerId());
     return Response.ok(ProductMapper.toDto(product, seller)).build();
   }
 
@@ -103,12 +112,25 @@ public class ProductResource {
     if (sellerId == null || sellerId.isBlank()) {
       throw new MissingParameterException("L'en-tête X-Seller-Id est requis");
     }
-
     if (requestDto == null || requestDto.username() == null || requestDto.username().isBlank()) {
       throw new MissingParameterException("Le username est requis");
     }
 
     productService.sellProduct(productId, sellerId, requestDto.username());
     return Response.ok().build();
+  }
+
+  private OfferStatDto calculateOfferStatistics(Product product) {
+    List<Offer> offers = product.getOffers();
+    if (offers.isEmpty()) {
+      return null;
+    }
+    int count = offers.size();
+    double sum = offers.stream().mapToDouble(Offer::getAmount).sum();
+    double avgAmount =
+        BigDecimal.valueOf(sum)
+            .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
+            .doubleValue();
+    return new OfferStatDto(avgAmount, 0.0, 0.0, null, count);
   }
 }
