@@ -92,7 +92,7 @@ public class ProductService {
 
   private ProductCategory parseCategory(String category) {
     if (category == null || category.trim().isEmpty()) {
-      throw new MissingParameterException("La catégorie est requise");
+      throw new InvalidParameterException("La catégorie est requise");
     }
     try {
       return ProductCategory.valueOf(category.toUpperCase());
