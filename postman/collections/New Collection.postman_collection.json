@@ -1,61 +1,396 @@
 {
   "info": {
-    "_postman_id": "894a9700-cd59-4107-b8f7-9a7a358b5a4b",
-    "name": "tp3 test",
+    "_postman_id": "b642967f-8972-46ff-a0b6-7b304dd3cc51",
+    "name": "tp3 test postman",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "New Request",
-      "id": "504b48e5-e0ef-47ae-a0b7-4d5ed2a318a3",
+      "name": "CRÉER UN VENDEUR",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "c2157c47-02d8-4873-987f-d948b1358260",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "09ffabc1-9c1e-4777-a7c3-971d0c1db376",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const location = pm.response.headers.get(\"Location\");",
+              "const sellerId = location.split(\"/\").pop();",
+              "pm.environment.set(\"sellerId\", sellerId);",
+              "console.log(\"Seller ID: \" + sellerId);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "68dab087-3b41-403b-917d-7748b0de0694",
       "request": {
-        "method": "GET",
-        "header": [],
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "d23a5452-3358-4c88-b5b3-dc086e4b4e09"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"trap papa\",\n    \"bio\": \"bombo seller\",\n    \"birthdate\": \"1990-01-15\",\n    \"email\": \"bombo@example.com\",\n    \"phoneNumber\": \"14181234567\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/sellers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sellers"
+          ]
         }
       },
       "response": []
     },
     {
       "name": "CRÉER UN PRODUIT",
-      "id": "cbcf34b4-259d-47f0-b537-cf97b6afe957",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "cd71ffa3-16b6-47ea-a921-7e1efc2eb8c7",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "0ea12e8c-383b-459c-bca1-62c7906f04e6",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const location = pm.response.headers.get(\"Location\");",
+              "const productId = location.split(\"/\").pop();",
+              "pm.environment.set(\"productId\", productId);",
+              "console.log(\"Product ID: \" + productId);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "b6d36e8f-f27e-429d-abc3-0327dafa2603",
       "request": {
-        "method": "GET",
-        "header": [],
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "304bcfac-81db-4cb3-8bb3-94b40659c54d"
+          },
+          {
+            "key": "X-Seller-Id",
+            "value": "{{sellerId}}",
+            "type": "text",
+            "uuid": "08d8a79f-d7e7-4011-8072-d7af32e7cf69"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"Pink Brush\",\n    \"description\": \"A damn shit beautiful pink brush\",\n    \"suggestedPrice\": 15.00,\n    \"category\": \"beauty\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products"
+          ]
         }
       },
       "response": []
     },
     {
       "name": "CRÉER UNE OFFRE (Alice)",
-      "id": "59ae77dc-74c3-4c10-8961-5abd694aa074",
+      "id": "195a4275-9879-4aca-9d15-15e6701e4ee7",
       "request": {
-        "method": "GET",
-        "header": [],
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "4e6f196c-4366-476a-930a-bb70d2ba1624"
+          },
+          {
+            "key": "X-Buyer-Username",
+            "value": "roland11",
+            "type": "text",
+            "uuid": "2a358082-a0aa-4ba4-94de-a0777868a68d"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"amount\": 35.00,\n    \"message\": \"I am very interested in this product and would like to purchase it as soon as possible. This is a serious offer and I can pay immediately.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
-          "raw": ""
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "CRÉER UNE OFFRE (Bob)",
-      "id": "6009933c-92c6-42a5-9561-b3ff59997b09",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/products/{{productId}}/offers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}",
+            "offers"
+          ]
         }
       },
       "response": []
     },
     {
       "name": "VÉRIFIER LE PRODUIT AVANT VENTE",
-      "id": "ab73c43b-0868-4aed-ba69-d1f903c5d830",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "1fff6da9-dca1-4b03-9d2e-3f6f38f5d02c",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "21bcfa5a-ba7e-497a-a92f-c85296c70c4e",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Product has saleStatus field\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"saleStatus\");",
+              "});",
+              "",
+              "pm.test(\"Sale status is ONGOING\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.saleStatus).to.eql(\"ongoing\");",
+              "});",
+              "",
+              "pm.test(\"selectedOffer is null\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.selectedOffer).to.be.null;",
+              "});",
+              "",
+              "console.log(\"✅ Product status BEFORE sale:\", JSON.stringify(pm.response.json(), null, 2));"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "43a3fb92-7bd8-41b6-81b2-55fb54142c70",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/{{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "VENDRE LE PRODUIT À ALICE",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "c5834899-7fcb-4801-a314-6c1dd4dd5b80",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "852f66da-5aa6-4be4-b5f4-ed77288ca667",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "console.log(\"✅ Product SOLD to alice123!\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "d7ce0e10-36f4-4860-bd6e-e33b7f8d1686",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "uuid": "49fef8c5-3af2-4543-b9cd-de806160ea77"
+          },
+          {
+            "key": "X-Seller-Id",
+            "value": "{{sellerId}}",
+            "type": "text",
+            "uuid": "07dc553d-3bac-4f7a-a8eb-e1218d1bfbb4"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\": \"roland11\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/{{productId}}/sell",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}",
+            "sell"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "verification apres vente",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "b8861166-cebb-4a69-8855-2201095b008e",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "id": "7d3e28d8-90b6-4fc4-b040-e865e6c4d690",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Sale status is SOLD\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.saleStatus).to.eql(\"sold\");",
+              "});",
+              "",
+              "pm.test(\"selectedOffer is NOT null\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.selectedOffer).to.not.be.null;",
+              "});",
+              "",
+              "pm.test(\"selectedOffer has correct data\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.selectedOffer.username).to.eql(\"alice123\");",
+              "    pm.expect(jsonData.selectedOffer.amount).to.eql(35.00);",
+              "});",
+              "",
+              "console.log(\"✅ Product status AFTER sale:\", JSON.stringify(pm.response.json(), null, 2));"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "24a0560f-0b1b-4b7a-832b-56e055e3e508",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/products/{{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "offre de bob",
+      "id": "aca3d4f4-be62-4aff-9252-06e94693c5fb",
       "request": {
         "method": "GET",
         "header": [],
