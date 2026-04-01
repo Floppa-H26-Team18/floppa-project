@@ -4,7 +4,6 @@ import java.util.List;
 
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
-import ca.ulaval.glo2003.domain.exception.MissingParameterException;
 import ca.ulaval.glo2003.domain.exception.NotPermittedException;
 import ca.ulaval.glo2003.domain.model.Offer;
 import ca.ulaval.glo2003.domain.model.Product;

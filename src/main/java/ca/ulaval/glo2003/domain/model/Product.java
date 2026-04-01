@@ -90,7 +90,7 @@ public class Product {
   }
 
   private void validatePrice(Double price) {
-    if (price == null|| price < MINIMUM_PRICE) {
+    if (price == null || price < MINIMUM_PRICE) {
       throw new InvalidParameterException(
           "Le prix suggéré doit être d'au moins " + MINIMUM_PRICE + "$");
     }

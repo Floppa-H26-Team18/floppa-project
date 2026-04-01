@@ -11,4 +11,5 @@ public record OffersStatDto(
     Double minAmount,
     Double maxAmount,
     List<OfferDto> items,
-    int count) implements OfferStatDto{}
+    int count)
+    implements OfferStatDto {}
