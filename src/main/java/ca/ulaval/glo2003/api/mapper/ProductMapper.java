@@ -57,22 +57,22 @@ public final class ProductMapper {
                 product.getAverageOfferAmount(),
                 product.getMinAmount(),
                 product.getMaxAmount(),
-                product.getOffer().stream().map(OfferMapper::toDto).collect(Collectors.toList()),
-                product.getOffer().size()),
+                product.getOffers().stream().map(OfferMapper::toDto).collect(Collectors.toList()),
+                product.getOffers().size()),
             null);
     return dto;
   }
 
   public static ProductDto toDto(Product product, Seller seller) {
     OfferStatFullDto offers = null;
-    if (product.getOffer() != null && !product.getOffer().isEmpty()) {
+    if (product.getOffers() != null && !product.getOffers().isEmpty()) {
       offers =
           new OfferStatFullDto(
               product.getAverageOfferAmount(),
               product.getMinAmount(),
               product.getMaxAmount(),
-              product.getOffer().stream().map(OfferMapper::toDto).collect(Collectors.toList()),
-              product.getOffer().size());
+              product.getOffers().stream().map(OfferMapper::toDto).collect(Collectors.toList()),
+              product.getOffers().size());
     } else {
       offers = new OfferStatFullDto(null, null, null, new ArrayList<>(), 0);
     }
@@ -104,10 +104,10 @@ public final class ProductMapper {
 
   public static ProductDto toDto1(Product product, Seller seller) {
     OffersStatDto offers = null;
-    if (product.getOffer() != null && !product.getOffer().isEmpty()) {
+    if (product.getOffers() != null && !product.getOffers().isEmpty()) {
       offers =
           new OffersStatDto(
-              product.getAverageOfferAmount(), null, null, null, product.getOffer().size());
+              product.getAverageOfferAmount(), null, null, null, product.getOffers().size());
     } else {
       offers = new OffersStatDto(null, null, null, null, 0);
     }

@@ -18,6 +18,7 @@ public class ProductDocument {
   public String sellerId;
   public String saleStatus;
   public List<OfferDocument> offers = new ArrayList<>();
+  public List<ReviewerProductDocument> reviewers = new ArrayList<>();
   public OfferDocument selectedOffer;
 
   public ProductDocument() {}

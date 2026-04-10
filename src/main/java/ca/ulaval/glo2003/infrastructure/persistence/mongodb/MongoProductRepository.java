@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 
 import ca.ulaval.glo2003.domain.model.Product;
 import ca.ulaval.glo2003.domain.model.ProductFilters;
+import ca.ulaval.glo2003.domain.model.ReviewerProduct;
 import ca.ulaval.glo2003.domain.repository.ProductRepository;
 import ca.ulaval.glo2003.infrastructure.config.MongoConfig;
 import ca.ulaval.glo2003.infrastructure.persistence.mongodb.document.ProductDocument;
@@ -67,6 +68,11 @@ public class MongoProductRepository implements ProductRepository {
     }
 
     return query.stream().map(ProductDocumentMapper::toDomain).collect(Collectors.toList());
+  }
+
+  @Override
+  public void saveReviewerProduct(ReviewerProduct reviewer) {
+
   }
 
   @Override
