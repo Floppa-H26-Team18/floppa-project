@@ -1,9 +1,9 @@
 package ca.ulaval.glo2003.application.service;
 
+import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
 import ca.ulaval.glo2003.domain.model.Sale;
 import ca.ulaval.glo2003.domain.repository.SaleRepository;
 import ca.ulaval.glo2003.domain.repository.SellerRepository;
-import jakarta.ws.rs.NotFoundException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -18,17 +18,15 @@ public class SaleService {
     }
 
     public List<Sale> getSalesBySellerId(String sellerId) {
-
         if (!sellerRepository.existSeller(sellerId)) {
-            throw new NotFoundException("Vendeur non trouvé: " + sellerId);
+            throw new ItemNotFoundException("Vendeur non trouvé: " + sellerId);
         }
         return saleRepository.findBySellerId(sellerId);
     }
 
     public void addSale(String sellerId, String productId, Double price) {
-
         if (!sellerRepository.existSeller(sellerId)) {
-            throw new NotFoundException("Vendeur non trouvé: " + sellerId);
+            throw new ItemNotFoundException("Vendeur non trouvé: " + sellerId);
         }
 
         Sale sale = new Sale(productId, price, LocalDate.now(), sellerId);

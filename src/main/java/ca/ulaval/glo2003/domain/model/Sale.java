@@ -18,6 +18,10 @@ public class Sale {
         this.sellerId = sellerId;
     }
 
+    public void setId(String id) {
+        this.id = id;
+    }
+
     public String getId() { return id; }
     public String getProductId() { return productId; }
     public Double getPrice() { return price; }
