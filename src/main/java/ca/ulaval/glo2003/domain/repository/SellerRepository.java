@@ -1,8 +1,12 @@
 package ca.ulaval.glo2003.domain.repository;
 
+import ca.ulaval.glo2003.domain.model.ReviewerSeller;
 import ca.ulaval.glo2003.domain.model.Seller;
 
+import java.util.List;
+
 public interface SellerRepository {
+
   void clear();
 
   void save(Seller seller);
@@ -10,4 +14,8 @@ public interface SellerRepository {
   boolean existSeller(String idSeller);
 
   Seller findSellerById(String idSeller);
+
+  void saveReviewerSeller(ReviewerSeller reviewer);
+
+  List<ReviewerSeller> findReviewsBySellerId(String sellerId);
 }
