@@ -16,6 +16,7 @@ import ca.ulaval.glo2003.api.exception.mapper.InvalidParameterExceptionMapper;
 import ca.ulaval.glo2003.api.exception.mapper.ItemNotFoundExceptionMapper;
 import ca.ulaval.glo2003.api.exception.mapper.MissingParameterExceptionMapper;
 import ca.ulaval.glo2003.application.service.SellerService;
+import ca.ulaval.glo2003.application.service.ReviewerService;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
 import ca.ulaval.glo2003.domain.exception.MissingParameterException;
@@ -29,6 +30,7 @@ import jakarta.ws.rs.core.Response;
 public class SellerResourceIntegrationTest extends JerseyTest {
 
   private SellerService sellerService;
+  private ReviewerService reviewerService;
 
   private static final String VALID_NAME = "John Doe";
   private static final String VALID_EMAIL = "john.doe@gmail.com";
@@ -41,16 +43,18 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   @Override
   protected Application configure() {
     sellerService = mock(SellerService.class);
+    reviewerService = mock(ReviewerService.class);
+
     return new ResourceConfig()
-        .register(new SellerResource(sellerService))
-        .register(MissingParameterExceptionMapper.class)
-        .register(InvalidParameterExceptionMapper.class)
-        .register(ItemNotFoundExceptionMapper.class);
+            .register(new SellerResource(sellerService, reviewerService))
+            .register(MissingParameterExceptionMapper.class)
+            .register(InvalidParameterExceptionMapper.class)
+            .register(ItemNotFoundExceptionMapper.class);
   }
 
   @BeforeEach
   void setUpMocks() {
-    reset(sellerService);
+    reset(sellerService, reviewerService);
   }
 
   @Test
@@ -59,7 +63,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
     when(sellerService.createSeller(any(Seller.class))).thenReturn(SELLER_ID);
 
     Response response =
-        target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
+            target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
 
     assertEquals(201, response.getStatus());
     String location = response.getHeaderString("Location");
@@ -71,10 +75,10 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   void givenMissingName_whenCreateSeller_thenReturns400() {
     SellerDto request = new SellerDto(null, VALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
     when(sellerService.createSeller(any(Seller.class)))
-        .thenThrow(new MissingParameterException("Le paramètre 'name' est obligatoire"));
+            .thenThrow(new MissingParameterException("Le paramètre 'name' est obligatoire"));
 
     Response response =
-        target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
+            target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
 
     assertEquals(400, response.getStatus());
     assertTrue(response.readEntity(String.class).contains("MISSING_PARAMETER"));
@@ -83,14 +87,14 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   @Test
   void givenInvalidEmail_whenCreateSeller_thenReturns400() {
     SellerDto request =
-        new SellerDto(VALID_NAME, INVALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
+            new SellerDto(VALID_NAME, INVALID_EMAIL, VALID_PHONE, VALID_BIO, VALID_BIRTHDATE);
     when(sellerService.createSeller(any(Seller.class)))
-        .thenThrow(
-            new InvalidParameterException(
-                "Le paramètre 'email' doit être une adresse courriel valide"));
+            .thenThrow(
+                    new InvalidParameterException(
+                            "Le paramètre 'email' doit être une adresse courriel valide"));
 
     Response response =
-        target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
+            target("/sellers").request().post(Entity.entity(request, MediaType.APPLICATION_JSON));
 
     assertEquals(400, response.getStatus());
     assertTrue(response.readEntity(String.class).contains("INVALID_PARAMETER"));
@@ -100,7 +104,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   void givenNonExistingSeller_whenGetSeller_thenReturns404() {
     String unknownId = "unknown-id";
     when(sellerService.getSeller(unknownId))
-        .thenThrow(new ItemNotFoundException("Le vendeur n'existe pas"));
+            .thenThrow(new ItemNotFoundException("Le vendeur n'existe pas"));
 
     Response response = target("/sellers/" + unknownId).request().get();
 
