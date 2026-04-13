@@ -2,6 +2,7 @@ package ca.ulaval.glo2003.infrastructure.config;
 
 import ca.ulaval.glo2003.application.service.OfferService;
 import ca.ulaval.glo2003.application.service.ProductService;
+import ca.ulaval.glo2003.application.service.ReviewerService;
 import ca.ulaval.glo2003.application.service.SellerService;
 import ca.ulaval.glo2003.domain.repository.ProductRepository;
 import ca.ulaval.glo2003.domain.repository.SellerRepository;
@@ -19,6 +20,7 @@ public class AppContext {
   public final SellerService sellerService;
   public final ProductService productService;
   public final OfferService offerService;
+  public final ReviewerService reviewerService;
 
   public static void initialize() {
     instance = new AppContext();
@@ -30,6 +32,7 @@ public class AppContext {
 
   private AppContext() {
     String persistence = System.getProperty("persistence", "inmemory");
+  //  persistence = "mongo";
 
     if (persistence.equals("mongo")) {
       this.sellerRepository = new MongoSellerRepository();
@@ -42,5 +45,6 @@ public class AppContext {
     this.sellerService = new SellerService(sellerRepository);
     this.productService = new ProductService(productRepository, sellerRepository);
     this.offerService = new OfferService(productRepository);
+    this.reviewerService = new ReviewerService(productRepository,sellerRepository);
   }
 }

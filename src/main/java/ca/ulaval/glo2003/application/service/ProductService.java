@@ -5,11 +5,7 @@ import java.util.List;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
 import ca.ulaval.glo2003.domain.exception.NotPermittedException;
-import ca.ulaval.glo2003.domain.model.Offer;
-import ca.ulaval.glo2003.domain.model.Product;
-import ca.ulaval.glo2003.domain.model.ProductCategory;
-import ca.ulaval.glo2003.domain.model.ProductFilters;
-import ca.ulaval.glo2003.domain.model.Seller;
+import ca.ulaval.glo2003.domain.model.*;
 import ca.ulaval.glo2003.domain.repository.ProductRepository;
 import ca.ulaval.glo2003.domain.repository.SellerRepository;
 
@@ -42,6 +38,8 @@ public class ProductService {
 
     return product.getId();
   }
+
+
 
   public void sellProduct(String productId, String sellerId, String buyerUsername) {
     sellerRepository.findSellerById(sellerId);

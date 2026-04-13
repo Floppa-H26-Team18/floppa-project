@@ -21,6 +21,7 @@ public class Product {
   private final LocalDateTime createdAt;
   private final String sellerId;
   private List<Offer> offers = new ArrayList<>();
+  private List<ReviewerProduct> reviewers;
   private SaleStatus saleStatus;
   private Offer selectedOffer;
 
@@ -64,6 +65,7 @@ public class Product {
     this.createdAt = createdAt;
     this.saleStatus = saleStatus;
     this.offers = new ArrayList<>();
+    this.reviewers = new ArrayList<>();
     this.selectedOffer = null;
   }
 
@@ -160,11 +162,13 @@ public class Product {
   public List<Offer> getOffers() {
     return offers;
   }
+  public  List<ReviewerProduct> getReviewers(){return reviewers;}
 
   public Double getAverageOfferAmount() {
     if (offers == null || offers.isEmpty()) return null;
     return offers.stream().mapToDouble(Offer::getAmount).average().orElse(0.0);
   }
+
 
   public Double getMinAmount() {
     if (offers == null || offers.isEmpty()) return null;
@@ -176,15 +180,14 @@ public class Product {
     return offers.stream().mapToDouble(Offer::getAmount).max().orElse(0.0);
   }
 
-  public List<Offer> getOffer() {
-    return offers;
-  }
-
   public boolean hasOfferFromBuyer(String buyerUsername) {
     return this.offers.stream().anyMatch(offer -> offer.getBuyerUsername().equals(buyerUsername));
   }
 
   public void addOffer(Offer offer) {
     this.offers.add(offer);
+  }
+  public void addReviewer(ReviewerProduct reviewer){
+    this.reviewers.add(reviewer);
   }
 }

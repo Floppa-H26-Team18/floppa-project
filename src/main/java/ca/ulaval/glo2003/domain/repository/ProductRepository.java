@@ -4,13 +4,16 @@ import java.util.List;
 
 import ca.ulaval.glo2003.domain.model.Product;
 import ca.ulaval.glo2003.domain.model.ProductFilters;
+import ca.ulaval.glo2003.domain.model.ReviewerProduct;
 
 public interface ProductRepository {
-  void save(Product product);
+    void save(Product product);
 
-  void clear();
+    void clear();
 
-  Product findById(String id);
+    Product findById(String id);
 
-  List<Product> findAll(ProductFilters filters);
+    List<Product> findAll(ProductFilters filters);
+
+    void saveReviewerProduct(ReviewerProduct reviewer);
 }

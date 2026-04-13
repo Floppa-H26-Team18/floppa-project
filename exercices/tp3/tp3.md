@@ -48,23 +48,172 @@ Oui. Avant les tests, on ne découvrait les bugs qu'en testant manuellement ou q
 
 ### Déclaration d'utilisation de l'IA
 
-Dans le cadre de ce travail pratique, nous avons eu recours à l’outil d’intelligence artificielle (ChatGPT) afin de nous assister dans le développement de certaines fonctionnalités. L’utilisation de l’IA a porté sur différents aspects tel que la compréhension de l’implémentation de certains tests. Pour chacune de ces fonctionnalités, l’IA a été utilisée à la compréhension de certains concepts. Les solutions proposées ont été analysées, adaptées et intégrées de manière à répondre aux exigences du travail pratique.
+Dans le cadre de ce TP3, nous avons utilisé l’outil d’intelligence artificielle (ChatGPT) pour nous accompagner dans la réalisation de certaines fonctionnalités ; entre autres le statut de vente, vente d’un produit, ainsi que pour mieux comprendre l’implémentation des tests unitaires/ intégrations. Elle a servi principalement à clarifier certains concepts ainsi que pour le débogage. Les propositions fournies ont été examinées, ajustées et intégrées en respectant les exigences du cours.
+
+---
+## Stories
+
+---
+
+### Story 1 — Avis sur les produits et les vendeurs
+
+**En tant qu'** acheteur, je peux donner mon avis sur un produit et un vendeur afin d'aider les autres utilisateurs à faire un choix éclairé.
+
+**Critères de succès :**
+- Un utilisateur peut donner une note à un produit
+- Un utilisateur peut donner une note à un vendeur
+- Un utilisateur peut ajouter un commentaire
+- Les avis sont visibles pour les autres utilisateurs
+- La note moyenne d'un produit est affichée
+- La note moyenne d'un vendeur est affichée
+
+**Requête**
+
+Routes :
+- `POST /products/{productId}/reviews`
+- `POST /sellers/{sellerId}/reviews`
+- `GET /products/{productId}/reviews`
+- `GET /sellers/{sellerId}/reviews`
+
+Body (requête POST) :
+```json
+{
+  "rating": 4,
+  "comment": "Très bon produit"
+}
+```
+
+Réponse :
+```json
+{
+  "reviews": [
+    {
+      "rating": 4,
+      "comment": "Très bon produit"
+    }
+  ],
+  "averageRating": 4.0
+}
+```
+
+---
+
+### Story 2 — Liste des favoris
+
+**En tant qu'** acheteur, je peux enregistrer des produits dans mes favoris afin de les retrouver facilement plus tard.
+
+**Critères de succès :**
+- Un utilisateur peut ajouter un produit à ses favoris
+- Un utilisateur peut retirer un produit de ses favoris
+- Un utilisateur peut consulter sa liste de favoris
+- Un produit ne peut apparaître qu'une seule fois dans la liste
+
+**Requête**
+
+Routes :
+- `POST /favorites/{productId}`
+- `DELETE /favorites/{productId}`
+- `GET /favorites`
+
+Réponse :
+```json
+{
+  "favorites": [
+    {
+      "productId": "123",
+      "name": "Produit X"
+    }
+  ]
+}
+```
+
+---
+
+### Story 3 — Historique des ventes
+
+**En tant que** vendeur, je peux consulter mes ventes afin d'analyser mes performances.
+
+**Critères de succès :**
+- Le vendeur peut voir la liste de ses ventes
+- Chaque vente contient le produit, le prix et la date
+- Les ventes affichées correspondent uniquement à ce vendeur
+- Les nouvelles ventes apparaissent dans la liste
+
+**Requête**
+
+Routes :
+- `GET /sellers/{sellerId}/sales`
+
+Réponse :
+```json
+{
+  "sales": [
+    {
+      "productId": "123",
+      "price": 100,
+      "date": "2026-03-30"
+    }
+  ]
+}
+```
+
+---
+
+### Story 4 — Notification de baisse de prix
+
+**En tant qu'** acheteur, je peux être informé lorsqu'un produit devient moins cher afin de profiter des meilleures offres.
+
+**Critères de succès :**
+- Un utilisateur peut suivre un produit
+- Une notification est envoyée lorsqu'un prix plus bas apparaît
+- La notification contient le produit et le nouveau prix
+- Aucune notification n'est envoyée si le prix ne diminue pas
+
+**Requête**
+
+Routes :
+- `POST /products/{productId}/follow`
+- `GET /notifications`
+
+Réponse :
+```json
+{
+  "notifications": [
+    {
+      "productId": "123",
+      "oldPrice": 120,
+      "newPrice": 100
+    }
+  ]
+}
+```
 
 ---
 
 ### Images
+![Arbre de commits](./images/tp3-commit-tree.png)
 
-- ![Feature vendre un produit](./images/tp3-issue-1.png)
+![Diagramme d'architecture](./images/tp3-diagramme_d_architecture.png)
 
-- ![Feature statut de vente](./images/tp3-issue-2.png)
+![Issue feature-vendre-un-produit](./images/tp3-issue-1.png)
 
-- ![Feature offre sélectionnée](./images/tp3-issue-3.png)
+![Issue feature-offre-sélectionnée](./images/tp3-issue-2.png)
 
-- ![Pull request 1 – partie 1](./images/tp3-pr-1-partie1.png)
+![Issue feature-statut-de-vente](./images/tp3-issue-3.png)
 
-- ![Pull request 1 – partie 2](./images/tp3-pr-1-partie2.png)
+![Milestone TP3](./images/tp3-milestone.png)
 
-- ![Pull request 2](./images/tp2-pr-2.png)
+![PR Feature vendre un produit - partie 1](./images/tp3-pr-1-partie1.png)
+
+![PR Feature vendre un produit - partie 2](./images/tp3-pr-1-partie2.png)
+
+![PR Feature offre sélectionnée](./images/tp3-pr-2.png)
+
+![PR Requis architecturaux - partie 1](./images/tp3-pr-3-partie1.png)
+
+![PR Requis architecturaux - partie 2](./images/tp3-pr-3-partie2.png)
+
+![Project board Floppa](./images/tp3-project.png)
 
 - ![Vue générale du projet TP3](./images/tp3-project.png)
 
