@@ -39,8 +39,6 @@ public class ProductService {
     return product.getId();
   }
 
-
-
   public void sellProduct(String productId, String sellerId, String buyerUsername) {
     sellerRepository.findSellerById(sellerId);
 

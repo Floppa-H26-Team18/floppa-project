@@ -5,22 +5,17 @@ import ca.ulaval.glo2003.infrastructure.persistence.mongodb.document.ReviewerSel
 
 public class ReviewerSellerDocumentMapper {
 
-    public static ReviewerSellerDocument toDocument(ReviewerSeller reviewer) {
-        return new ReviewerSellerDocument(
-                reviewer.getId(),
-                reviewer.getSellerId(),
-                reviewer.getRating(),
-                reviewer.getComment(),
-                reviewer.getReviewer()
-        );
-    }
+  public static ReviewerSellerDocument toDocument(ReviewerSeller reviewer) {
+    return new ReviewerSellerDocument(
+        reviewer.getId(),
+        reviewer.getSellerId(),
+        reviewer.getRating(),
+        reviewer.getComment(),
+        reviewer.getReviewer());
+  }
 
-    public static ReviewerSeller toDomain(ReviewerSellerDocument doc) {
-        return new ReviewerSeller(
-                doc.getRating(),
-                doc.getComment(),
-                doc.getReviewer(),
-                doc.getSellerId()
-        );
-    }
+  public static ReviewerSeller toDomain(ReviewerSellerDocument doc) {
+    return new ReviewerSeller(
+        doc.getRating(), doc.getComment(), doc.getReviewer(), doc.getSellerId());
+  }
 }

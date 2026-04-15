@@ -162,13 +162,15 @@ public class Product {
   public List<Offer> getOffers() {
     return offers;
   }
-  public  List<ReviewerProduct> getReviewers(){return reviewers;}
+
+  public List<ReviewerProduct> getReviewers() {
+    return reviewers;
+  }
 
   public Double getAverageOfferAmount() {
     if (offers == null || offers.isEmpty()) return null;
     return offers.stream().mapToDouble(Offer::getAmount).average().orElse(0.0);
   }
-
 
   public Double getMinAmount() {
     if (offers == null || offers.isEmpty()) return null;
@@ -187,7 +189,8 @@ public class Product {
   public void addOffer(Offer offer) {
     this.offers.add(offer);
   }
-  public void addReviewer(ReviewerProduct reviewer){
+
+  public void addReviewer(ReviewerProduct reviewer) {
     this.reviewers.add(reviewer);
   }
 }
