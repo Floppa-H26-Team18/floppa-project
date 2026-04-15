@@ -1,13 +1,13 @@
 package ca.ulaval.glo2003.infrastructure.persistence.memory;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
-import ca.ulaval.glo2003.domain.model.ReviewerSeller;
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
+import ca.ulaval.glo2003.domain.model.ReviewerSeller;
 import ca.ulaval.glo2003.domain.model.Seller;
 import ca.ulaval.glo2003.domain.repository.SellerRepository;
 
@@ -41,7 +41,7 @@ public class InMemorySellerRepository implements SellerRepository {
     Seller seller = sellers.get(idSeller);
     if (seller == null) {
       throw new ItemNotFoundException(
-              String.format("Le vendeur avec l'ID '%s' n'existe pas", idSeller));
+          String.format("Le vendeur avec l'ID '%s' n'existe pas", idSeller));
     }
     return seller;
   }
@@ -54,7 +54,7 @@ public class InMemorySellerRepository implements SellerRepository {
   @Override
   public List<ReviewerSeller> findReviewsBySellerId(String sellerId) {
     return reviews.stream()
-            .filter(r -> r.getSellerId().equals(sellerId))
-            .collect(Collectors.toList());
+        .filter(r -> r.getSellerId().equals(sellerId))
+        .collect(Collectors.toList());
   }
 }

@@ -71,9 +71,7 @@ public class MongoProductRepository implements ProductRepository {
   }
 
   @Override
-  public void saveReviewerProduct(ReviewerProduct reviewer) {
-
-  }
+  public void saveReviewerProduct(ReviewerProduct reviewer) {}
 
   @Override
   public void clear() {

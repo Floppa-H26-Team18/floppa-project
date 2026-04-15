@@ -7,12 +7,11 @@ import dev.morphia.annotations.Id;
 
 @Entity("sales")
 public class SaleDocument {
-    @Id
-    public String id;
-    public String productId;
-    public double price;
-    public LocalDate date;
-    public String sellerId;
+  @Id public String id;
+  public String productId;
+  public double price;
+  public LocalDate date;
+  public String sellerId;
 
-    public SaleDocument() {}
+  public SaleDocument() {}
 }

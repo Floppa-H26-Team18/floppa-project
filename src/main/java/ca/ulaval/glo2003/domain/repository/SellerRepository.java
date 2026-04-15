@@ -1,9 +1,9 @@
 package ca.ulaval.glo2003.domain.repository;
 
+import java.util.List;
+
 import ca.ulaval.glo2003.domain.model.ReviewerSeller;
 import ca.ulaval.glo2003.domain.model.Seller;
-
-import java.util.List;
 
 public interface SellerRepository {
 

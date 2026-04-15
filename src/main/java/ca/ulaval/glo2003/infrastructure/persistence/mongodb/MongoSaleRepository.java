@@ -14,36 +14,34 @@ import dev.morphia.query.filters.Filters;
 
 public class MongoSaleRepository implements SaleRepository {
 
-    private final Datastore datastore;
+  private final Datastore datastore;
 
-    public MongoSaleRepository() {
-        this.datastore = MongoConfig.getDatastore();
-    }
+  public MongoSaleRepository() {
+    this.datastore = MongoConfig.getDatastore();
+  }
 
-    public MongoSaleRepository(String connectionString, String databaseName) {
-        this.datastore = MongoConfig.createDatastore(connectionString, databaseName);
-    }
+  public MongoSaleRepository(String connectionString, String databaseName) {
+    this.datastore = MongoConfig.createDatastore(connectionString, databaseName);
+  }
 
-    public MongoSaleRepository(Datastore datastore) {
-        this.datastore = datastore;
-    }
+  public MongoSaleRepository(Datastore datastore) {
+    this.datastore = datastore;
+  }
 
-    @Override
-    public void save(Sale sale) {
-        datastore.save(SaleDocumentMapper.toDocument(sale));
-    }
+  @Override
+  public void save(Sale sale) {
+    datastore.save(SaleDocumentMapper.toDocument(sale));
+  }
 
-    @Override
-    public List<Sale> findBySellerId(String sellerId) {
-        return datastore.find(SaleDocument.class)
-                .filter(Filters.eq("sellerId", sellerId))
-                .stream()
-                .map(SaleDocumentMapper::toDomain)
-                .collect(Collectors.toList());
-    }
+  @Override
+  public List<Sale> findBySellerId(String sellerId) {
+    return datastore.find(SaleDocument.class).filter(Filters.eq("sellerId", sellerId)).stream()
+        .map(SaleDocumentMapper::toDomain)
+        .collect(Collectors.toList());
+  }
 
-    @Override
-    public void clear() {
-        datastore.find(SaleDocument.class).delete(new dev.morphia.DeleteOptions().multi(true));
-    }
+  @Override
+  public void clear() {
+    datastore.find(SaleDocument.class).delete(new dev.morphia.DeleteOptions().multi(true));
+  }
 }
