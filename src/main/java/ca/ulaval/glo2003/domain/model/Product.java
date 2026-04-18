@@ -21,7 +21,7 @@ public class Product {
   private final LocalDateTime createdAt;
   private final String sellerId;
   private List<Offer> offers = new ArrayList<>();
-  private List<ReviewerProduct> reviewers;
+  private List<ReviewerProduct> reviewers = new ArrayList<>();
   private SaleStatus saleStatus;
   private Offer selectedOffer;
 

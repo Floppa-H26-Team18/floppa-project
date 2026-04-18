@@ -7,7 +7,9 @@ import java.util.stream.Collectors;
 
 import ca.ulaval.glo2003.api.dto.*;
 import ca.ulaval.glo2003.api.mapper.ProductMapper;
+import ca.ulaval.glo2003.api.mapper.ReviewerMapper;
 import ca.ulaval.glo2003.application.service.ProductService;
+import ca.ulaval.glo2003.application.service.ReviewerService;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.MissingParameterException;
 import ca.ulaval.glo2003.domain.model.Offer;
@@ -29,15 +31,22 @@ public class ProductResource {
   private static final String BASE_URL_PRODUCTS = "http://localhost:8080/products/";
 
   private final ProductService productService;
+  private final ReviewerService reviewerService;
 
   public ProductResource() {
     this.productService = AppContext.getInstance().productService;
+    this.reviewerService = AppContext.getInstance().reviewerService;
   }
 
   public ProductResource(ProductService productService) {
     this.productService = productService;
+    this.reviewerService = AppContext.getInstance().reviewerService;
   }
 
+  public ProductResource(ProductService productService, ReviewerService reviewerService) {
+    this.productService = productService;
+    this.reviewerService = reviewerService;
+  }
   @POST
   public Response createProduct(@HeaderParam("X-Seller-Id") String sellerId, ProductDto request) {
 
@@ -95,7 +104,7 @@ public class ProductResource {
   public Response getProductById(@PathParam("productId") String productId) {
     Product product = productService.getProductById(productId);
     Seller seller = productService.getSellerById(product.getSellerId());
-    return Response.ok(ProductMapper.toDto1(product, seller)).build();
+    return Response.ok(ProductMapper.toDtoResponse(product, seller)).build();
   }
 
   @POST
@@ -116,6 +125,28 @@ public class ProductResource {
     productService.sellProduct(productId, sellerId, requestDto.username());
     return Response.ok().build();
   }
+  @POST
+  @Path("/{productId}/reviews")
+  @Consumes(MediaType.APPLICATION_JSON)
+  public Response createReviewer(
+          @PathParam("productId") String productId,
+          @HeaderParam("X-Buyer-Username") String buyerUsername,
+          ReviewerDto request) {
+
+    return Response.ok(
+                    ReviewerMapper.toDto(
+                            reviewerService.createReviewer(
+                                    request.rating(), request.comment(), buyerUsername, productId)))
+            .build();
+  }
+
+  @GET
+  @Path("/{productId}/reviews")
+  public Response getProductReviews(@PathParam("productId") String productId) {
+    ReviewersDto reviewersDto = reviewerService.getProductReviews(productId);
+    return Response.ok(reviewersDto)
+            .build();
+  }
 
   private OffersStatDto calculateOfferStatistics(Product product) {
     List<Offer> offers = product.getOffers();
@@ -131,14 +162,4 @@ public class ProductResource {
     return new OffersStatDto(avgAmount, null, null, null, count);
   }
 
-  private OfferStatFullDto calculateFullOfferStatistics(Product product) {
-    List<Offer> offers = product.getOffers();
-    int count = offers.size();
-    double sum = offers.stream().mapToDouble(Offer::getAmount).sum();
-    double avgAmount =
-        BigDecimal.valueOf(sum)
-            .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
-            .doubleValue();
-    return new OfferStatFullDto(avgAmount, 0.0, 0.0, null, count);
-  }
 }

@@ -4,6 +4,8 @@ import java.util.List;
 
 import ca.ulaval.glo2003.api.dto.ReviewerDto;
 import ca.ulaval.glo2003.api.dto.ReviewersDto;
+import ca.ulaval.glo2003.api.mapper.ReviewerMapper;
+import ca.ulaval.glo2003.domain.model.Product;
 import ca.ulaval.glo2003.domain.model.ReviewerProduct;
 import ca.ulaval.glo2003.domain.model.ReviewerSeller;
 import ca.ulaval.glo2003.domain.repository.ProductRepository;
@@ -64,5 +66,10 @@ public class ReviewerService {
     double average = reviews.stream().mapToInt(ReviewerSeller::getRating).average().orElse(0.0);
 
     return new ReviewersDto(dtos, average);
+  }
+
+  public ReviewersDto getProductReviews(String productId){
+    Product product = productRepository.findById(productId);
+    return ReviewerMapper.toDtos(product.getReviewers());
   }
 }

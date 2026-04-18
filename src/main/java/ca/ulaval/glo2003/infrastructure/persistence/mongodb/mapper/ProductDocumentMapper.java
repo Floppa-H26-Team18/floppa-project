@@ -2,12 +2,10 @@ package ca.ulaval.glo2003.infrastructure.persistence.mongodb.mapper;
 
 import java.util.ArrayList;
 
-import ca.ulaval.glo2003.domain.model.Offer;
-import ca.ulaval.glo2003.domain.model.Product;
-import ca.ulaval.glo2003.domain.model.ProductCategory;
-import ca.ulaval.glo2003.domain.model.SaleStatus;
+import ca.ulaval.glo2003.domain.model.*;
 import ca.ulaval.glo2003.infrastructure.persistence.mongodb.document.OfferDocument;
 import ca.ulaval.glo2003.infrastructure.persistence.mongodb.document.ProductDocument;
+import ca.ulaval.glo2003.infrastructure.persistence.mongodb.document.ReviewerProductDocument;
 
 public class ProductDocumentMapper {
 
@@ -25,6 +23,10 @@ public class ProductDocumentMapper {
     for (Offer offer : product.getOffers()) {
       doc.offers.add(OfferDocumentMapper.toDocument(offer));
     }
+    for (ReviewerProduct ReviewerProduct : product.getReviewers()) {
+      doc.reviewers.add(ReviewerProductDocumentMapper.toDocument(ReviewerProduct));
+    }
+
     if (product.getSelectedOffer() != null) {
       doc.selectedOffer = OfferDocumentMapper.toDocument(product.getSelectedOffer());
     }
@@ -45,6 +47,11 @@ public class ProductDocumentMapper {
     for (OfferDocument offerDoc : doc.offers) {
       product.addOffer(OfferDocumentMapper.toDomain(offerDoc));
     }
+
+    for (ReviewerProductDocument reviewerProductDocument : doc.reviewers) {
+      product.addReviewer(ReviewerProductDocumentMapper.toDomain(reviewerProductDocument));
+    }
+
     if (doc.selectedOffer != null) {
       product.setSelectedOffer(OfferDocumentMapper.toDomain(doc.selectedOffer));
     }

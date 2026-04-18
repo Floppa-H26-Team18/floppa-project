@@ -69,6 +69,7 @@ public class SellerResource {
 
   @POST
   @Path("/{sellerId}/reviews")
+  @Consumes(MediaType.APPLICATION_JSON)
   public Response createSellerReview(
       @PathParam("sellerId") String sellerId,
       @HeaderParam("X-Buyer-Username") String buyerUsername,
@@ -98,8 +99,9 @@ public class SellerResource {
 
   @GET
   @Path("/{sellerId}/reviews")
-  public ReviewersDto getSellerReviews(@PathParam("sellerId") String sellerId) {
-    return reviewerService.getSellerReviews(sellerId);
+  public Response getSellerReviews(@PathParam("sellerId") String sellerId) {
+    return Response.ok(reviewerService.getSellerReviews(sellerId))
+            .build();
   }
 
   @POST
