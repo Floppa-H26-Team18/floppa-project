@@ -47,6 +47,7 @@ public class ProductResource {
     this.productService = productService;
     this.reviewerService = reviewerService;
   }
+
   @POST
   public Response createProduct(@HeaderParam("X-Seller-Id") String sellerId, ProductDto request) {
 
@@ -125,27 +126,27 @@ public class ProductResource {
     productService.sellProduct(productId, sellerId, requestDto.username());
     return Response.ok().build();
   }
+
   @POST
   @Path("/{productId}/reviews")
   @Consumes(MediaType.APPLICATION_JSON)
   public Response createReviewer(
-          @PathParam("productId") String productId,
-          @HeaderParam("X-Buyer-Username") String buyerUsername,
-          ReviewerDto request) {
+      @PathParam("productId") String productId,
+      @HeaderParam("X-Buyer-Username") String buyerUsername,
+      ReviewerDto request) {
 
     return Response.ok(
-                    ReviewerMapper.toDto(
-                            reviewerService.createReviewer(
-                                    request.rating(), request.comment(), buyerUsername, productId)))
-            .build();
+            ReviewerMapper.toDto(
+                reviewerService.createReviewer(
+                    request.rating(), request.comment(), buyerUsername, productId)))
+        .build();
   }
 
   @GET
   @Path("/{productId}/reviews")
   public Response getProductReviews(@PathParam("productId") String productId) {
     ReviewersDto reviewersDto = reviewerService.getProductReviews(productId);
-    return Response.ok(reviewersDto)
-            .build();
+    return Response.ok(reviewersDto).build();
   }
 
   private OffersStatDto calculateOfferStatistics(Product product) {
@@ -161,5 +162,4 @@ public class ProductResource {
             .doubleValue();
     return new OffersStatDto(avgAmount, null, null, null, count);
   }
-
 }

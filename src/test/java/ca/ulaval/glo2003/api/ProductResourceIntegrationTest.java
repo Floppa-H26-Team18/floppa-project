@@ -6,8 +6,6 @@ import static org.mockito.Mockito.*;
 
 import java.util.Collections;
 
-import ca.ulaval.glo2003.application.service.ReviewerService;
-import ca.ulaval.glo2003.infrastructure.config.AppContext;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.BeforeEach;
@@ -20,11 +18,13 @@ import ca.ulaval.glo2003.api.exception.mapper.ItemNotFoundExceptionMapper;
 import ca.ulaval.glo2003.api.exception.mapper.MissingParameterExceptionMapper;
 import ca.ulaval.glo2003.api.exception.mapper.NotPermittedExceptionMapper;
 import ca.ulaval.glo2003.application.service.ProductService;
+import ca.ulaval.glo2003.application.service.ReviewerService;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
 import ca.ulaval.glo2003.domain.exception.MissingParameterException;
 import ca.ulaval.glo2003.domain.exception.NotPermittedException;
 import ca.ulaval.glo2003.domain.model.ProductFilters;
+import ca.ulaval.glo2003.infrastructure.config.AppContext;
 
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;
@@ -48,7 +48,7 @@ public class ProductResourceIntegrationTest extends JerseyTest {
     reviewerService = mock(ReviewerService.class);
     return new ResourceConfig()
         .register(new ProductResource(productService))
-            .register(new ProductResource(productService, reviewerService))
+        .register(new ProductResource(productService, reviewerService))
         .register(MissingParameterExceptionMapper.class)
         .register(InvalidParameterExceptionMapper.class)
         .register(ItemNotFoundExceptionMapper.class)

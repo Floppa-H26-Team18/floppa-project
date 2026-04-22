@@ -16,6 +16,9 @@ public class ReviewerSellerDocumentMapper {
 
   public static ReviewerSeller toDomain(ReviewerSellerDocument document) {
     return new ReviewerSeller(
-            document.getRating(), document.getComment(), document.getReviewer(), document.getSellerId());
+        document.getRating(),
+        document.getComment(),
+        document.getReviewer(),
+        document.getSellerId());
   }
 }

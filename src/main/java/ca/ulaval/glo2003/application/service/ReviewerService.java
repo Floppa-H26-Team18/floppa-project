@@ -68,7 +68,7 @@ public class ReviewerService {
     return new ReviewersDto(dtos, average);
   }
 
-  public ReviewersDto getProductReviews(String productId){
+  public ReviewersDto getProductReviews(String productId) {
     Product product = productRepository.findById(productId);
     return ReviewerMapper.toDtos(product.getReviewers());
   }
