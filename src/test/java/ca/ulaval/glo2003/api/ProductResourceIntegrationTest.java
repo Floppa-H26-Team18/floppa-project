@@ -18,11 +18,13 @@ import ca.ulaval.glo2003.api.exception.mapper.ItemNotFoundExceptionMapper;
 import ca.ulaval.glo2003.api.exception.mapper.MissingParameterExceptionMapper;
 import ca.ulaval.glo2003.api.exception.mapper.NotPermittedExceptionMapper;
 import ca.ulaval.glo2003.application.service.ProductService;
+import ca.ulaval.glo2003.application.service.ReviewerService;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
 import ca.ulaval.glo2003.domain.exception.MissingParameterException;
 import ca.ulaval.glo2003.domain.exception.NotPermittedException;
 import ca.ulaval.glo2003.domain.model.ProductFilters;
+import ca.ulaval.glo2003.infrastructure.config.AppContext;
 
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;
@@ -32,6 +34,7 @@ import jakarta.ws.rs.core.Response;
 public class ProductResourceIntegrationTest extends JerseyTest {
 
   private ProductService productService;
+  private ReviewerService reviewerService;
   private static final String SELLER_ID = "seller-123";
   private static final String PRODUCT_ID = "product-456";
   private static final String BUYER_USERNAME = "buyer-456";
@@ -39,9 +42,13 @@ public class ProductResourceIntegrationTest extends JerseyTest {
 
   @Override
   protected Application configure() {
+    AppContext.initialize();
+    System.setProperty("persistence", "inmemory");
     productService = mock(ProductService.class);
+    reviewerService = mock(ReviewerService.class);
     return new ResourceConfig()
         .register(new ProductResource(productService))
+        .register(new ProductResource(productService, reviewerService))
         .register(MissingParameterExceptionMapper.class)
         .register(InvalidParameterExceptionMapper.class)
         .register(ItemNotFoundExceptionMapper.class)
@@ -51,6 +58,7 @@ public class ProductResourceIntegrationTest extends JerseyTest {
   @BeforeEach
   void setUpMocks() {
     reset(productService);
+    reset(productService, reviewerService);
   }
 
   @Test

@@ -37,8 +37,6 @@ public class AppContext {
 
   private AppContext() {
     String persistence = System.getProperty("persistence", "inmemory");
-    //  persistence = "mongo";
-
     if (persistence.equals("mongo")) {
       this.sellerRepository = new MongoSellerRepository();
       this.productRepository = new MongoProductRepository();

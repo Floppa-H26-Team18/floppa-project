@@ -14,8 +14,11 @@ public class ReviewerSellerDocumentMapper {
         reviewer.getReviewer());
   }
 
-  public static ReviewerSeller toDomain(ReviewerSellerDocument doc) {
+  public static ReviewerSeller toDomain(ReviewerSellerDocument document) {
     return new ReviewerSeller(
-        doc.getRating(), doc.getComment(), doc.getReviewer(), doc.getSellerId());
+        document.getRating(),
+        document.getComment(),
+        document.getReviewer(),
+        document.getSellerId());
   }
 }

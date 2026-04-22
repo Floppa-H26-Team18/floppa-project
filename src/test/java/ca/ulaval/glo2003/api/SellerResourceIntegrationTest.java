@@ -46,6 +46,7 @@ public class SellerResourceIntegrationTest extends JerseyTest {
   @Override
   protected Application configure() {
     AppContext.initialize();
+    System.setProperty("persistence", "inmemory");
     sellerService = mock(SellerService.class);
     saleService = mock(SaleService.class);
 

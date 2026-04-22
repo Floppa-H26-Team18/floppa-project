@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import ca.ulaval.glo2003.api.dto.ReviewerDto;
-import ca.ulaval.glo2003.api.dto.ReviewersDto;
 import ca.ulaval.glo2003.api.dto.SaleListResponseDto;
 import ca.ulaval.glo2003.api.dto.SaleResponseDto;
 import ca.ulaval.glo2003.api.dto.SellerDto;
@@ -69,6 +68,7 @@ public class SellerResource {
 
   @POST
   @Path("/{sellerId}/reviews")
+  @Consumes(MediaType.APPLICATION_JSON)
   public Response createSellerReview(
       @PathParam("sellerId") String sellerId,
       @HeaderParam("X-Buyer-Username") String buyerUsername,
@@ -98,8 +98,8 @@ public class SellerResource {
 
   @GET
   @Path("/{sellerId}/reviews")
-  public ReviewersDto getSellerReviews(@PathParam("sellerId") String sellerId) {
-    return reviewerService.getSellerReviews(sellerId);
+  public Response getSellerReviews(@PathParam("sellerId") String sellerId) {
+    return Response.ok(reviewerService.getSellerReviews(sellerId)).build();
   }
 
   @POST
