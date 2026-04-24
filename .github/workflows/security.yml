@@ -35,5 +35,5 @@ jobs:
         if: always()
         with:
           name: rapport-securite-owasp
-          path: target/
+          path: target/dependency-check-report.html
           retention-days: 30

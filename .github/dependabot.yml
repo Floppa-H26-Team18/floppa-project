@@ -4,6 +4,16 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    target-branch: "main"
+    labels:
+      - "security"
+      - "dependencies"
+
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    target-branch: "dev"
     labels:
       - "security"
       - "dependencies"
