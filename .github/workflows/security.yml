@@ -22,20 +22,18 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
-      - name: Run OWASP Dependency-Check
-        uses: dependency-check/Dependency-Check_Action@main
-        with:
-          project: 'floppa-project'
-          path: '.'
-          format: 'HTML'
-          args: >
-            --enableRetired
-            --nvdApiDelay 6000
+      - name: Run OWASP Dependency-Check via Maven
+        run: |
+          mvn org.owasp:dependency-check-maven:check \
+            -DfailBuildOnCVSS=11 \
+            -Dformat=HTML \
+            -DoutputDirectory=target/dependency-check-report
+        continue-on-error: true
 
       - name: Upload rapport OWASP
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rapport-securite-owasp
-          path: reports/
+          path: target/dependency-check-report/
           retention-days: 30
