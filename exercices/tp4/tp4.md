@@ -227,3 +227,135 @@ contribution qui ne sera pas acceptée.
 Le template de nayafia est un modèle éprouvé et largement utilisé, qui couvre tous les
 aspects essentiels. Il a été adapté au contexte spécifique de Floppa (Java, Maven,
 architecture en couches, conventions de l'équipe).
+
+---
+## Sécurité logicielle
+Les outils d'analyse utilisés sont: Dependabot et OWASP Dependency-Check.
+
+### OWASP Dependency-Check
+![Description](./images/tp4-rapport-securite-OWASP-Dependency-Check.png)
+
+![Description](./images/tp4--securite-sommaire-OWASP-Dependency-Check.png)
+## Vers des pratiques plus sécurisées
+
+### Pratique 1:  Sécurité dans le pipeline CI/CD (CI/CD/CS)
+
+Le CI/CD/CS consiste à automatiser les vérifications de sécurité à chaque commit, sans intervention manuelle.
+
+Dans Floppa, le fichier `.github/workflows/security.yml` lance OWASP Dependency-Check automatiquement à chaque push sur toutes les branches. Si une dépendance vulnérable est ajoutée, l'équipe est avertie immédiatement.
+
+**Avantages :** détection des failles, aucune action manuelle requise, rapports archivés automatiquement.
+
+### Pratique 2: Surveiller les dépendances externes (Software Supply Chain Security)
+
+Chaque librairie externe utilisée dans le projet peut contenir des vulnérabilités. La faille Log4Shell (2021) a montré à quel point ce risque est réel.
+
+Dans Floppa, nous fixons les versions dans le `pom.xml` pour éviter les mises à jour silencieuses, et **Dependabot** surveille les dépendances en continu avec des alertes CVE automatiques.
+
+**Avantages :** visibilité complète sur les librairies, réaction rapide lors d'une nouvelle CVE.
+
+### Pratique 3: Sécurité dès la conception (SSDLC)
+
+Le SSDLC (Secure Software Development Life Cycle) consiste à penser à la sécurité à chaque étape du développement.
+
+Dans Floppa, cela se traduit par :
+- La **validation des entrées** dans la couche Domain (nom, email, prix, etc.)
+- Les **ExceptionMapper** qui retournent des erreurs standardisées sans exposer les détails techniques internes
+- L'**architecture en 4 couches** qui empêche tout accès direct à la base de données depuis l'API
+
+**Avantages :** moins de vulnérabilités introduites, conformité avec OWASP Top 10.
+
+---
+
+## Monitoring d'erreurs: Sentry
+
+Nous avons intégré **Sentry** pour détecter et rapporter les erreurs non gérées de l'application en production.
+
+### Configuration
+
+La dépendance Sentry a été ajoutée directement dans le pom.xml:
+
+```xml
+<dependency>
+    <groupId>io.sentry</groupId>
+    <artifactId>sentry</artifactId>
+    <version>7.14.0</version>
+</dependency>
+```
+
+Sentry est initialisé au démarrage de l'application via la variable d'environnement `SENTRY_DSN`. Si la variable n'est pas définie, l'application démarre normalement sans Sentry.
+
+```java
+private static void initSentry() {
+    String dsn = System.getenv("SENTRY_DSN");
+    if (dsn != null && !dsn.isBlank()) {
+        Sentry.init(options -> {
+            options.setDsn(dsn);
+            options.setTracesSampleRate(1.0);
+        });
+    }
+}
+```
+
+### Capture des erreurs
+
+Un SentryExceptionMapper a été ajouté pour capturer toutes les erreurs non gérées, tout en ignorant les erreurs générées automatiquement par Jersey (404, 405, etc.) :
+
+```java
+@Provider
+public class SentryExceptionMapper implements ExceptionMapper<Throwable> {
+    @Override
+    public Response toResponse(Throwable exception) {
+        if (exception instanceof WebApplicationException) {
+            return ((WebApplicationException) exception).getResponse();
+        }
+        Sentry.captureException(exception);
+        return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+            .entity(new ErrorResponse("INTERNAL_ERROR", "Il y a une erreur interne."))
+            .build();
+    }
+}
+```
+### Rapport sommaire: Sentry Issues
+
+![Description](./images/tp4-monitoring-erreur-rapport.png)
+
+### Rapport détaillé: Sentry Issue
+
+![Description](./images/tp4-monitoring-erreur-details.png)
+
+## Diagramme d'architecture
+
+![Diagramme d'architecture TP4](./images/tp4-diagramme-architecture.png)
+
+---
+
+## Tableau de bord
+
+![Tableau de bord Floppa](./images/tp4-project.png)
+
+---
+
+### Issues
+
+#### Historique des ventes
+
+![Issue feature-historique-des-ventes](./images/tp4-issue-2.png)
+
+#### Avis sur les vendeur et produit
+
+![Issue feature-avis-sur-vendeur](./images/tp4-issue-1.png)
+
+---
+
+### Pull Requests
+
+#### Feature/product reviews
+
+![Pull Request feature product reviews](./images/tp4-pr-1.png)
+
+#### Feature seller reviews
+
+![Pull Request feature seller reviews partie 1](./images/tp4-pr2-partie1.png)
+
+![Pull Request feature seller reviews partie 2](./images/tp4-pr2-partie2.png)
