@@ -232,10 +232,21 @@ architecture en couches, conventions de l'équipe).
 ## Sécurité logicielle
 Les outils d'analyse utilisés sont: Dependabot et OWASP Dependency-Check.
 
-### OWASP Dependency-Check
+### OWASP Dependency-Check et Snyk
+
+Nous avons utiliser OWASP Dependency-Check et Snyk. OWASP Dependency-Check n'arrivait pas a trouvé de vulnérabilité mais avec Snyk on en a trouvé.
+
+#### OWASP
+OWASP Dependency-Check analyse les dépendances directes et transitives du projet via le plugin Maven. Il s'exécute automatiquement à chaque push sur toutes les branches.
+
 ![Description](./images/tp4-rapport-securite-OWASP-Dependency-Check.png)
 
-![Description](./images/tp4--securite-sommaire-OWASP-Dependency-Check.png)
+### Snyk
+Snyk a détecté **7 vulnérabilités HIGH** dans l'image Docker de base (`amazoncorretto:21`). Ces vulnérabilités concernent des librairies système incluses dans l'image (libnghttp2, python).
+![Description](./images/tp4-Snyk-Rapport.png)
+
+![Description](./images/tp4-Snyk-details.png)
+
 ## Vers des pratiques plus sécurisées
 
 ### Pratique 1:  Sécurité dans le pipeline CI/CD (CI/CD/CS)
@@ -359,3 +370,26 @@ public class SentryExceptionMapper implements ExceptionMapper<Throwable> {
 ![Pull Request feature seller reviews partie 1](./images/tp4-pr2-partie1.png)
 
 ![Pull Request feature seller reviews partie 2](./images/tp4-pr2-partie2.png)
+
+---
+
+## Réponse à l'utilisation d'IA
+
+### 1- Avez-vous utilisé l'IA ?
+
+Oui, nous avons utilisé ChatGPT principalement pour : la compréhension de code, la correction de bogues et l'écriture de tests.
+
+### 2- Avantages
+
+Le principal avantage a été l'accélération du développement, particulièrement pour les tâches répétitives et la découverte de nouvelles technologies. L'IA nous a fait gagner un temps considérable en proposant des solutions immédiates aux bogues rencontrés.
+
+### 3- Risques
+
+- **Dette technique** : les solutions proposées fonctionnent parfois mais sont mal architecturées.
+- **Hors contexte** : l'IA peut suggérer des classes ou des packages qui ne correspondent pas à nos exigences techniques ou à l'architecture du projet.
+
+### 4- L'IA remplace-t-elle le développeur ?
+
+Non, absolument pas. L'IA est un outil d'assistance, pas un remplaçant.
+
+L'IA améliore la productivité des développeurs sans les remplacer. Les développeurs restent essentiels pour valider le code, concevoir une architecture cohérente, prendre des décisions techniques et maintenir les systèmes. L'IA ne comprend pas pleinement le contexte métier et gère mal les problèmes complexes. Elle accélère le travail, mais l'expertise du développeur demeure indispensable.
