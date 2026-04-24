@@ -80,9 +80,11 @@ public class ProductResource {
     List<ProductDto> productDtos =
         products.stream()
             .map(
-                product -> {
+                product
+
+                        -> {
                   Seller seller = productService.getSellerById(product.getSellerId());
-                  OffersStatDto offerStats = calculateOfferStatistics(product);
+                  OffersStatDto offerStats = productService.calculateOfferStatistics(product);
                   return ProductMapper.toResponseDto(product, seller, offerStats);
                 })
             .collect(Collectors.toList());
@@ -117,28 +119,4 @@ public class ProductResource {
     return Response.ok().build();
   }
 
-  private OffersStatDto calculateOfferStatistics(Product product) {
-    List<Offer> offers = product.getOffers();
-    if (offers.isEmpty()) {
-      return new OffersStatDto(null, null, null, null, 0);
-    }
-    int count = offers.size();
-    double sum = offers.stream().mapToDouble(Offer::getAmount).sum();
-    double avgAmount =
-        BigDecimal.valueOf(sum)
-            .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
-            .doubleValue();
-    return new OffersStatDto(avgAmount, null, null, null, count);
-  }
-
-  private OfferStatFullDto calculateFullOfferStatistics(Product product) {
-    List<Offer> offers = product.getOffers();
-    int count = offers.size();
-    double sum = offers.stream().mapToDouble(Offer::getAmount).sum();
-    double avgAmount =
-        BigDecimal.valueOf(sum)
-            .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
-            .doubleValue();
-    return new OfferStatFullDto(avgAmount, 0.0, 0.0, null, count);
-  }
 }

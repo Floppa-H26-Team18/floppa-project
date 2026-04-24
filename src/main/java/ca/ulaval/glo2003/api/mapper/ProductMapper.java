@@ -42,26 +42,6 @@ public final class ProductMapper {
         selectedOfferDto);
   }
 
-  public static ProductDto toDto(Product product) {
-    ProductDto dto =
-        new ProductDto(
-            product.getId(),
-            String.valueOf(product.getCreatedAt()),
-            product.getTitle(),
-            product.getDescription(),
-            product.getSuggestedPrice(),
-            product.getCategory().name().toLowerCase(),
-            null,
-            null,
-            new OffersStatDto(
-                product.getAverageOfferAmount(),
-                product.getMinAmount(),
-                product.getMaxAmount(),
-                product.getOffers().stream().map(OfferMapper::toDto).collect(Collectors.toList()),
-                product.getOffers().size()),
-            null);
-    return dto;
-  }
 
   public static ProductDto toDto(Product product, Seller seller) {
     OfferStatFullDto offers = null;
