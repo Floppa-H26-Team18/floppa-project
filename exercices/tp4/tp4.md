@@ -341,6 +341,14 @@ public class SentryExceptionMapper implements ExceptionMapper<Throwable> {
 
 ---
 
+### SonarCloud
+
+![Diagramme d'architecture TP4](./images/tp4-SonarCloud-Analysis-Rapport.png)
+
+![Diagramme d'architecture TP4](./images/tp4-SonarCloud-Sommaire-details.png)
+
+---
+
 ## Tableau de bord
 
 ![Tableau de bord Floppa](./images/tp4-project.png)
@@ -370,6 +378,12 @@ public class SentryExceptionMapper implements ExceptionMapper<Throwable> {
 ![Pull Request feature seller reviews partie 1](./images/tp4-pr2-partie1.png)
 
 ![Pull Request feature seller reviews partie 2](./images/tp4-pr2-partie2.png)
+
+![Pull Request feature seller reviews partie 2](./images/tp4-pr-3.png)
+
+### Milestone
+
+![Pull Request feature seller reviews partie 2](./images/tp4-milestone.png)
 
 ---
 
