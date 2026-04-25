@@ -114,7 +114,7 @@ class OfferServiceTest {
     when(productRepository.findById(PRODUCT_ID)).thenReturn(product);
 
     assertThrows(
-            InvalidParameterException.class,
+        InvalidParameterException.class,
         () -> offerService.createOffer(request, PRODUCT_ID, BUYER_USERNAME));
   }
 

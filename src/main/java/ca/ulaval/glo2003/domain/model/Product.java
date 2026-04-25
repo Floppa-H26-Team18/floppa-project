@@ -97,7 +97,7 @@ public class Product {
     }
     if (price < MINIMUM_PRICE) {
       throw new InvalidParameterException(
-              "Le prix suggéré doit être d'au moins " + MINIMUM_PRICE + "$");
+          "Le prix suggéré doit être d'au moins " + MINIMUM_PRICE + "$");
     }
   }
 
