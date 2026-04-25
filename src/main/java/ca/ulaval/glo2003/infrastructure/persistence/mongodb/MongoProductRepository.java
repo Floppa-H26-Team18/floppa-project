@@ -3,13 +3,16 @@ package ca.ulaval.glo2003.infrastructure.persistence.mongodb;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import ca.ulaval.glo2003.domain.exception.AlreadyExistsException;
 import ca.ulaval.glo2003.domain.model.Product;
 import ca.ulaval.glo2003.domain.model.ProductFilters;
 import ca.ulaval.glo2003.domain.model.ReviewerProduct;
 import ca.ulaval.glo2003.domain.repository.ProductRepository;
 import ca.ulaval.glo2003.infrastructure.config.MongoConfig;
 import ca.ulaval.glo2003.infrastructure.persistence.mongodb.document.ProductDocument;
+import ca.ulaval.glo2003.infrastructure.persistence.mongodb.document.ReviewerProductDocument;
 import ca.ulaval.glo2003.infrastructure.persistence.mongodb.mapper.ProductDocumentMapper;
+import ca.ulaval.glo2003.infrastructure.persistence.mongodb.mapper.ReviewerProductDocumentMapper;
 
 import dev.morphia.Datastore;
 import dev.morphia.query.Query;
@@ -71,7 +74,24 @@ public class MongoProductRepository implements ProductRepository {
   }
 
   @Override
-  public void saveReviewerProduct(ReviewerProduct reviewer) {}
+  public void saveReviewerProduct(ReviewerProduct reviewer) {
+    Product product = findById(reviewer.getProductid());
+    boolean exists =
+        datastore
+                .find(ReviewerProductDocument.class)
+                .filter(Filters.eq("productId", product.getId()))
+                .filter(Filters.eq("reviewer", reviewer.getReviewer()))
+                .first()
+            != null;
+    if (exists)
+      throw new AlreadyExistsException(
+          reviewer.getReviewer() + "' a déjà donné son avis pour ce produit");
+    else {
+      product.addReviewer(reviewer);
+      datastore.save(ProductDocumentMapper.toDocument(product));
+      datastore.save(ReviewerProductDocumentMapper.toDocument(reviewer));
+    }
+  }
 
   @Override
   public void clear() {

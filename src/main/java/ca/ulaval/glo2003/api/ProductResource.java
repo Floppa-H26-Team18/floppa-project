@@ -5,7 +5,9 @@ import java.util.stream.Collectors;
 
 import ca.ulaval.glo2003.api.dto.*;
 import ca.ulaval.glo2003.api.mapper.ProductMapper;
+import ca.ulaval.glo2003.api.mapper.ReviewerMapper;
 import ca.ulaval.glo2003.application.service.ProductService;
+import ca.ulaval.glo2003.application.service.ReviewerService;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.MissingParameterException;
 import ca.ulaval.glo2003.domain.model.Product;
@@ -26,13 +28,21 @@ public class ProductResource {
   private static final String BASE_URL_PRODUCTS = "http://localhost:8080/products/";
 
   private final ProductService productService;
+  private final ReviewerService reviewerService;
 
   public ProductResource() {
     this.productService = AppContext.getInstance().productService;
+    this.reviewerService = AppContext.getInstance().reviewerService;
   }
 
   public ProductResource(ProductService productService) {
     this.productService = productService;
+    this.reviewerService = AppContext.getInstance().reviewerService;
+  }
+
+  public ProductResource(ProductService productService, ReviewerService reviewerService) {
+    this.productService = productService;
+    this.reviewerService = reviewerService;
   }
 
   @POST
@@ -113,4 +123,28 @@ public class ProductResource {
     productService.sellProduct(productId, sellerId, requestDto.username());
     return Response.ok().build();
   }
+
+
+  @POST
+  @Path("/{productId}/reviews")
+  @Consumes(MediaType.APPLICATION_JSON)
+  public Response createReviewer(
+      @PathParam("productId") String productId,
+      @HeaderParam("X-Buyer-Username") String buyerUsername,
+      ReviewerDto request) {
+
+    return Response.ok(
+            ReviewerMapper.toDto(
+                reviewerService.createReviewer(
+                    request.rating(), request.comment(), buyerUsername, productId)))
+        .build();
+  }
+
+  @GET
+  @Path("/{productId}/reviews")
+  public Response getProductReviews(@PathParam("productId") String productId) {
+    ReviewersDto reviewersDto = reviewerService.getProductReviews(productId);
+    return Response.ok(reviewersDto).build();
+  }
+
 }
