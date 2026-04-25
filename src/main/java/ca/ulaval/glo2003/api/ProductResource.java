@@ -92,7 +92,7 @@ public class ProductResource {
   public Response getProductById(@PathParam("productId") String productId) {
     Product product = productService.getProductById(productId);
     Seller seller = productService.getSellerById(product.getSellerId());
-    return Response.ok(ProductMapper.toDtoWithSeller(product, seller)).build();
+    return Response.ok(ProductMapper.toDtoResponse(product, seller)).build();
   }
 
   @POST

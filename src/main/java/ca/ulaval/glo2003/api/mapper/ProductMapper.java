@@ -81,7 +81,7 @@ public final class ProductMapper {
     return dto;
   }
 
-  public static ProductDto toDtoWithSeller(Product product, Seller seller) {
+  public static ProductDto toDtoResponse(Product product, Seller seller) {
     OffersStatDto offers = null;
     if (product.getOffers() != null && !product.getOffers().isEmpty()) {
       offers =
