@@ -124,7 +124,6 @@ public class ProductResource {
     return Response.ok().build();
   }
 
-
   @POST
   @Path("/{productId}/reviews")
   @Consumes(MediaType.APPLICATION_JSON)
@@ -146,5 +145,4 @@ public class ProductResource {
     ReviewersDto reviewersDto = reviewerService.getProductReviews(productId);
     return Response.ok(reviewersDto).build();
   }
-
 }
