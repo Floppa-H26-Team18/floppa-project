@@ -1,7 +1,5 @@
 package ca.ulaval.glo2003.api;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -12,7 +10,6 @@ import ca.ulaval.glo2003.application.service.ProductService;
 import ca.ulaval.glo2003.application.service.ReviewerService;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.MissingParameterException;
-import ca.ulaval.glo2003.domain.model.Offer;
 import ca.ulaval.glo2003.domain.model.Product;
 import ca.ulaval.glo2003.domain.model.ProductCategory;
 import ca.ulaval.glo2003.domain.model.ProductFilters;
@@ -92,7 +89,7 @@ public class ProductResource {
             .map(
                 product -> {
                   Seller seller = productService.getSellerById(product.getSellerId());
-                  OffersStatDto offerStats = calculateOfferStatistics(product);
+                  OffersStatDto offerStats = productService.calculateOfferStatistics(product);
                   return ProductMapper.toResponseDto(product, seller, offerStats);
                 })
             .collect(Collectors.toList());
@@ -147,19 +144,5 @@ public class ProductResource {
   public Response getProductReviews(@PathParam("productId") String productId) {
     ReviewersDto reviewersDto = reviewerService.getProductReviews(productId);
     return Response.ok(reviewersDto).build();
-  }
-
-  private OffersStatDto calculateOfferStatistics(Product product) {
-    List<Offer> offers = product.getOffers();
-    if (offers.isEmpty()) {
-      return new OffersStatDto(null, null, null, null, 0);
-    }
-    int count = offers.size();
-    double sum = offers.stream().mapToDouble(Offer::getAmount).sum();
-    double avgAmount =
-        BigDecimal.valueOf(sum)
-            .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
-            .doubleValue();
-    return new OffersStatDto(avgAmount, null, null, null, count);
   }
 }
