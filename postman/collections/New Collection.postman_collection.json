@@ -399,6 +399,18 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Get vendeur",
+      "id": "89543f77-bdc6-4ca4-a268-bebd99561813",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
     }
   ]
 }

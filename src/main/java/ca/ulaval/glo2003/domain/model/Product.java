@@ -92,9 +92,12 @@ public class Product {
   }
 
   private void validatePrice(Double price) {
-    if (price == null || price < MINIMUM_PRICE) {
+    if (price == null) {
+      throw new MissingParameterException("Le prix suggéré est requis.");
+    }
+    if (price < MINIMUM_PRICE) {
       throw new InvalidParameterException(
-          "Le prix suggéré doit être d'au moins " + MINIMUM_PRICE + "$");
+              "Le prix suggéré doit être d'au moins " + MINIMUM_PRICE + "$");
     }
   }
 
@@ -103,7 +106,7 @@ public class Product {
       throw new MissingParameterException("La catégorie est requise.");
     }
     if (category.toString().isEmpty()) {
-      throw new InvalidParameterException("La catégorie est requise.");
+      throw new MissingParameterException("La catégorie est requise.");
     }
   }
 
