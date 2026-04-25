@@ -32,7 +32,7 @@ jobs:
         ports:
           - 27017:27017
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - run: echo "${{ secrets.CORRECTION_TOKEN }}" | docker login ghcr.io -u student --password-stdin
 
