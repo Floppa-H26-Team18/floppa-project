@@ -27,17 +27,15 @@ jobs:
       - name: Run tests
         run: mvn test
 
-      - name: Build
+      - name: Build JAR
         run: mvn clean package -DskipTests
-
-      - name: Build Docker image
-        run: docker build -t floppa-app .
 
       - name: Login to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
-      - name: Tag Docker image
-        run: docker tag floppa-app ghcr.io/floppa-h26-team18/floppa-project/floppa-app:latest
-
-      - name: Push Docker image
-        run: docker push ghcr.io/floppa-h26-team18/floppa-project/floppa-app:latest
+      - name: Build & Push Docker image
+        run: |
+          IMAGE=ghcr.io/floppa-h26-team18/floppa-project/floppa-app
+          docker build -t $IMAGE:latest -t $IMAGE:${{ github.sha }} .
+          docker push $IMAGE:latest
+          docker push $IMAGE:${{ github.sha }}
