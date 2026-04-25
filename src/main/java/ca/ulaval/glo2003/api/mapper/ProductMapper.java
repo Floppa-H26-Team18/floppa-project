@@ -42,7 +42,6 @@ public final class ProductMapper {
         selectedOfferDto);
   }
 
-
   public static ProductDto toDto(Product product, Seller seller) {
     OfferStatFullDto offers = null;
     if (product.getOffers() != null && !product.getOffers().isEmpty()) {

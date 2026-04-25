@@ -1,7 +1,5 @@
 package ca.ulaval.glo2003.api;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -10,7 +8,6 @@ import ca.ulaval.glo2003.api.mapper.ProductMapper;
 import ca.ulaval.glo2003.application.service.ProductService;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.MissingParameterException;
-import ca.ulaval.glo2003.domain.model.Offer;
 import ca.ulaval.glo2003.domain.model.Product;
 import ca.ulaval.glo2003.domain.model.ProductCategory;
 import ca.ulaval.glo2003.domain.model.ProductFilters;
@@ -80,9 +77,7 @@ public class ProductResource {
     List<ProductDto> productDtos =
         products.stream()
             .map(
-                product
-
-                        -> {
+                product -> {
                   Seller seller = productService.getSellerById(product.getSellerId());
                   OffersStatDto offerStats = productService.calculateOfferStatistics(product);
                   return ProductMapper.toResponseDto(product, seller, offerStats);
@@ -118,5 +113,4 @@ public class ProductResource {
     productService.sellProduct(productId, sellerId, requestDto.username());
     return Response.ok().build();
   }
-
 }

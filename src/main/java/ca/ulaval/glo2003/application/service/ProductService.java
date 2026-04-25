@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 
-import ca.ulaval.glo2003.api.dto.OfferStatFullDto;
 import ca.ulaval.glo2003.api.dto.OffersStatDto;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
@@ -112,10 +111,9 @@ public class ProductService {
     int count = offers.size();
     double sum = offers.stream().mapToDouble(Offer::getAmount).sum();
     double avgAmount =
-            BigDecimal.valueOf(sum)
-                    .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
-                    .doubleValue();
+        BigDecimal.valueOf(sum)
+            .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
+            .doubleValue();
     return new OffersStatDto(avgAmount, null, null, null, count);
   }
-
 }
