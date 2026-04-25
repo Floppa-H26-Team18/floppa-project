@@ -40,6 +40,8 @@ public class ProductServiceTest {
   private static final String SELLER_NAME = "John Doe";
   private static final String SELLER_EMAIL = "john.doe@gmail.com";
   private static final String SELLER_PHONE = "14181234567";
+  private static final String PRODUCT1_TITLE = "Pink Brush";
+  private static final String PRODUCT2_TITLE = "Running Shoes";
 
   @BeforeEach
   void setUp() {
@@ -50,9 +52,9 @@ public class ProductServiceTest {
   @Test
   void givenExistingProducts_whenGetFilteredProducts_thenReturnsAllProducts() {
     Product product1 =
-        new Product("Pink Brush", "Nice brush", 30.0, ProductCategory.BEAUTY, SELLER_ID);
+        new Product(PRODUCT1_TITLE, "Nice brush", 30.0, ProductCategory.BEAUTY, SELLER_ID);
     Product product2 =
-        new Product("Running Shoes", "Great shoes", 80.0, ProductCategory.SPORTS, SELLER_ID);
+        new Product(PRODUCT2_TITLE, "Great shoes", 80.0, ProductCategory.SPORTS, SELLER_ID);
     ProductFilters filters = new ProductFilters(null, null, null, null, null);
 
     when(productRepository.findAll(any(ProductFilters.class)))
@@ -62,15 +64,15 @@ public class ProductServiceTest {
 
     assertNotNull(results);
     assertEquals(2, results.size());
-    assertEquals("Pink Brush", results.get(0).getTitle());
-    assertEquals("Running Shoes", results.get(1).getTitle());
+    assertEquals(PRODUCT1_TITLE, results.get(0).getTitle());
+    assertEquals(PRODUCT2_TITLE, results.get(1).getTitle());
     verify(productRepository).findAll(filters);
   }
 
   @Test
   void givenProductsWithMatchingTitle_whenGetFilteredProducts_thenReturnsMatchingProducts() {
     Product product =
-        new Product("Pink Brush", "Nice brush", 30.0, ProductCategory.BEAUTY, SELLER_ID);
+        new Product(PRODUCT1_TITLE, "Nice brush", 30.0, ProductCategory.BEAUTY, SELLER_ID);
     ProductFilters filters = new ProductFilters(null, "brush", null, null, null);
 
     when(productRepository.findAll(any(ProductFilters.class))).thenReturn(Arrays.asList(product));
@@ -78,7 +80,7 @@ public class ProductServiceTest {
     List<Product> results = productService.getFilteredProducts(filters);
 
     assertEquals(1, results.size());
-    assertEquals("Pink Brush", results.get(0).getTitle());
+    assertEquals(PRODUCT1_TITLE, results.get(0).getTitle());
   }
 
   @Test

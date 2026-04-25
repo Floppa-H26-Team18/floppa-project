@@ -42,37 +42,16 @@ public final class ProductMapper {
         selectedOfferDto);
   }
 
-  public static ProductDto toDto(Product product) {
-    ProductDto dto =
-        new ProductDto(
-            product.getId(),
-            String.valueOf(product.getCreatedAt()),
-            product.getTitle(),
-            product.getDescription(),
-            product.getSuggestedPrice(),
-            product.getCategory().name().toLowerCase(),
-            null,
-            null,
-            new OffersStatDto(
-                product.getAverageOfferAmount(),
-                product.getMinAmount(),
-                product.getMaxAmount(),
-                product.getOffer().stream().map(OfferMapper::toDto).collect(Collectors.toList()),
-                product.getOffer().size()),
-            null);
-    return dto;
-  }
-
   public static ProductDto toDto(Product product, Seller seller) {
     OfferStatFullDto offers = null;
-    if (product.getOffer() != null && !product.getOffer().isEmpty()) {
+    if (product.getOffers() != null && !product.getOffers().isEmpty()) {
       offers =
           new OfferStatFullDto(
               product.getAverageOfferAmount(),
               product.getMinAmount(),
               product.getMaxAmount(),
-              product.getOffer().stream().map(OfferMapper::toDto).collect(Collectors.toList()),
-              product.getOffer().size());
+              product.getOffers().stream().map(OfferMapper::toDto).collect(Collectors.toList()),
+              product.getOffers().size());
     } else {
       offers = new OfferStatFullDto(null, null, null, new ArrayList<>(), 0);
     }
@@ -102,12 +81,12 @@ public final class ProductMapper {
     return dto;
   }
 
-  public static ProductDto toDto1(Product product, Seller seller) {
+  public static ProductDto toDtoResponse(Product product, Seller seller) {
     OffersStatDto offers = null;
-    if (product.getOffer() != null && !product.getOffer().isEmpty()) {
+    if (product.getOffers() != null && !product.getOffers().isEmpty()) {
       offers =
           new OffersStatDto(
-              product.getAverageOfferAmount(), null, null, null, product.getOffer().size());
+              product.getAverageOfferAmount(), null, null, null, product.getOffers().size());
     } else {
       offers = new OffersStatDto(null, null, null, null, 0);
     }

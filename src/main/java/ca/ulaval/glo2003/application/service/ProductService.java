@@ -1,15 +1,14 @@
 package ca.ulaval.glo2003.application.service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 
+import ca.ulaval.glo2003.api.dto.OffersStatDto;
 import ca.ulaval.glo2003.domain.exception.InvalidParameterException;
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
 import ca.ulaval.glo2003.domain.exception.NotPermittedException;
-import ca.ulaval.glo2003.domain.model.Offer;
-import ca.ulaval.glo2003.domain.model.Product;
-import ca.ulaval.glo2003.domain.model.ProductCategory;
-import ca.ulaval.glo2003.domain.model.ProductFilters;
-import ca.ulaval.glo2003.domain.model.Seller;
+import ca.ulaval.glo2003.domain.model.*;
 import ca.ulaval.glo2003.domain.repository.ProductRepository;
 import ca.ulaval.glo2003.domain.repository.SellerRepository;
 
@@ -102,5 +101,19 @@ public class ProductService {
               + "' est invalide. "
               + "Valeurs acceptées : BEAUTY, SPORTS, ELECTRONICS, HOME, APPAREL");
     }
+  }
+
+  public OffersStatDto calculateOfferStatistics(Product product) {
+    List<Offer> offers = product.getOffers();
+    if (offers.isEmpty()) {
+      return new OffersStatDto(null, null, null, null, 0);
+    }
+    int count = offers.size();
+    double sum = offers.stream().mapToDouble(Offer::getAmount).sum();
+    double avgAmount =
+        BigDecimal.valueOf(sum)
+            .divide(BigDecimal.valueOf(count), 2, RoundingMode.HALF_UP)
+            .doubleValue();
+    return new OffersStatDto(avgAmount, null, null, null, count);
   }
 }

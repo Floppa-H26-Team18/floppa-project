@@ -5,18 +5,35 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import ca.ulaval.glo2003.domain.exception.AlreadyExistsException;
 import ca.ulaval.glo2003.domain.exception.ItemNotFoundException;
 import ca.ulaval.glo2003.domain.model.Product;
 import ca.ulaval.glo2003.domain.model.ProductFilters;
+import ca.ulaval.glo2003.domain.model.ReviewerProduct;
 import ca.ulaval.glo2003.domain.repository.ProductRepository;
 
 public class InMemoryProductRepository implements ProductRepository {
   private final Map<String, Product> products = new HashMap<>();
+  private final Map<String, ReviewerProduct> reviewerProducts = new HashMap<>();
 
   public InMemoryProductRepository() {}
 
   public void save(Product product) {
     products.put(product.getId(), product);
+  }
+
+  @Override
+  public void saveReviewerProduct(ReviewerProduct reviewer) {
+    Product product = findById(reviewer.getProductid());
+
+    if (product.getReviewers().stream()
+        .anyMatch(o -> o.getReviewer().equals(reviewer.getReviewer())))
+      throw new AlreadyExistsException(
+          reviewer.getReviewer() + "' a déjà donné son avis pour ce produit");
+    else {
+      reviewerProducts.put(reviewer.getId(), reviewer);
+      product.addReviewer(reviewer);
+    }
   }
 
   public void clear() {
